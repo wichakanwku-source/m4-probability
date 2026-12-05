@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เซต ม.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-u="1">
+<nav class="nav" aria-label="เมนูหลัก">
+  <a class="brand" href="index.html">ห้องเรียนคณิตศาสตร์ ม.4</a>
+  <span class="t">ภาคเรียนที่ 1</span><a href="unit1.html" aria-current="page">เซต</a><a href="unit2.html">ตรรกศาสตร์</a>
+  <span class="t">ภาคเรียนที่ 2</span><a href="unit3.html">การนับและความน่าจะเป็น</a>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div><span class="unit">ภาคเรียนที่ 1 · หน่วยการเรียนรู้ที่ 1</span>
+      <h1>เซต</h1></div>
+      <p>เซตเป็นพื้นฐานของคณิตศาสตร์สมัยใหม่ หน่วยนี้ฝึกใช้สัญลักษณ์และภาษาของเซต อ่านและวาดแผนภาพเวนน์ หายูเนียน อินเตอร์เซกชัน คอมพลีเมนต์ และนับจำนวนสมาชิกเพื่อแก้โจทย์สำรวจข้อมูล</p>
+    </div>
+    <div class="scene">
+      <svg id="scene" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="แผนภาพเวนน์ของเซต A และ B ในเอกภพสัมพัทธ์ U"></svg>
+      <button class="btn roll" id="heroOp">แสดง A ∪ B</button>
+    </div>
+  </div>
+</header>
+<div class="sub scroll" aria-label="หัวข้อในหน่วย"><a href="#plan">กำหนดการ</a><a href="#set">1. เซต</a><a href="#sub">2. เวนน์ สับเซต เพาเวอร์เซต</a><a href="#op">3. การดำเนินการของเซต</a><a href="#cnt">4. จำนวนสมาชิกของเซตจำกัด</a><a href="#quiz">แบบทดสอบ</a></div>
+
+<section class="band" id="plan">
+  <div class="wrap plan">
+    <div>
+      <h2>เรียนอะไร ได้อะไร</h2>
+      <p style="margin-top:12px">ตัวชี้วัด ค 1.1 ม.4/1 เข้าใจและใช้ความรู้เกี่ยวกับเซตและตรรกศาสตร์เบื้องต้นในการสื่อสารและสื่อความหมายทางคณิตศาสตร์ เมื่อเรียนจบนักเรียนจะสามารถ</p>
+      <ul class="goals">
+        <li>ใช้สัญลักษณ์เกี่ยวกับเซตได้ถูกต้อง</li>
+        <li>หาผลลัพธ์ของการดำเนินการของเซต</li>
+        <li>ใช้แผนภาพเวนน์แสดงความสัมพันธ์ระหว่างเซต</li>
+        <li>นำความรู้เรื่องเซตไปใช้แก้ปัญหา</li>
+      </ul>
+    </div>
+    <ol class="weeks">
+      <li><div class="wk">1–2<small>สัปดาห์</small></div><div><a href="#set">เซต</a><span>การเขียนเซต เซตว่าง เซตจำกัด เซตอนันต์ เซตที่เท่ากัน</span></div></li>
+      <li><div class="wk">3–4<small>สัปดาห์</small></div><div><a href="#sub">แผนภาพเวนน์ เอกภพสัมพัทธ์ สับเซต และเพาเวอร์เซต</a><span>จำนวนสับเซตทั้งหมด \(2^n\)</span></div></li>
+      <li><div class="wk">5–6<small>สัปดาห์</small></div><div><a href="#op">การดำเนินการของเซต</a><span>ยูเนียน อินเตอร์เซกชัน คอมพลีเมนต์ ผลต่าง</span></div></li>
+      <li><div class="wk">7–8<small>สัปดาห์</small></div><div><a href="#cnt">จำนวนสมาชิกของเซตจำกัด</a><span>โจทย์สำรวจข้อมูล 2 เซตและ 3 เซต</span></div></li>
+      <li class="exam"><div class="wk">9<small>สัปดาห์</small></div><div><b>สอบกลางภาค</b><span>กำหนดการภาคเรียนที่ 1 เป็นตัวอย่าง ปรับตามปฏิทินโรงเรียนได้</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band topic" id="set">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">1</span>
+      <h2>เซต</h2>
+      <p style="margin-top:12px"><b>เซต</b> คือกลุ่มของสิ่งต่าง ๆ ที่บอกได้แน่นอนว่าสิ่งใดอยู่ในกลุ่มและสิ่งใดไม่อยู่ในกลุ่ม สิ่งที่อยู่ในเซตเรียกว่า <b>สมาชิก</b> เขียน \(a \in A\) แทน “\(a\) เป็นสมาชิกของ \(A\)” และ \(a \notin A\) แทน “\(a\) ไม่เป็นสมาชิกของ \(A\)”</p>
+      <h3>การเขียนเซต 2 แบบ</h3>
+      <div class="rule">\[\underbrace{A=\{1,2,3,4\}}_{\text{แจกแจงสมาชิก}} \qquad \underbrace{A=\{x\in\mathbb{N}\mid x\le 4\}}_{\text{บอกเงื่อนไข}}\]</div>
+      <p><b>เซตว่าง</b> \(\varnothing\) หรือ \(\{\,\}\) ไม่มีสมาชิกเลย · <b>เซตจำกัด</b> นับจำนวนสมาชิก \(n(A)\) ได้ · <b>เซตอนันต์</b> มีสมาชิกมากมายไม่สิ้นสุด · \(A=B\) เมื่อมีสมาชิกเหมือนกันทุกตัว (ลำดับและการเขียนซ้ำไม่มีผล)</p>
+      <p class="work">\(\mathbb{N}\) จำนวนนับ · \(\mathbb{Z}\) จำนวนเต็ม · \(\mathbb{Q}\) จำนวนตรรกยะ · \(\mathbb{R}\) จำนวนจริง</p>
+      <div class="ex"><b>ตัวอย่างที่ 1 เขียนเซตแบบแจกแจงสมาชิก</b>
+        <p>\(A=\{x\in\mathbb{Z}\mid -2\le x<3\}\)</p>
+        <div class="sol">จำนวนเต็มตั้งแต่ −2 แต่ไม่ถึง 3 จึงได้ \(A=\{-2,-1,0,1,2\}\) และ \(n(A)=5\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 หาสมาชิกจากสมการ</b>
+        <p>\(B=\{x\mid x^2=9\}\) และ \(C=\{x\in\mathbb{N}\mid x^2=-4\}\)</p>
+        <div class="sol">\(x^2=9\) ได้ \(x=3\) หรือ \(x=-3\) จึงได้ \(B=\{-3,3\}\) ส่วนจำนวนนับยกกำลังสองไม่มีทางเป็นลบ จึงได้ \(C=\varnothing\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3 เซตจำกัดหรือเซตอนันต์</b>
+        <div class="sol">\(\{1,2,3,\ldots,100\}\) เป็นเซตจำกัด \(n=100\) · \(\{x\in\mathbb{N}\mid x \text{ เป็นจำนวนคู่}\}\) เป็นเซตอนันต์ · \(\{x\in\mathbb{R}\mid 0<x<1\}\) เป็นเซตอนันต์ เพราะระหว่าง 0 กับ 1 มีจำนวนจริงไม่สิ้นสุด</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 4 เซตที่เท่ากัน</b>
+        <div class="sol">\(\{x\mid x^2-5x+6=0\}\) แยกตัวประกอบได้ \((x-2)(x-3)=0\) จึงเท่ากับ \(\{2,3\}\) และ \(\{1,2,3\}=\{3,2,1,1\}\) เพราะสมาชิกเหมือนกันทุกตัว</div></div>
+      <details class="try"><summary>ลองทำ 1 <span>\(\{x\mid x \text{ เป็นจำนวนเฉพาะที่น้อยกว่า } 15\}\)</span></summary><div class="ans">\(\{2,3,5,7,11,13\}\) มีสมาชิก 6 ตัว (1 ไม่เป็นจำนวนเฉพาะ)</div></details>
+      <details class="try"><summary>ลองทำ 2 <span>\(\{x\in\mathbb{N}\mid 2x+1=4\}\)</span></summary><div class="ans">\(x=\tfrac{3}{2}\) ไม่ใช่จำนวนนับ เซตนี้จึงเป็น \(\varnothing\)</div></details>
+    </div>
+    <div class="tool">
+      <h3>แปลงเงื่อนไขเป็นการแจกแจงสมาชิก</h3>
+      <div class="ctl">
+        <label for="cond">เงื่อนไขของ \(x\)<select id="cond" style="font:16px 'IBM Plex Sans Thai',sans-serif;min-height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);padding:4px 8px">
+          <option value="even">เป็นจำนวนคู่</option><option value="odd">เป็นจำนวนคี่</option><option value="prime" selected>เป็นจำนวนเฉพาะ</option><option value="sq">เป็นกำลังสองสมบูรณ์</option><option value="d24">หาร 24 ลงตัว</option><option value="m3">หารด้วย 3 ลงตัว</option></select></label>
+        <label for="lo">ตั้งแต่<input type="number" id="lo" value="1" min="-30" max="60"></label>
+        <label for="hi">ถึง<input type="number" id="hi" value="30" min="-30" max="60"></label>
+      </div>
+      <div class="work" id="sbBuild"></div>
+      <div class="out sm" id="sbOut"></div>
+      <p class="work" id="sbNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="sub">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">2</span>
+      <h2>แผนภาพเวนน์ เอกภพสัมพัทธ์ สับเซต และเพาเวอร์เซต</h2>
+      <p style="margin-top:12px"><b>เอกภพสัมพัทธ์</b> \(U\) คือเซตที่กำหนดขอบเขตของสิ่งที่สนใจ วาดเป็นสี่เหลี่ยม ส่วนเซตอื่น ๆ วาดเป็นวงกลมหรือวงรีอยู่ข้างใน เรียกว่า <b>แผนภาพเวนน์</b></p>
+      <h3>สับเซต</h3>
+      <div class="rule">\[A\subset B \iff \text{สมาชิกทุกตัวของ } A \text{ เป็นสมาชิกของ } B\]</div>
+      <p>\(\varnothing\subset A\) และ \(A\subset A\) เสมอ ถ้า \(n(A)=n\) จะมีสับเซตทั้งหมด \(2^n\) เซต และสับเซตแท้ \(2^n-1\) เซต</p>
+      <h3>เพาเวอร์เซต</h3>
+      <div class="rule">\[P(A)=\{X\mid X\subset A\}, \qquad n\big(P(A)\big)=2^{\,n(A)}\]</div>
+      <div class="ex"><b>ตัวอย่างที่ 1</b>
+        <p>ให้ \(A=\{1,2,3\}\) จงหา \(P(A)\)</p>
+        <div class="sol">\[P(A)=\{\varnothing,\{1\},\{2\},\{3\},\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\}\] มีสมาชิก \(2^3=8\) ตัว</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 สมาชิกหรือสับเซต</b>
+        <p>ให้ \(A=\{a,\{b\}\}\) ข้อความใดถูก</p>
+        <div class="sol">\(\{b\}\in A\) ถูก เพราะ \(\{b\}\) เป็นสมาชิกตัวหนึ่ง · \(\{b\}\subset A\) ผิด เพราะ \(b\notin A\) · \(\{\{b\}\}\subset A\) ถูก · \(P(A)=\{\varnothing,\{a\},\{\{b\}\},\{a,\{b\}\}\}\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3</b>
+        <div class="sol">\(P(\varnothing)=\{\varnothing\}\) มีสมาชิก 1 ตัว และ \(P(P(\varnothing))=\{\varnothing,\{\varnothing\}\}\) มีสมาชิก \(2^1=2\) ตัว</div></div>
+      <details class="try"><summary>ลองทำ 1 <span>ถ้า \(n(A)=5\) จะมีสับเซตแท้กี่เซต</span></summary><div class="ans">\(2^5-1=31\) เซต</div></details>
+      <details class="try"><summary>ลองทำ 2 <span>\(\varnothing\in\{\varnothing\}\) จริงหรือเท็จ</span></summary><div class="ans">จริง เพราะเซต \(\{\varnothing\}\) มีสมาชิกหนึ่งตัวคือ \(\varnothing\) (แต่ \(\{\varnothing\}\ne\varnothing\))</div></details>
+    </div>
+    <div class="tool">
+      <h3>สร้างเพาเวอร์เซต</h3>
+      <div class="ctl"><label class="wide" for="psIn">สมาชิกของ \(A\) คั่นด้วยจุลภาค (ไม่เกิน 5 ตัว)<input type="text" id="psIn" value="a, b, c" autocomplete="off"></label></div>
+      <div class="err" id="psErr"></div>
+      <div class="out sm" id="psOut"></div>
+      <div id="psList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="op">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">3</span>
+      <h2>การดำเนินการของเซต</h2>
+      <div class="rule">\[\begin{aligned}A\cup B&=\{x\mid x\in A \text{ หรือ } x\in B\}\\ A\cap B&=\{x\mid x\in A \text{ และ } x\in B\}\\ A'&=\{x\in U\mid x\notin A\}\\ A-B&=\{x\mid x\in A \text{ และ } x\notin B\}\end{aligned}\]</div>
+      <p><b>กฎของเดอมอร์แกน</b> \((A\cup B)'=A'\cap B'\) และ \((A\cap B)'=A'\cup B'\) · \(A-B=A\cap B'\)</p>
+      <div class="ex"><b>ตัวอย่างที่ 1</b>
+        <p>\(U=\{1,2,\ldots,10\}\), \(A=\{1,2,3,4,5\}\), \(B=\{2,4,6,8,10\}\)</p>
+        <div class="sol">\(A\cup B=\{1,2,3,4,5,6,8,10\}\) · \(A\cap B=\{2,4\}\) · \(A'=\{6,7,8,9,10\}\) · \(A-B=\{1,3,5\}\) · \(B-A=\{6,8,10\}\) · \((A\cup B)'=\{7,9\}\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 ตรวจกฎเดอมอร์แกน</b>
+        <div class="sol">จากตัวอย่างที่ 1 \(A'=\{6,7,8,9,10\}\), \(B'=\{1,3,5,7,9\}\) จึงได้ \(A'\cap B'=\{7,9\}=(A\cup B)'\) ตรงกัน</div></div>
+      <details class="try"><summary>ลองทำ <span>\(U=\{a,b,c,d,e,f\}\), \(A=\{a,b,c\}\), \(B=\{c,d\}\) หา \(A'\cap B\) และ \((A\cap B)'\)</span></summary><div class="ans">\(A'=\{d,e,f\}\) จึงได้ \(A'\cap B=\{d\}\) และ \(A\cap B=\{c\}\) จึงได้ \((A\cap B)'=\{a,b,d,e,f\}\)</div></details>
+    </div>
+    <div class="tool">
+      <h3>แผนภาพเวนน์ ระบายตามการดำเนินการ</h3>
+      <p class="work" style="margin:0">\(U=\{1,2,\ldots,10\}\) แก้สมาชิกของ \(A\) และ \(B\) ได้</p>
+      <div class="ctl">
+        <label class="wide" for="vA">\(A\)<input type="text" id="vA" value="1, 2, 3, 4, 5" autocomplete="off"></label>
+        <label class="wide" for="vB">\(B\)<input type="text" id="vB" value="2, 4, 6, 8, 10" autocomplete="off"></label>
+      </div>
+      <div class="chips" id="ops"></div>
+      <div class="err" id="vErr"></div>
+      <div class="fig" style="height:260px"><svg id="venn" role="img" aria-label="แผนภาพเวนน์ที่ระบายตามการดำเนินการที่เลือก"></svg></div>
+      <div class="work" id="vOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="cnt">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">4</span>
+      <h2>จำนวนสมาชิกของเซตจำกัด</h2>
+      <div class="rule">\[n(A\cup B)=n(A)+n(B)-n(A\cap B)\]</div>
+      <div class="rule">\[\begin{aligned}n(A\cup B\cup C)=\;&n(A)+n(B)+n(C)\\&-n(A\cap B)-n(A\cap C)-n(B\cap C)\\&+n(A\cap B\cap C)\end{aligned}\]</div>
+      <p>\(n(A')=n(U)-n(A)\) · \(n(A-B)=n(A)-n(A\cap B)\)</p>
+      <div class="ex"><b>ตัวอย่างที่ 1 สองเซต</b>
+        <p>นักเรียน 40 คน ชอบคณิตศาสตร์ 25 คน ชอบวิทยาศาสตร์ 18 คน ชอบทั้งสองวิชา 8 คน มีกี่คนที่ไม่ชอบทั้งสองวิชา</p>
+        <div class="sol">\(n(A\cup B)=25+18-8=35\) จึงไม่ชอบทั้งสองวิชา \(40-35=5\) คน และชอบคณิตศาสตร์อย่างเดียว \(25-8=17\) คน</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 สามเซต</b>
+        <p>สำรวจนักเรียน 60 คน เล่นฟุตบอล 30 คน บาสเกตบอล 25 คน วอลเลย์บอล 20 คน เล่นฟุตบอลและบาส 10 คน ฟุตบอลและวอลเลย์ 8 คน บาสและวอลเลย์ 7 คน เล่นทั้งสามชนิด 4 คน</p>
+        <div class="sol">\(n(F\cup B\cup V)=30+25+20-10-8-7+4=54\) จึงไม่เล่นเลย \(60-54=6\) คน และเล่นฟุตบอลอย่างเดียว \(30-10-8+4=16\) คน</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3 หาส่วนที่ซ้อนกัน</b>
+        <div class="sol">ถ้า \(n(A)=12\), \(n(B)=15\), \(n(A\cup B)=20\) จะได้ \(n(A\cap B)=12+15-20=7\)</div></div>
+      <details class="try"><summary>ลองทำ <span>ผู้ใหญ่ 50 คน ดื่มกาแฟ 30 คน ดื่มชา 25 คน ไม่ดื่มทั้งสองอย่าง 10 คน มีกี่คนที่ดื่มทั้งสองอย่าง</span></summary><div class="ans">\(n(A\cup B)=50-10=40\) จึงได้ \(n(A\cap B)=30+25-40=15\) คน</div></details>
+    </div>
+    <div class="tool">
+      <h3>เครื่องคิดโจทย์สำรวจ 2 เซต</h3>
+      <div class="ctl">
+        <label for="cU">\(n(U)\)<input type="number" id="cU" value="40" min="0" max="999"></label>
+        <label for="cA">\(n(A)\)<input type="number" id="cA" value="25" min="0" max="999"></label>
+        <label for="cB">\(n(B)\)<input type="number" id="cB" value="18" min="0" max="999"></label>
+        <label for="cAB">\(n(A\cap B)\)<input type="number" id="cAB" value="8" min="0" max="999"></label>
+      </div>
+      <div class="err" id="cErr"></div>
+      <div class="fig" style="height:240px"><svg id="cVenn" role="img" aria-label="แผนภาพเวนน์แสดงจำนวนสมาชิกในแต่ละส่วน"></svg></div>
+      <div class="work" id="cOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2>แบบทดสอบท้ายหน่วย</h2>
+    <p style="margin-top:10px">8 ข้อ กดเลือกคำตอบแล้วดูเฉลยได้ทันที</p>
+    <div class="qs" id="qs"></div>
+    <div class="score"><span id="score"></span><button class="btn" id="qReset">ทำใหม่</button></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap next"><a href="index.html">← หน้าแรก</a><a class="btn" href="unit2.html" style="text-decoration:none">หน่วยที่ 2 ตรรกศาสตร์เบื้องต้น →</a></div></section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div><b class="brand" style="font-size:18px">ห้องเรียนคณิตศาสตร์ ม.4</b><br>กลุ่มสาระการเรียนรู้คณิตศาสตร์ · รายวิชาคณิตศาสตร์พื้นฐาน</div>
+    <div>ภาคเรียนที่ 1 · เซต · <a href="unit2.html">ตรรกศาสตร์เบื้องต้น</a><br>ภาคเรียนที่ 2 · <a href="unit3.html">หลักการนับเบื้องต้นและความน่าจะเป็น</a></div>
+    <div><small>ชื่อโรงเรียนและช่องทางติดต่อครูใส่เพิ่มได้ตรงนี้</small></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const setTex=a=>a.length?`\\{${a.join(',')}\\}`:'\\varnothing';
+
+/* Venn renderer: regions a (A only), b (B only), ab (both), o (outside) */
+const venn=(W,H,on,lab,o)=>{
+  const x0=6,y0=6,w=W-12,h=H-12,r=Math.max(30,Math.min(h/2-14,W*.2)),cy=y0+h/2+4,ca=W/2-r*.55,cb=W/2+r*.55,id=o.id;
+  const f=k=>on.includes(k)?o.hi:o.base;
+  let s=`<defs><clipPath id="${id}cb"><circle cx="${cb}" cy="${cy}" r="${r}"/></clipPath>
+<mask id="${id}ma"><rect x="0" y="0" width="${W}" height="${H}" fill="#000"/><circle cx="${ca}" cy="${cy}" r="${r}" fill="#fff"/><circle cx="${cb}" cy="${cy}" r="${r}" fill="#000"/></mask>
+<mask id="${id}mb"><rect x="0" y="0" width="${W}" height="${H}" fill="#000"/><circle cx="${cb}" cy="${cy}" r="${r}" fill="#fff"/><circle cx="${ca}" cy="${cy}" r="${r}" fill="#000"/></mask>
+<mask id="${id}mo"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/><circle cx="${ca}" cy="${cy}" r="${r}" fill="#000"/><circle cx="${cb}" cy="${cy}" r="${r}" fill="#000"/></mask></defs>
+<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="12" fill="${f('o')}" mask="url(#${id}mo)"/>
+<circle cx="${ca}" cy="${cy}" r="${r}" fill="${f('a')}" mask="url(#${id}ma)"/>
+<circle cx="${cb}" cy="${cy}" r="${r}" fill="${f('b')}" mask="url(#${id}mb)"/>
+<circle cx="${ca}" cy="${cy}" r="${r}" fill="${f('ab')}" clip-path="url(#${id}cb)"/>
+<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="12" fill="none" stroke="${o.line}" stroke-width="2.5"/>
+<circle cx="${ca}" cy="${cy}" r="${r}" fill="none" stroke="${o.line}" stroke-width="2.5"/><circle cx="${cb}" cy="${cy}" r="${r}" fill="none" stroke="${o.line}" stroke-width="2.5"/>
+<text x="${x0+12}" y="${y0+24}" font-size="17" font-weight="600" fill="${o.txt}">U</text>
+<text x="${ca-r*.72}" y="${cy-r*.78}" font-size="18" font-weight="600" fill="${o.txt}" text-anchor="middle">A</text>
+<text x="${cb+r*.72}" y="${cy-r*.78}" font-size="18" font-weight="600" fill="${o.txt}" text-anchor="middle">B</text>`;
+  const fs=o.fs||(o.big?22:15),step=fs*1.35;
+  const put=(items,cx,cyy,maxCols)=>{const cols=Math.min(maxCols,Math.ceil(items.length/5)||1),rows=Math.ceil(items.length/cols);items.forEach((t,i)=>{const c=i%cols,rr=Math.floor(i/cols);s+=`<text x="${cx+(c-(cols-1)/2)*26}" y="${cyy+(rr-(rows-1)/2)*step+fs/3}" font-size="${fs}" font-weight="600" fill="${o.txt}" text-anchor="middle">${M.esc(t)}</text>`})};
+  put(lab.a||[],ca-r*.5,cy,2);put(lab.b||[],cb+r*.5,cy,2);put(lab.ab||[],W/2,cy,1+((lab.ab||[]).length>5));
+  const out=lab.o||[];
+  if(o.big&&out.length)s+=`<text x="${x0+w-14}" y="${y0+h-14}" font-size="${fs}" font-weight="600" fill="${o.txt}" text-anchor="end">${M.esc(out[0])}</text>`;
+  else out.forEach((t,i)=>{const half=Math.ceil(out.length/2),top=i<half,k=top?i:i-half;s+=`<text x="${top?x0+w-16-k*24:x0+16+k*24}" y="${top?y0+22:y0+h-12}" font-size="${fs}" font-weight="600" fill="${o.txt}" text-anchor="middle">${M.esc(t)}</text>`});
+  return s;
+};
+
+/* hero */
+const HA=[1,2,3,4,5],HB=[2,4,6,8,10],HU=[...Array(10)].map((_,i)=>i+1);
+const OPS=[['A\\cup B','A ∪ B',['a','b','ab']],['A\\cap B','A ∩ B',['ab']],['A-B','A − B',['a']],['B-A','B − A',['b']],["A'","A′",['b','o']],["B'","B′",['a','o']],["(A\\cup B)'","(A ∪ B)′",['o']],["(A\\cap B)'","(A ∩ B)′",['a','b','o']]];
+const split=(A,B,U)=>({a:A.filter(x=>!B.includes(x)),b:B.filter(x=>!A.includes(x)),ab:A.filter(x=>B.includes(x)),o:U.filter(x=>!A.includes(x)&&!B.includes(x))});
+let hi=0;
+const drawHero=()=>{
+  const reg=split(HA,HB,HU),lab={a:reg.a.map(String),b:reg.b.map(String),ab:reg.ab.map(String),o:reg.o.map(String)};
+  $('scene').innerHTML=`<g transform="translate(250 0)">`+venn(500,320,OPS[hi][2],lab,{id:'h',hi:'#ffc93c',base:'#ffffff',line:'#1c3d8c',txt:'#1e1a26',fs:20})+`</g>
+<text x="40" y="120" font-size="120" fill="#fff" opacity=".18" font-family="Mitr">{ }</text><text x="800" y="290" font-size="120" fill="#fff" opacity=".18" font-family="Mitr">∈</text>`;
+  $('heroOp').textContent=`แสดง ${OPS[(hi+1)%OPS.length][1]}`;
+};
+drawHero();
+$('heroOp').onclick=()=>{hi=(hi+1)%OPS.length;drawHero();$('heroOp').textContent=`กำลังแสดง ${OPS[hi][1]} · ถัดไป`};
+
+/* set-builder tool */
+const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const COND={even:[n=>n%2===0,'x \\text{ เป็นจำนวนคู่}'],odd:[n=>Math.abs(n%2)===1,'x \\text{ เป็นจำนวนคี่}'],prime:[isPrime,'x \\text{ เป็นจำนวนเฉพาะ}'],sq:[n=>n>=0&&Number.isInteger(Math.sqrt(n)),'x \\text{ เป็นกำลังสองสมบูรณ์}'],d24:[n=>n!==0&&24%n===0,'x \\text{ หาร } 24 \\text{ ลงตัว}'],m3:[n=>n%3===0,'3 \\text{ หาร } x \\text{ ลงตัว}']};
+const sb=()=>{
+  let lo=Math.round(+$('lo').value||0),hi2=Math.round(+$('hi').value||0);lo=Math.max(-30,Math.min(60,lo));hi2=Math.max(-30,Math.min(60,hi2));
+  const [fn,txt]=COND[$('cond').value],els=[];for(let x=lo;x<=hi2;x++)if(fn(x))els.push(x);
+  M.tex($('sbBuild'),`A=\\{x\\in\\mathbb{Z}\\mid ${lo}\\le x\\le ${hi2},\\ ${txt}\\}`,true);
+  M.tex($('sbOut'),'A='+(els.length>14?`\\{${els.slice(0,6).join(',')},\\ldots,${els.at(-1)}\\}`:setTex(els)));
+  $('sbNote').textContent=lo>hi2?'ค่าเริ่มต้นมากกว่าค่าสุดท้าย จึงไม่มีจำนวนใดอยู่ในช่วง':`n(A) = ${els.length}`+(els.length?'':' เป็นเซตว่าง');
+};
+['cond','lo','hi'].forEach(id=>$(id).addEventListener('input',sb));sb();
+
+/* power set tool */
+const ps=()=>{
+  const raw=$('psIn').value.split(/[,\s]+/).filter(Boolean),el=[...new Set(raw)];
+  $('psErr').textContent='';$('psList').innerHTML='';
+  if(el.some(t=>!/^[A-Za-z0-9]{1,3}$/.test(t))){$('psErr').textContent='ใช้ตัวอักษรภาษาอังกฤษหรือตัวเลข ตัวละไม่เกิน 3 ตัวอักษร';$('psOut').textContent='';return}
+  if(el.length>5){$('psErr').textContent='ใส่สมาชิกได้ไม่เกิน 5 ตัว (จะมีสับเซต 32 เซต)';$('psOut').textContent='';return}
+  const n=el.length,subs=[];for(let m=0;m<2**n;m++)subs.push(el.filter((_,i)=>m>>i&1));
+  subs.sort((a,b)=>a.length-b.length);
+  M.tex($('psOut'),`n(A)=${n}\\ \\Rightarrow\\ n(P(A))=2^{${n}}=${2**n}`);
+  let h='';for(let k=0;k<=n;k++){const g=subs.filter(s=>s.length===k);h+=`<p class="work" style="margin:10px 0 2px">สับเซตที่มีสมาชิก ${k} ตัว (${g.length} เซต)</p><div class="subsets">${g.map(s=>`<span>${M.ts(setTex(s))}</span>`).join('')}</div>`}
+  $('psList').innerHTML=h;
+};
+$('psIn').addEventListener('input',ps);ps();
+
+/* venn operations tool */
+let cur=0;
+$('ops').innerHTML=OPS.map((o,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${M.ts(o[0])}</button>`).join('');
+const parse=v=>v.split(/[,\s]+/).filter(Boolean).map(Number);
+const vv=$('venn');
+const drawV=()=>{
+  const A=[...new Set(parse($('vA').value))],B=[...new Set(parse($('vB').value))],bad=[...A,...B].filter(x=>!Number.isInteger(x)||x<1||x>10);
+  $('vErr').textContent=bad.length?'สมาชิกต้องเป็นจำนวนเต็ม 1 ถึง 10 เท่านั้น':'';
+  const a=A.filter(x=>!bad.includes(x)).sort((p,q)=>p-q),b=B.filter(x=>!bad.includes(x)).sort((p,q)=>p-q),reg=split(a,b,HU),on=OPS[cur][2];
+  const W=vv.clientWidth,H=vv.clientHeight;
+  vv.innerHTML=venn(W,H,on,{a:reg.a.map(String),b:reg.b.map(String),ab:reg.ab.map(String),o:reg.o.map(String)},{id:'v',hi:css('--sun'),base:'transparent',line:css('--ink'),txt:css('--ink')});
+  const res=on.flatMap(k=>reg[k]).sort((p,q)=>p-q);
+  $('vOut').innerHTML=`${M.ts(`A=${setTex(a)},\\ B=${setTex(b)}`)}<br>${M.ts(`${OPS[cur][0]}=${setTex(res)}`)} &nbsp;มีสมาชิก ${res.length} ตัว`;
+};
+$('ops').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=+b.dataset.i;document.querySelectorAll('#ops .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawV()});
+['vA','vB'].forEach(id=>$(id).addEventListener('input',drawV));
+const vRO=new ResizeObserver(drawV);vRO.observe(vv);
+
+/* survey counts tool */
+const cv=$('cVenn');
+const drawC=()=>{
+  const g=id=>Math.max(0,Math.round(+$(id).value||0)),U=g('cU'),A=g('cA'),B=g('cB'),AB=g('cAB'),un=A+B-AB;
+  let err='';
+  if(AB>Math.min(A,B))err='n(A∩B) ต้องไม่มากกว่า n(A) และ n(B)';else if(un>U)err='n(A∪B) มากกว่า n(U) ข้อมูลขัดแย้งกัน';
+  $('cErr').textContent=err;
+  const W=cv.clientWidth,H=cv.clientHeight;
+  if(err){cv.innerHTML='';$('cOut').textContent='';return}
+  cv.innerHTML=venn(W,H,[],{a:[String(A-AB)],b:[String(B-AB)],ab:[String(AB)],o:[String(U-un)]},{id:'c',hi:'',base:css('--card'),line:css('--ink'),txt:css('--ink'),big:true});
+  $('cOut').innerHTML=`${M.ts(`n(A\\cup B)=${A}+${B}-${AB}=${un}`)}<br>${M.ts(`n\\big((A\\cup B)'\\big)=${U}-${un}=${U-un}`)} &nbsp;ไม่อยู่ในทั้งสองเซต<br>${M.ts(`n(A-B)=${A-AB},\\ n(B-A)=${B-AB}`)} &nbsp;อยู่ในเซตเดียว`;
+};
+['cU','cA','cB','cAB'].forEach(id=>$(id).addEventListener('input',drawC));
+const cRO=new ResizeObserver(drawC);cRO.observe(cv);
+
+/* quiz */
+M.quiz([
+ ['\\(A=\\{x\\in\\mathbb{Z}\\mid -1\\le x\\le 2\\}\\) มีสมาชิกกี่ตัว',['2','3','4','5'],2,'\\(A=\\{-1,0,1,2\\}\\) มี 4 ตัว'],
+ ['ข้อใดเป็นเซตว่าง',['\\(\\{0\\}\\)','\\(\\{\\varnothing\\}\\)','\\(\\{x\\in\\mathbb{N}\\mid x<1\\}\\)','\\(\\{x\\mid x^2=1\\}\\)'],2,'ไม่มีจำนวนนับที่น้อยกว่า 1 ส่วน \\(\\{0\\}\\) และ \\(\\{\\varnothing\\}\\) มีสมาชิก 1 ตัว'],
+ ['ถ้า \\(n(A)=3\\) แล้ว \\(A\\) มีสับเซตทั้งหมดกี่เซต',['3','6','8','9'],2,'\\(2^3=8\\) เซต'],
+ ['\\(A=\\{1,2,3\\}\\), \\(B=\\{3,4\\}\\) แล้ว \\(A\\cup B\\) คือ',['\\(\\{3\\}\\)','\\(\\{1,2\\}\\)','\\(\\{1,2,3,4\\}\\)','\\(\\{4\\}\\)'],2,'รวมสมาชิกของทั้งสองเซต เขียน 3 ครั้งเดียว'],
+ ['\\(U=\\{1,2,3,4,5,6\\}\\), \\(A=\\{1,2,3\\}\\) แล้ว \\(A\'\\) คือ',['\\(\\{1,2,3\\}\\)','\\(\\{4,5,6\\}\\)','\\(\\varnothing\\)','\\(U\\)'],1,'สมาชิกของ \\(U\\) ที่ไม่อยู่ใน \\(A\\)'],
+ ['\\(A=\\{1,2,3,4\\}\\), \\(B=\\{2,4,6\\}\\) แล้ว \\(A-B\\) คือ',['\\(\\{1,3\\}\\)','\\(\\{6\\}\\)','\\(\\{2,4\\}\\)','\\(\\{1,3,6\\}\\)'],0,'อยู่ใน \\(A\\) แต่ไม่อยู่ใน \\(B\\)'],
+ ['\\(n(A)=20\\), \\(n(B)=15\\), \\(n(A\\cap B)=5\\) แล้ว \\(n(A\\cup B)\\) เท่ากับ',['30','35','40','25'],0,'\\(20+15-5=30\\)'],
+ ['ให้ \\(A=\\{1,\\{2\\}\\}\\) ข้อใดถูก',['\\(2\\in A\\)','\\(\\{2\\}\\in A\\)','\\(\\{2\\}\\subset A\\)','\\(1\\subset A\\)'],1,'\\(\\{2\\}\\) เป็นสมาชิกตัวหนึ่งของ \\(A\\) ส่วน \\(2\\) ไม่ใช่สมาชิก']
+],$('qs'),$('score'),$('qReset'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตรรกศาสตร์เบื้องต้น ม.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-u="2">
+<nav class="nav" aria-label="เมนูหลัก">
+  <a class="brand" href="index.html">ห้องเรียนคณิตศาสตร์ ม.4</a>
+  <span class="t">ภาคเรียนที่ 1</span><a href="unit1.html">เซต</a><a href="unit2.html" aria-current="page">ตรรกศาสตร์</a>
+  <span class="t">ภาคเรียนที่ 2</span><a href="unit3.html">การนับและความน่าจะเป็น</a>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div><span class="unit">ภาคเรียนที่ 1 · หน่วยการเรียนรู้ที่ 2</span>
+      <h1>ตรรกศาสตร์เบื้องต้น</h1></div>
+      <p>ตรรกศาสตร์คือการศึกษาการให้เหตุผล หน่วยนี้เริ่มจากการแยกว่าประโยคใดเป็นประพจน์ เชื่อมประพจน์ด้วย “และ หรือ ถ้า…แล้ว ก็ต่อเมื่อ” หาค่าความจริง สร้างตาราง ไปจนถึงตรวจรูปแบบที่สมมูลกันและสัจนิรันดร์</p>
+    </div>
+    <div class="scene">
+      <svg id="scene" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="สวิตช์ p และ q ต่อเข้ากับตัวเชื่อม ถ้า...แล้ว และหลอดไฟแสดงค่าความจริง"></svg>
+      <button class="btn roll" id="heroSw">เปลี่ยนค่า p, q</button>
+    </div>
+  </div>
+</header>
+<div class="sub scroll" aria-label="หัวข้อในหน่วย"><a href="#plan">กำหนดการ</a><a href="#prop">1. ประพจน์</a><a href="#conn">2. การเชื่อมประพจน์</a><a href="#value">3. หาค่าความจริง</a><a href="#table">4. ตารางค่าความจริง</a><a href="#equiv">5. สมมูล</a><a href="#taut">6. สัจนิรันดร์</a><a href="#quiz">แบบทดสอบ</a></div>
+
+<section class="band" id="plan">
+  <div class="wrap plan">
+    <div>
+      <h2>เรียนอะไร ได้อะไร</h2>
+      <p style="margin-top:12px">ตัวชี้วัด ค 1.1 ม.4/1 เข้าใจและใช้ความรู้เกี่ยวกับเซตและตรรกศาสตร์เบื้องต้นในการสื่อสารและสื่อความหมายทางคณิตศาสตร์ เมื่อเรียนจบนักเรียนจะสามารถ</p>
+      <ul class="goals">
+        <li>จำแนกได้ว่าข้อความใดเป็นประพจน์ ข้อความใดไม่เป็นประพจน์</li>
+        <li>หาค่าความจริงของประพจน์ที่มีตัวเชื่อม</li>
+        <li>ใช้ความรู้เกี่ยวกับตรรกศาสตร์เบื้องต้นในการสื่อสารทางคณิตศาสตร์</li>
+      </ul>
+    </div>
+    <ol class="weeks">
+      <li><div class="wk">10<small>สัปดาห์</small></div><div><a href="#prop">ประพจน์</a><span>ข้อความที่มีค่าความจริงจริงหรือเท็จอย่างใดอย่างหนึ่ง</span></div></li>
+      <li><div class="wk">11<small>สัปดาห์</small></div><div><a href="#conn">การเชื่อมประพจน์</a><span>\(\wedge,\ \vee,\ \rightarrow,\ \leftrightarrow\) และนิเสธ \(\sim\)</span></div></li>
+      <li><div class="wk">12–13<small>สัปดาห์</small></div><div><a href="#value">การหาค่าความจริงของรูปแบบของประพจน์</a><span>รวมทั้งการหาค่าความจริงย้อนกลับ</span></div></li>
+      <li><div class="wk">14–15<small>สัปดาห์</small></div><div><a href="#table">การสร้างตารางค่าความจริง</a><span>ตัวแปร \(n\) ตัว มี \(2^n\) กรณี</span></div></li>
+      <li><div class="wk">16–17<small>สัปดาห์</small></div><div><a href="#equiv">รูปแบบของประพจน์ที่สมมูลกัน</a><span>และนิเสธของประพจน์</span></div></li>
+      <li><div class="wk">18–19<small>สัปดาห์</small></div><div><a href="#taut">สัจนิรันดร์</a><span>ตรวจด้วยตารางและวิธีหาข้อขัดแย้ง</span></div></li>
+      <li class="exam"><div class="wk">20<small>สัปดาห์</small></div><div><b>สอบปลายภาค</b><span>กำหนดการภาคเรียนที่ 1 เป็นตัวอย่าง ปรับตามปฏิทินโรงเรียนได้</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band topic" id="prop">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">1</span>
+      <h2>ประพจน์</h2>
+      <p style="margin-top:12px"><b>ประพจน์</b> คือประโยคบอกเล่าหรือปฏิเสธที่มีค่าความจริงเป็น <b>จริง (T)</b> หรือ <b>เท็จ (F)</b> อย่างใดอย่างหนึ่งเท่านั้น ประโยคคำถาม คำสั่ง ขอร้อง อุทาน และ <b>ประโยคเปิด</b> (มีตัวแปร ยังบอกค่าความจริงไม่ได้) ไม่เป็นประพจน์</p>
+      <div class="ex"><b>ตัวอย่างที่ 1</b>
+        <div class="sol">“\(2+5=7\)” เป็นประพจน์ ค่าความจริงจริง · “6 เป็นจำนวนเฉพาะ” เป็นประพจน์ ค่าความจริงเท็จ · “\(x+3=10\)” ไม่เป็นประพจน์ เพราะเป็นประโยคเปิด · “กรุณาปิดประตู” ไม่เป็นประพจน์ เพราะเป็นคำขอร้อง</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 ประพจน์ที่เป็นเท็จก็ยังเป็นประพจน์</b>
+        <div class="sol">“\(\sqrt{2}\) เป็นจำนวนตรรกยะ” มีค่าความจริงเท็จ แต่บอกค่าความจริงได้แน่นอน จึงเป็นประพจน์</div></div>
+      <details class="try"><summary>ลองทำ <span>“จำนวนจริงทุกจำนวนยกกำลังสองแล้วไม่เป็นลบ” เป็นประพจน์หรือไม่</span></summary><div class="ans">เป็นประพจน์ ค่าความจริงจริง เพราะ \(x^2\ge 0\) สำหรับทุกจำนวนจริง \(x\)</div></details>
+    </div>
+    <div class="tool">
+      <h3>แยกประโยค: เป็นประพจน์หรือไม่</h3>
+      <p class="work" style="margin:0 0 8px">กดคำตอบของแต่ละประโยค <span id="sortScore"></span></p>
+      <div id="sort" style="display:grid;gap:10px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="conn">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">2</span>
+      <h2>การเชื่อมประพจน์</h2>
+      <div class="scroll"><table class="tt" aria-label="ตารางค่าความจริงของตัวเชื่อม"><thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(\sim p\)</th><th>\(p\wedge q\)</th><th>\(p\vee q\)</th><th>\(p\rightarrow q\)</th><th>\(p\leftrightarrow q\)</th></tr></thead>
+      <tbody><tr><td class="T">T</td><td class="T">T</td><td class="F">F</td><td class="T">T</td><td class="T">T</td><td class="T">T</td><td class="T">T</td></tr><tr><td class="T">T</td><td class="F">F</td><td class="F">F</td><td class="F">F</td><td class="T">T</td><td class="F">F</td><td class="F">F</td></tr><tr><td class="F">F</td><td class="T">T</td><td class="T">T</td><td class="F">F</td><td class="T">T</td><td class="T">T</td><td class="F">F</td></tr><tr><td class="F">F</td><td class="F">F</td><td class="T">T</td><td class="F">F</td><td class="F">F</td><td class="T">T</td><td class="T">T</td></tr></tbody></table></div>
+      <h3>จำให้ขึ้นใจ</h3>
+      <p>\(p\wedge q\) (และ) จริงเมื่อจริงทั้งคู่ · \(p\vee q\) (หรือ) เท็จเมื่อเท็จทั้งคู่ · \(p\rightarrow q\) (ถ้า…แล้ว) เท็จกรณีเดียวคือ \(T\rightarrow F\) · \(p\leftrightarrow q\) (ก็ต่อเมื่อ) จริงเมื่อค่าความจริงเหมือนกัน · \(\sim p\) (นิเสธ) ค่าตรงข้าม</p>
+      <div class="ex"><b>ตัวอย่าง</b>
+        <p>\(p\): 2 เป็นจำนวนคู่ (T) และ \(q\): \(3>5\) (F)</p>
+        <div class="sol">\(p\wedge q\equiv F\) · \(p\vee q\equiv T\) · \(p\rightarrow q\equiv F\) · \(q\rightarrow p\equiv T\) · \(p\leftrightarrow q\equiv F\) · \(\sim q\equiv T\)</div></div>
+      <details class="try"><summary>ลองทำ <span>“ถ้า \(1>2\) แล้ว ดวงอาทิตย์ขึ้นทางทิศตะวันตก” มีค่าความจริงเป็นอะไร</span></summary><div class="ans">จริง เพราะเหตุ \(1>2\) เป็นเท็จ และ \(F\rightarrow F\equiv T\)</div></details>
+    </div>
+    <div class="tool">
+      <h3>สวิตช์ค่าความจริง</h3>
+      <div class="chips"><button class="chip" id="swp" aria-pressed="true">p = T</button><button class="chip" id="swq" aria-pressed="false">q = F</button></div>
+      <div id="swOut" style="display:grid;gap:8px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="value">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">3</span>
+      <h2>การหาค่าความจริงของรูปแบบของประพจน์</h2>
+      <p style="margin-top:12px">แทนค่าความจริงของ \(p, q, r\) แล้วหาค่าจากวงเล็บในสุดออกมาทีละชั้น</p>
+      <div class="ex"><b>ตัวอย่างที่ 1</b>
+        <p>ให้ \(p\equiv T,\ q\equiv F,\ r\equiv T\) หาค่าความจริงของ \((p\wedge q)\rightarrow r\)</p>
+        <div class="sol">\(p\wedge q\equiv T\wedge F\equiv F\) จึงได้ \(F\rightarrow T\equiv T\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2</b>
+        <p>ค่าเดิม หาค่าความจริงของ \(\sim(p\vee q)\leftrightarrow(r\wedge\sim q)\)</p>
+        <div class="sol">\(\sim(T\vee F)\equiv\sim T\equiv F\) และ \(r\wedge\sim q\equiv T\wedge T\equiv T\) จึงได้ \(F\leftrightarrow T\equiv F\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3 หาค่าความจริงย้อนกลับ</b>
+        <p>ถ้า \(p\rightarrow q\) เป็นเท็จ จงหาค่าความจริงของ \((p\vee r)\rightarrow q\)</p>
+        <div class="sol">\(p\rightarrow q\) เท็จได้กรณีเดียว คือ \(p\equiv T,\ q\equiv F\) จึงได้ \(p\vee r\equiv T\) ไม่ว่า \(r\) เป็นอะไร และ \(T\rightarrow F\equiv F\)</div></div>
+      <details class="try"><summary>ลองทำ <span>\(p\equiv F,\ q\equiv T,\ r\equiv F\) หาค่าของ \((p\rightarrow r)\leftrightarrow q\)</span></summary><div class="ans">\(p\rightarrow r\equiv F\rightarrow F\equiv T\) จึงได้ \(T\leftrightarrow T\equiv T\)</div></details>
+      <details class="try"><summary>ลองทำ <span>ถ้า \(p\vee q\) เป็นเท็จ หาค่าของ \(p\rightarrow(q\wedge r)\)</span></summary><div class="ans">\(p\equiv F,\ q\equiv F\) เหตุเป็นเท็จ จึงได้ \(F\rightarrow(\ldots)\equiv T\)</div></details>
+    </div>
+    <div class="tool" id="evTool">
+      <h3>หาค่าความจริงทีละขั้น</h3>
+      <div class="chips" id="evVars"></div>
+      <div class="ctl"><label class="wide" for="ev">รูปแบบของประพจน์<input type="text" id="ev" value="~(p∨q)↔(r∧~q)" autocomplete="off" spellcheck="false"></label></div>
+      <div class="keys" data-for="ev"></div>
+      <div class="err" id="evErr"></div>
+      <div id="evSteps" class="work"></div>
+      <div class="out sm" id="evOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="table">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">4</span>
+      <h2>การสร้างตารางค่าความจริง</h2>
+      <div class="rule">\[\text{ตัวแปร } n \text{ ตัว มีกรณีทั้งหมด } 2^n \text{ กรณี}\]</div>
+      <p>เรียงกรณีให้ครบ: คอลัมน์ \(p\) สลับทีละครึ่ง คอลัมน์ \(q\) สลับทีละครึ่งของครึ่ง ไปเรื่อย ๆ แล้วเพิ่มคอลัมน์ของรูปแบบย่อยจากในสุดออกมา</p>
+      <div class="ex"><b>ตัวอย่าง</b>
+        <p>สร้างตารางค่าความจริงของ \(p\rightarrow(q\vee\sim p)\)</p>
+        <div class="sol">มี 2 ตัวแปร จึงมี 4 กรณี คอลัมน์ \(\sim p\) ได้ F F T T, คอลัมน์ \(q\vee\sim p\) ได้ T F T T และคอลัมน์สุดท้ายได้ T F T T ลองพิมพ์ในเครื่องมือข้าง ๆ เพื่อตรวจ</div></div>
+      <details class="try"><summary>ลองทำ <span>รูปแบบที่มีตัวแปร \(p, q, r, s\) มีตารางกี่แถว</span></summary><div class="ans">\(2^4=16\) แถว</div></details>
+    </div>
+    <div class="tool">
+      <h3>เครื่องสร้างตารางค่าความจริง</h3>
+      <div class="chips" data-preset="tt"></div>
+      <div class="ctl"><label class="wide" for="tt">รูปแบบของประพจน์<input type="text" id="tt" value="p→(q∨~p)" autocomplete="off" spellcheck="false"></label></div>
+      <div class="keys" data-for="tt"></div>
+      <div class="err" id="ttErr"></div>
+      <div class="scroll" id="ttTable"></div>
+      <div class="verdict" id="ttVerdict"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="equiv">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">5</span>
+      <h2>รูปแบบของประพจน์ที่สมมูลกัน</h2>
+      <p style="margin-top:12px">รูปแบบสองรูปแบบ <b>สมมูลกัน</b> (\(\equiv\)) เมื่อมีค่าความจริงตรงกันทุกกรณี</p>
+      <div class="rule">\[\begin{aligned}p\rightarrow q&\equiv\ \sim p\vee q\ \equiv\ \sim q\rightarrow\sim p\\ \sim(p\wedge q)&\equiv\ \sim p\vee\sim q\\ \sim(p\vee q)&\equiv\ \sim p\wedge\sim q\\ \sim(p\rightarrow q)&\equiv\ p\wedge\sim q\\ p\leftrightarrow q&\equiv(p\rightarrow q)\wedge(q\rightarrow p)\end{aligned}\]</div>
+      <div class="ex"><b>ตัวอย่างที่ 1 นิเสธของ “ถ้า…แล้ว”</b>
+        <p>หานิเสธของ “ถ้าฝนตก แล้วถนนเปียก”</p>
+        <div class="sol">\(\sim(p\rightarrow q)\equiv p\wedge\sim q\) จึงได้ “ฝนตก และถนนไม่เปียก”</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 ลดรูป</b>
+        <div class="sol">\(\sim(p\wedge\sim q)\equiv\ \sim p\vee q\equiv p\rightarrow q\)</div></div>
+      <details class="try"><summary>ลองทำ <span>\(p\rightarrow q\) สมมูลกับ \(q\rightarrow p\) หรือไม่</span></summary><div class="ans">ไม่สมมูล เมื่อ \(p\equiv F,\ q\equiv T\) จะได้ \(p\rightarrow q\equiv T\) แต่ \(q\rightarrow p\equiv F\) ลองตรวจในเครื่องมือข้าง ๆ</div></details>
+    </div>
+    <div class="tool">
+      <h3>ตรวจการสมมูล</h3>
+      <div class="chips" data-preset="eq"></div>
+      <div class="ctl">
+        <label class="wide" for="e1">รูปแบบที่ 1<input type="text" id="e1" value="p→q" autocomplete="off" spellcheck="false"></label>
+        <label class="wide" for="e2">รูปแบบที่ 2<input type="text" id="e2" value="~q→~p" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="keys" data-for="e1"></div>
+      <div class="err" id="eqErr"></div>
+      <div class="scroll" id="eqTable"></div>
+      <div class="verdict" id="eqVerdict"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="taut">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">6</span>
+      <h2>สัจนิรันดร์</h2>
+      <p style="margin-top:12px"><b>สัจนิรันดร์</b> คือรูปแบบของประพจน์ที่มีค่าความจริงเป็นจริงทุกกรณี ตรวจได้ 2 วิธี คือสร้างตารางค่าความจริง หรือ <b>หาข้อขัดแย้ง</b>: สมมติให้เป็นเท็จ ถ้าหาค่าตัวแปรไม่ได้เพราะขัดแย้งกัน แสดงว่าเป็นสัจนิรันดร์</p>
+      <div class="ex"><b>ตัวอย่างที่ 1</b>
+        <div class="sol">\(p\vee\sim p\) เป็นสัจนิรันดร์ เพราะ \(p\) กับ \(\sim p\) ต้องมีตัวหนึ่งจริงเสมอ</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 วิธีหาข้อขัดแย้ง</b>
+        <p>ตรวจว่า \([(p\rightarrow q)\wedge p]\rightarrow q\) เป็นสัจนิรันดร์หรือไม่</p>
+        <div class="sol">สมมติเป็นเท็จ จะได้ \((p\rightarrow q)\wedge p\equiv T\) และ \(q\equiv F\) จึงได้ \(p\equiv T\) และ \(p\rightarrow q\equiv T\) ซึ่งบังคับให้ \(q\equiv T\) ขัดแย้งกับ \(q\equiv F\) จึงเป็นสัจนิรันดร์</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3 ไม่เป็นสัจนิรันดร์</b>
+        <div class="sol">\((p\rightarrow q)\rightarrow(q\rightarrow p)\) เมื่อ \(p\equiv F,\ q\equiv T\) ได้ \(T\rightarrow F\equiv F\) จึงไม่เป็นสัจนิรันดร์</div></div>
+      <details class="try"><summary>ลองทำ <span>\([(p\rightarrow q)\wedge(q\rightarrow r)]\rightarrow(p\rightarrow r)\) เป็นสัจนิรันดร์หรือไม่</span></summary><div class="ans">เป็น สมมติเท็จจะได้ \(p\equiv T,\ r\equiv F\) แล้ว \(p\rightarrow q\equiv T\) บังคับ \(q\equiv T\) แต่ \(q\rightarrow r\equiv T\) บังคับ \(q\equiv F\) ขัดแย้งกัน</div></details>
+    </div>
+    <div class="tool">
+      <h3>ตรวจสัจนิรันดร์</h3>
+      <div class="chips" data-preset="ta"></div>
+      <div class="ctl"><label class="wide" for="ta">รูปแบบของประพจน์<input type="text" id="ta" value="((p→q)∧p)→q" autocomplete="off" spellcheck="false"></label></div>
+      <div class="keys" data-for="ta"></div>
+      <div class="err" id="taErr"></div>
+      <div class="scroll" id="taTable"></div>
+      <div class="verdict" id="taVerdict"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2>แบบทดสอบท้ายหน่วย</h2>
+    <p style="margin-top:10px">8 ข้อ กดเลือกคำตอบแล้วดูเฉลยได้ทันที</p>
+    <div class="qs" id="qs"></div>
+    <div class="score"><span id="score"></span><button class="btn" id="qReset">ทำใหม่</button></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap next"><a href="unit1.html">← หน่วยที่ 1 เซต</a><a class="btn" href="unit3.html" style="text-decoration:none">หน่วยที่ 3 การนับและความน่าจะเป็น →</a></div></section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div><b class="brand" style="font-size:18px">ห้องเรียนคณิตศาสตร์ ม.4</b><br>กลุ่มสาระการเรียนรู้คณิตศาสตร์ · รายวิชาคณิตศาสตร์พื้นฐาน</div>
+    <div>ภาคเรียนที่ 1 · <a href="unit1.html">เซต</a> · ตรรกศาสตร์เบื้องต้น<br>ภาคเรียนที่ 2 · <a href="unit3.html">หลักการนับเบื้องต้นและความน่าจะเป็น</a></div>
+    <div><small>ชื่อโรงเรียนและช่องทางติดต่อครูใส่เพิ่มได้ตรงนี้</small></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TF=b=>b?'T':'F';
+
+/* parser: ~ highest, then ∧, ∨, → (right), ↔ */
+const parse=src=>{
+  const s=src.replace(/<->|<=>/g,'↔').replace(/->|=>/g,'→').replace(/&|\^/g,'∧').replace(/\|/g,'∨').replace(/[¬!]/g,'~').replace(/\s+/g,'');
+  let i=0;
+  const prim=()=>{const c=s[i];
+    if(c==='~'){i++;return{op:'~',a:prim()}}
+    if(c==='('||c==='['){i++;const e=bic();if(s[i]!==')'&&s[i]!==']')throw'วงเล็บไม่ครบคู่';i++;return e}
+    if(/[pqrs]/.test(c||'')){i++;return{v:c}}
+    throw c?`ไม่รู้จักสัญลักษณ์ “${c}” ใช้ได้เฉพาะ p q r s ~ ∧ ∨ → ↔ และวงเล็บ`:'รูปแบบยังไม่ครบ'};
+  const and=()=>{let l=prim();while(s[i]==='∧'){i++;l={op:'∧',a:l,b:prim()}}return l};
+  const or=()=>{let l=and();while(s[i]==='∨'){i++;l={op:'∨',a:l,b:and()}}return l};
+  const imp=()=>{const l=or();if(s[i]==='→'){i++;return{op:'→',a:l,b:imp()}}return l};
+  const bic=()=>{let l=imp();while(s[i]==='↔'){i++;l={op:'↔',a:l,b:imp()}}return l};
+  if(!s)throw'พิมพ์รูปแบบของประพจน์ก่อน';
+  const e=bic();if(i<s.length)throw s[i]===')'?'วงเล็บไม่ครบคู่':`ไม่รู้จักสัญลักษณ์ “${s[i]}”`;return e;
+};
+const OPT={'∧':'\\wedge','∨':'\\vee','→':'\\rightarrow','↔':'\\leftrightarrow'};
+const tx=(n,top)=>n.v?n.v:n.op==='~'?`\\sim ${n.a.v?n.a.v:n.a.op==='~'?tx(n.a):`(${tx(n.a,1)})`}`:(top?'':'(')+`${tx(n.a)}\\ ${OPT[n.op]}\\ ${tx(n.b)}`+(top?'':')');
+const ev=(n,e)=>n.v?e[n.v]:n.op==='~'?!ev(n.a,e):n.op==='∧'?ev(n.a,e)&&ev(n.b,e):n.op==='∨'?ev(n.a,e)||ev(n.b,e):n.op==='→'?!ev(n.a,e)||ev(n.b,e):ev(n.a,e)===ev(n.b,e);
+const vars=(n,set=new Set())=>{if(n.v)set.add(n.v);else{vars(n.a,set);if(n.b)vars(n.b,set)}return set};
+const subs=(n,list=[],seen=new Set())=>{if(n.v)return list;subs(n.a,list,seen);if(n.b)subs(n.b,list,seen);const k=tx(n,1);if(!seen.has(k)){seen.add(k);list.push(n)}return list};
+const rows=vs=>{const k=vs.length,out=[];for(let i=0;i<2**k;i++){const e={};vs.forEach((v,j)=>e[v]=!((i>>(k-1-j))&1));out.push(e)}return out};
+const sortV=s=>[...s].sort();
+
+/* keypads */
+let lastInput=null;
+document.querySelectorAll('input[type=text]').forEach(inp=>inp.addEventListener('focus',()=>lastInput=inp));
+document.querySelectorAll('.keys').forEach(k=>{
+  k.innerHTML=['p','q','r','~','∧','∨','→','↔','(',')','⌫'].map(c=>`<button type="button" data-k="${c}" aria-label="${c==='⌫'?'ลบ':'ใส่ '+c}">${c}</button>`).join('');
+  k.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    const near=k.closest('.tool').querySelector('input[type=text]'),inp=lastInput&&k.closest('.tool').contains(lastInput)?lastInput:near;
+    const st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??st;
+    if(b.dataset.k==='⌫'){const a=st===en?Math.max(0,st-1):st;inp.value=inp.value.slice(0,a)+inp.value.slice(en);inp.setSelectionRange(a,a)}
+    else{inp.value=inp.value.slice(0,st)+b.dataset.k+inp.value.slice(en);inp.setSelectionRange(st+1,st+1)}
+    inp.focus();inp.dispatchEvent(new Event('input'))});
+});
+
+/* table builder used by three tools */
+const table=(trees,vs,mainIdx)=>{
+  const cols=[];trees.forEach((t,ti)=>subs(t).forEach(n=>{const k=tx(n,1);if(!cols.some(c=>c.k===k))cols.push({k,n,main:mainIdx.includes(ti)&&n===t})}));
+  trees.forEach((t,ti)=>{const k=tx(t,1),c=cols.find(c=>c.k===k);if(c&&mainIdx.includes(ti))c.main=true});
+  const R=rows(vs);
+  let h=`<table class="tt"><thead><tr>${vs.map(v=>`<th>${M.ts(v)}</th>`).join('')}${cols.map(c=>`<th class="${c.main?'main':''}">${M.ts(c.k)}</th>`).join('')}</tr></thead><tbody>`;
+  R.forEach(e=>{h+=`<tr>${vs.map(v=>`<td class="${TF(e[v])}">${TF(e[v])}</td>`).join('')}${cols.map(c=>{const x=ev(c.n,e);return`<td class="${TF(x)}${c.main?' main':''}">${TF(x)}</td>`}).join('')}</tr>`});
+  return{html:h+'</tbody></table>',R};
+};
+const ttTool=(inId,errId,tabId,verId,mode)=>{
+  const run=()=>{
+    $(errId).textContent='';
+    try{
+      const t=parse($(inId).value),vs=sortV(vars(t)),{html,R}=table([t],vs,[0]);
+      $(tabId).innerHTML=html;
+      const vals=R.map(e=>ev(t,e)),allT=vals.every(Boolean),allF=!vals.some(Boolean);
+      $(verId).textContent=allT?'เป็นสัจนิรันดร์ จริงทุกกรณี':allF?'เป็นเท็จทุกกรณี (ไม่เป็นสัจนิรันดร์)':`ไม่เป็นสัจนิรันดร์ เท็จ ${vals.filter(v=>!v).length} กรณีจาก ${vals.length} กรณี`;
+      $(verId).style.color=allT?'var(--green)':'var(--redk)';
+    }catch(err){$(errId).textContent=String(err);$(tabId).innerHTML='';$(verId).textContent=''}
+  };
+  $(inId).addEventListener('input',run);run();return run;
+};
+const presets=(key,list,apply)=>{const el=document.querySelector(`[data-preset=${key}]`);el.innerHTML=list.map((p,i)=>`<button class="chip" data-i="${i}">${M.ts(p[0])}</button>`).join('');el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)apply(list[+b.dataset.i])})};
+
+const runTT=ttTool('tt','ttErr','ttTable','ttVerdict');
+presets('tt',[['p\\rightarrow(q\\vee\\sim p)','p→(q∨~p)'],['(p\\wedge q)\\rightarrow r','(p∧q)→r'],['\\sim(p\\vee q)','~(p∨q)']],p=>{$('tt').value=p[1];runTT()});
+const runTA=ttTool('ta','taErr','taTable','taVerdict');
+presets('ta',[['p\\vee\\sim p','p∨~p'],['[(p\\rightarrow q)\\wedge p]\\rightarrow q','((p→q)∧p)→q'],['(p\\rightarrow q)\\rightarrow(q\\rightarrow p)','(p→q)→(q→p)'],['[(p\\rightarrow q)\\wedge(q\\rightarrow r)]\\rightarrow(p\\rightarrow r)','((p→q)∧(q→r))→(p→r)']],p=>{$('ta').value=p[1];runTA()});
+
+/* equivalence */
+const runEq=()=>{
+  $('eqErr').textContent='';
+  try{
+    const a=parse($('e1').value),b=parse($('e2').value),vs=sortV(new Set([...vars(a),...vars(b)])),{html,R}=table([a,b],vs,[0,1]);
+    $('eqTable').innerHTML=html;
+    const bad=R.filter(e=>ev(a,e)!==ev(b,e));
+    $('eqVerdict').innerHTML=bad.length?`ไม่สมมูลกัน เช่นเมื่อ ${vs.map(v=>`${v} = ${TF(bad[0][v])}`).join(', ')} ค่าความจริงต่างกัน`:`สมมูลกัน ${M.ts(tx(a,1)+'\\equiv '+tx(b,1))}`;
+    $('eqVerdict').style.color=bad.length?'var(--redk)':'var(--green)';
+  }catch(err){$('eqErr').textContent=String(err);$('eqTable').innerHTML='';$('eqVerdict').textContent=''}
+};
+['e1','e2'].forEach(id=>$(id).addEventListener('input',runEq));runEq();
+presets('eq',[['p\\rightarrow q\\ \\text{กับ}\\ \\sim q\\rightarrow\\sim p','p→q','~q→~p'],['p\\rightarrow q\\ \\text{กับ}\\ q\\rightarrow p','p→q','q→p'],['\\sim(p\\wedge q)\\ \\text{กับ}\\ \\sim p\\vee\\sim q','~(p∧q)','~p∨~q'],['\\sim(p\\rightarrow q)\\ \\text{กับ}\\ p\\wedge\\sim q','~(p→q)','p∧~q']],p=>{$('e1').value=p[1];$('e2').value=p[2];runEq()});
+
+/* step-by-step evaluator */
+const env={p:true,q:false,r:true};
+const drawEvVars=()=>{$('evVars').innerHTML=['p','q','r'].map(v=>`<button class="chip" data-v="${v}" aria-pressed="${env[v]}">${v} = ${TF(env[v])}</button>`).join('')};
+const runEv=()=>{
+  drawEvVars();$('evErr').textContent='';
+  try{
+    const t=parse($('ev').value),st=subs(t);
+    $('evSteps').innerHTML=st.map((n,i)=>`<div>ขั้นที่ ${i+1}: ${M.ts(`${tx(n,1)}\\equiv ${TF(ev(n,env))}`)}</div>`).join('');
+    const v=ev(t,env);$('evOut').textContent=v?'ค่าความจริงเป็น จริง (T)':'ค่าความจริงเป็น เท็จ (F)';
+    $('evOut').style.color=v?'var(--green)':'var(--redk)';
+  }catch(err){$('evErr').textContent=String(err);$('evSteps').innerHTML='';$('evOut').textContent=''}
+};
+$('evVars').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;env[b.dataset.v]=!env[b.dataset.v];runEv()});
+$('ev').addEventListener('input',runEv);runEv();
+
+/* connective switches */
+let P=true,Q=false;
+const drawSw=()=>{
+  $('swp').textContent=`p = ${TF(P)}`;$('swp').setAttribute('aria-pressed',P);$('swq').textContent=`q = ${TF(Q)}`;$('swq').setAttribute('aria-pressed',Q);
+  const L=[['\\sim p',!P,'นิเสธ'],['p\\wedge q',P&&Q,'และ'],['p\\vee q',P||Q,'หรือ'],['p\\rightarrow q',!P||Q,'ถ้า…แล้ว'],['p\\leftrightarrow q',P===Q,'ก็ต่อเมื่อ']];
+  $('swOut').innerHTML=L.map(([t,v,n])=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--card)"><span>${M.ts(t)} <span class="work">${n}</span></span><b style="font:600 20px Mitr,sans-serif;color:${v?'var(--green)':'var(--redk)'}">${v?'T จริง':'F เท็จ'}</b></div>`).join('');
+};
+$('swp').onclick=()=>{P=!P;drawSw()};$('swq').onclick=()=>{Q=!Q;drawSw()};drawSw();
+
+/* sorting game */
+const S=[['\\(2+5=7\\)',1,'เป็นประพจน์ ค่าความจริงจริง'],['6 เป็นจำนวนเฉพาะ',1,'เป็นประพจน์ ค่าความจริงเท็จ'],['\\(x+3=10\\)',0,'ประโยคเปิด ยังบอกค่าความจริงไม่ได้'],['กรุณาปิดประตูด้วย',0,'ประโยคขอร้อง'],['เธอชื่ออะไร',0,'ประโยคคำถาม'],['กรุงเทพมหานครเป็นเมืองหลวงของประเทศไทย',1,'เป็นประพจน์ ค่าความจริงจริง'],['ว้าว สวยจังเลย',0,'ประโยคอุทาน'],['\\(\\sqrt{2}\\) เป็นจำนวนตรรกยะ',1,'เป็นประพจน์ ค่าความจริงเท็จ']];
+const sa={};
+const drawSort=()=>{
+  $('sort').innerHTML=S.map(([t,ok,why],i)=>`<div style="padding:10px 12px;border-radius:12px;background:var(--card)"><div style="margin-bottom:6px">${t}</div><div class="chips" style="margin:0">${['เป็นประพจน์','ไม่เป็นประพจน์'].map((l,j)=>`<button class="opt${i in sa?((1-j)===ok?' ok':sa[i]===1-j?' no':''):''}" style="min-height:40px;font-size:15px" data-s="${i}" data-a="${1-j}" ${i in sa?'disabled':''}>${l}</button>`).join('')}</div>${i in sa?`<div class="work" style="margin-top:4px">${sa[i]===ok?'ถูก ':'ยังไม่ถูก '}${why}</div>`:''}</div>`).join('');
+  M.renderMath($('sort'));
+  const n=Object.keys(sa).length,c=Object.keys(sa).filter(i=>sa[i]===S[i][1]).length;
+  $('sortScore').textContent=n?`· ถูก ${c} จาก ${n} ข้อ`:'';
+};
+$('sort').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sa[+b.dataset.s]=+b.dataset.a;drawSort()});
+drawSort();
+
+/* hero */
+let combo=0;
+const CB=[[true,true],[true,false],[false,true],[false,false]];
+const drawHero=()=>{
+  const [hp,hq]=CB[combo],out=!hp||hq;
+  const sw=(y,on,l)=>`<g transform="translate(120 ${y})"><text x="-10" y="12" font-size="44" fill="#fff" font-family="Mitr" text-anchor="end">${l}</text><rect x="10" y="-30" width="150" height="76" rx="38" fill="${on?'#1f9d55':'#d7263d'}" stroke="#fff" stroke-width="4"/><circle cx="${on?122:48}" cy="8" r="28" fill="#fff"/><text x="${on?52:118}" y="20" font-size="32" fill="#fff" font-family="Mitr" text-anchor="middle">${on?'T':'F'}</text></g>`;
+  $('scene').innerHTML=`<path d="M0 320 L0 302 Q500 282 1000 302 L1000 320Z" fill="#064c53"/>
+${sw(100,hp,'p')}${sw(230,hq,'q')}
+<path d="M285 108 C360 108 360 160 420 160 M285 238 C360 238 360 190 420 190" stroke="#d9f6f8" stroke-width="6" fill="none"/>
+<rect x="420" y="110" width="170" height="130" rx="22" fill="#fff" stroke="#064c53" stroke-width="4"/><text x="505" y="198" font-size="64" fill="#0b6e78" text-anchor="middle" font-family="Mitr">→</text>
+<path d="M590 175 H700" stroke="#d9f6f8" stroke-width="6"/>
+<circle cx="770" cy="160" r="${out?78:0}" fill="#ffc93c" opacity=".25"/>
+<path d="M745 215 h50 v28 h-50z" fill="#cfd8dc" stroke="#064c53" stroke-width="3"/>
+<circle cx="770" cy="160" r="56" fill="${out?'#ffc93c':'#7fa9ad'}" stroke="#fff" stroke-width="5"/>
+<text x="770" y="176" font-size="44" font-family="Mitr" text-anchor="middle" fill="${out?'#3a1d00':'#fff'}">${out?'T':'F'}</text>
+<text x="870" y="150" font-size="22" fill="#fff" font-family="Mitr">p → q</text><text x="870" y="182" font-size="22" fill="#d9f6f8" font-family="Mitr">${out?'เป็นจริง':'เป็นเท็จ'}</text>`;
+};
+drawHero();
+$('heroSw').onclick=()=>{combo=(combo+1)%4;drawHero()};
+
+/* quiz */
+M.quiz([
+ ['ข้อใดเป็นประพจน์',['\\(x+2=5\\)','จงตอบคำถาม','10 หารด้วย 3 ลงตัว','สวยจัง'],2,'บอกได้แน่นอนว่าเป็นเท็จ จึงเป็นประพจน์'],
+ ['ถ้า \\(p\\equiv T,\\ q\\equiv F\\) แล้ว \\(p\\rightarrow q\\) มีค่าความจริงเป็น',['จริง','เท็จ'],1,'\\(T\\rightarrow F\\) เป็นกรณีเดียวที่เป็นเท็จ'],
+ ['\\(p\\vee q\\) เป็นเท็จเมื่อใด',['จริงทั้งคู่','\\(p\\) จริง \\(q\\) เท็จ','\\(p\\) เท็จ \\(q\\) จริง','เท็จทั้งคู่'],3,'“หรือ” เป็นเท็จเมื่อเท็จทั้งคู่เท่านั้น'],
+ ['ตารางค่าความจริงของรูปแบบที่มีตัวแปร \\(p, q, r\\) มีกี่แถว',['3','6','8','9'],2,'\\(2^3=8\\) แถว'],
+ ['\\(p\\rightarrow q\\) สมมูลกับข้อใด',['\\(q\\rightarrow p\\)','\\(\\sim p\\rightarrow\\sim q\\)','\\(\\sim q\\rightarrow\\sim p\\)','\\(p\\wedge\\sim q\\)'],2,'แย้งสลับที่ (contrapositive) สมมูลกับประพจน์เดิม'],
+ ['นิเสธของ \\(p\\wedge q\\) คือ',['\\(\\sim p\\vee\\sim q\\)','\\(\\sim p\\wedge\\sim q\\)','\\(p\\vee q\\)','\\(\\sim p\\rightarrow q\\)'],0,'กฎของเดอมอร์แกน'],
+ ['ข้อใดเป็นสัจนิรันดร์',['\\(p\\rightarrow\\sim p\\)','\\(p\\wedge\\sim p\\)','\\(p\\vee\\sim p\\)','\\(p\\leftrightarrow\\sim p\\)'],2,'\\(p\\) กับ \\(\\sim p\\) ต้องมีตัวหนึ่งจริงเสมอ'],
+ ['ถ้า \\(p\\rightarrow q\\) เป็นเท็จ แล้ว \\(p\\vee q\\) มีค่าความจริงเป็น',['จริง','เท็จ'],0,'\\(p\\equiv T,\\ q\\equiv F\\) จึงได้ \\(T\\vee F\\equiv T\\)']
+],$('qs'),$('score'),$('qReset'));
+}
+</script>
+</body>
+</html>

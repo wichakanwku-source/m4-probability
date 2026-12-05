@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หลักการนับและความน่าจะเป็น ม.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-u="3">
+<nav class="nav" aria-label="เมนูหลัก">
+  <a class="brand" href="index.html">ห้องเรียนคณิตศาสตร์ ม.4</a>
+  <span class="t">ภาคเรียนที่ 1</span><a href="unit1.html">เซต</a><a href="unit2.html">ตรรกศาสตร์</a>
+  <span class="t">ภาคเรียนที่ 2</span><a href="unit3.html" aria-current="page">การนับและความน่าจะเป็น</a>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div><span class="unit">ภาคเรียนที่ 2 · หน่วยการเรียนรู้ที่ 3</span>
+      <h1>หลักการนับเบื้องต้นและความน่าจะเป็น</h1></div>
+      <p>นับให้ครบโดยไม่ต้องไล่ทีละอย่าง แล้วใช้การนับนั้นทำนายโอกาส ตั้งแต่การจัดตารางแข่งกีฬา การออกป้ายทะเบียนรถ ไปจนถึงการขายบัตรคอนเสิร์ต</p>
+    </div>
+    <div class="scene">
+      <svg id="scene" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ลูกเต๋าสองลูก ไพ่ เหรียญ และแผนภาพต้นไม้"></svg>
+      <button class="btn roll" id="heroRoll">ทอยลูกเต๋า</button>
+    </div>
+  </div>
+</header>
+<div class="sub scroll" aria-label="หัวข้อในหน่วย"><a href="#plan">กำหนดการ</a><a href="#count">1. กฎเกณฑ์การนับ</a><a href="#perm">2. การเรียงสับเปลี่ยน</a><a href="#comb">3. การจัดหมู่</a><a href="#prob">4. ความน่าจะเป็น</a><a href="#quiz">แบบทดสอบ</a></div>
+
+<section class="band" id="plan">
+  <div class="wrap plan">
+    <div>
+      <h2>เรียนอะไร ได้อะไร</h2>
+      <p style="margin-top:12px">ตัวชี้วัด ค 3.2 ม.4/1 เข้าใจและใช้หลักการบวกและการคูณ การเรียงสับเปลี่ยน และการจัดหมู่ในการแก้ปัญหา และ ค 3.2 ม.4/2 หาความน่าจะเป็นและนำความรู้ไปใช้ เมื่อเรียนจบนักเรียนจะสามารถ</p>
+      <ul class="goals">
+        <li>ใช้หลักการนับเบื้องต้นแก้ปัญหาได้</li>
+        <li>ใช้วิธีเรียงสับเปลี่ยนและการจัดหมู่ได้ถูกต้อง</li>
+        <li>หาปริภูมิตัวอย่างและเหตุการณ์ได้</li>
+        <li>ใช้ความน่าจะเป็นในการแก้ปัญหาและตัดสินใจ</li>
+      </ul>
+    </div>
+    <ol class="weeks">
+      <li><div class="wk">1–4<small>สัปดาห์</small></div><div><a href="#count">กฎเกณฑ์เบื้องต้นเกี่ยวกับการนับ</a><span>แผนภาพต้นไม้ หลักการคูณ หลักการบวก · แบบฝึกหัดที่ 1</span></div></li>
+      <li><div class="wk">5–6<small>สัปดาห์</small></div><div><a href="#perm">การเรียงสับเปลี่ยน</a><span>แฟกทอเรียล การเรียงสับเปลี่ยนเชิงเส้น · แบบฝึกหัดที่ 2–3</span></div></li>
+      <li><div class="wk">7–8<small>สัปดาห์</small></div><div><a href="#comb">การจัดหมู่</a><span>แบบฝึกหัดที่ 4</span></div></li>
+      <li class="exam"><div class="wk">9<small>สัปดาห์</small></div><div><b>สอบกลางภาค</b></div></li>
+      <li><div class="wk">10<small>สัปดาห์</small></div><div><a href="#comb">ทบทวนการเรียงสับเปลี่ยนและการจัดหมู่</a><span>ดูตัวอย่างแล้วจดลงสมุด</span></div></li>
+      <li><div class="wk">11–17<small>สัปดาห์</small></div><div><a href="#prob">ความน่าจะเป็น</a><span>การทดลองสุ่ม (11–12) · เหตุการณ์ (13–14) · ความน่าจะเป็นของเหตุการณ์ (15–17) · แบบฝึกหัดที่ 5–7</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band topic" id="count">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">1</span>
+      <h2>กฎเกณฑ์เบื้องต้นเกี่ยวกับการนับ</h2>
+      <h3>หลักการคูณ</h3>
+      <p>ถ้างานหนึ่งทำเป็น <i>ขั้นตอนต่อเนื่องกัน</i> ขั้นแรกทำได้ \(n_1\) วิธี และแต่ละวิธีนั้นทำขั้นที่สองได้ \(n_2\) วิธี ไปจนถึงขั้นที่ \(k\) ทำได้ \(n_k\) วิธี งานทั้งหมดทำได้</p>
+      <div class="rule">\[n_1 \times n_2 \times \cdots \times n_k \ \text{วิธี}\]</div>
+      <h3>หลักการบวก</h3>
+      <p>ถ้างานหนึ่งเลือกทำได้ <i>หลายกรณีที่ไม่ซ้อนกัน</i> กรณีแรกทำได้ \(n_1\) วิธี กรณีที่สองทำได้ \(n_2\) วิธี งานทั้งหมดทำได้ \(n_1 + n_2\) วิธี</p>
+      <h3>แผนภาพต้นไม้</h3>
+      <p>วาดแต่ละขั้นตอนเป็นกิ่ง ปลายกิ่งทุกปลายคือผลลัพธ์หนึ่งแบบ เหมาะกับโจทย์ที่มีเงื่อนไขทำให้กิ่งไม่เท่ากัน</p>
+      <div class="ex"><b>ตัวอย่างที่ 1 หลักการคูณ</b><p>ตั้งรหัส 4 หลักจากเลข 0–9 โดยห้ามใช้เลขซ้ำ</p><div class="sol">\(10 \times 9 \times 8 \times 7 = 5{,}040\) รหัส</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 หลักการบวก</b><p>เดินทางจากบ้านไปตัวเมืองได้ด้วยรถประจำทาง 3 สาย หรือรถไฟ 2 ขบวน</p><div class="sol">เลือกได้ทางใดทางหนึ่ง จึงได้ \(3+2=5\) วิธี</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3 รหัสที่ซ้ำได้</b><p>รหัสประกอบด้วยอักษรอังกฤษ 2 ตัวตามด้วยเลขโดด 3 ตัว ใช้ซ้ำได้</p><div class="sol">\(26\times26\times10\times10\times10=676{,}000\) รหัส</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 4 แยกกรณีแล้วบวก</b><p>สร้างจำนวนคู่สามหลักจากเลข 0, 1, 2, 3, 4, 5 โดยไม่ใช้เลขซ้ำ</p><div class="sol">หลักหน่วยเป็น 0: หลักร้อยเลือกได้ 5 หลักสิบ 4 ได้ \(5\times4=20\) · หลักหน่วยเป็น 2 หรือ 4: หลักร้อยห้ามเป็น 0 เหลือ 4 หลักสิบ 4 ได้ \(2\times4\times4=32\) · รวม \(20+32=52\) จำนวน</div></div>
+      <details class="try"><summary>ลองทำ <span>จำนวนคู่สามหลักจากเลข 1–5 ไม่ใช้เลขซ้ำ มีกี่จำนวน</span></summary><div class="ans">หลักหน่วยเป็น 2 หรือ 4 ได้ 2 วิธี หลักร้อย 4 หลักสิบ 3 จึงได้ \(2\times4\times3=24\) จำนวน</div></details>
+    </div>
+    <div class="tool">
+      <h3>จับคู่ชุดแต่งกาย</h3>
+      <div class="ctl">
+        <label for="nShirt"><span>เสื้อ <span id="vShirt">3</span> ตัว</span><input type="range" id="nShirt" min="1" max="4" value="3"></label>
+        <label for="nPant"><span>กางเกง <span id="vPant">2</span> ตัว</span><input type="range" id="nPant" min="1" max="3" value="2"></label>
+      </div>
+      <div class="out"><span id="treeOut">3 × 2 = 6</span> แบบ</div>
+      <div class="fig"><svg id="tree" role="img" aria-label="แผนภาพต้นไม้ของการเลือกเสื้อและกางเกง"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="perm">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">2</span>
+      <h2>การเรียงสับเปลี่ยน</h2>
+      <h3>แฟกทอเรียล</h3>
+      <div class="rule">\[n! = n \times (n-1) \times (n-2) \times \cdots \times 2 \times 1\]</div>
+      <p>และกำหนดให้ \(0! = 1\) เช่น \(5! = 120\)</p>
+      <h3>การเรียงสับเปลี่ยนเชิงเส้น</h3>
+      <p>การนำสิ่งของ <i>ที่แตกต่างกัน</i> \(n\) สิ่งมาเรียงเป็นแถวทีละ \(r\) สิ่ง เมื่อ <b>ลำดับมีความหมาย</b></p>
+      <div class="rule">\[P(n,r) = {}_{n}P_{r} = \frac{n!}{(n-r)!}\]</div>
+      <p>เรียงครบทั้ง \(n\) สิ่งได้ \(n!\) วิธี ถ้ามีของซ้ำกันกลุ่มละ \(n_1, n_2, \ldots, n_k\) สิ่ง เรียงได้ \(\dfrac{n!}{n_1!\,n_2!\cdots n_k!}\) วิธี</p>
+      <div class="ex"><b>ตัวอย่างที่ 1 ของซ้ำ</b><p>เรียงตัวอักษรของคำ BANANA</p><div class="sol">A ซ้ำ 3 ตัว N ซ้ำ 2 ตัว ได้ \(\dfrac{6!}{3!\,2!} = 60\) แบบ</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 ต้องอยู่ติดกัน</b><p>จัดคน 5 คนยืนเรียงแถว โดย ก กับ ข ต้องยืนติดกัน</p><div class="sol">มัด ก ข เป็นหนึ่งก้อน เหลือ 4 ก้อน เรียงได้ \(4!\) และสลับ ก ข ในก้อนได้ \(2!\) จึงได้ \(4!\times2!=48\) วิธี</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3 ห้ามอยู่ติดกัน</b><div class="sol">ใช้ส่วนเติมเต็ม เรียงทั้งหมด \(5!=120\) ลบกรณีติดกัน 48 ได้ \(120-48=72\) วิธี</div></div>
+      <details class="try"><summary>ลองทำ <span>เรียงตัวอักษรของคำ SCHOOL ได้กี่แบบ</span></summary><div class="ans">O ซ้ำ 2 ตัว ได้ \(\dfrac{6!}{2!}=360\) แบบ</div></details>
+    </div>
+    <div class="tool">
+      <h3>เครื่องคำนวณ P(n, r)</h3>
+      <div class="ctl">
+        <label for="pn">n (จำนวนสิ่งของ)<input type="number" id="pn" min="0" max="20" value="7"></label>
+        <label for="pr">r (เลือกมาเรียง)<input type="number" id="pr" min="0" max="20" value="3"></label>
+      </div>
+      <div class="out" id="pOut">210</div>
+      <div class="work" id="pWork"></div>
+      <p class="work" id="pStory"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="comb">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">3</span>
+      <h2>การจัดหมู่</h2>
+      <p style="margin-top:12px">การเลือกสิ่งของ \(r\) สิ่งจาก \(n\) สิ่งที่แตกต่างกัน <b>โดยไม่สนใจลำดับ</b></p>
+      <div class="rule">\[C(n,r) = \binom{n}{r} = \frac{n!}{r!\,(n-r)!}\]</div>
+      <p>ถามตัวเองว่า “สลับตำแหน่งแล้วได้ผลใหม่ไหม” ถ้าได้ใหม่ใช้การเรียงสับเปลี่ยน ถ้าเหมือนเดิมใช้การจัดหมู่ และ \(P(n,r) = \binom{n}{r} \times r!\) ค่าในแถวที่ \(n\) ตำแหน่งที่ \(r\) ของสามเหลี่ยมปาสกาลคือ \(\binom{n}{r}\)</p>
+      <div class="ex"><b>ตัวอย่างที่ 1</b><p>เลือกกรรมการ 3 คนจากนักเรียน 8 คน</p><div class="sol">\(\binom{8}{3} = \dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56\) วิธี</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 เลือกจากสองกลุ่ม</b><p>เลือกชาย 2 คนจาก 5 คน และหญิง 3 คนจาก 4 คน</p><div class="sol">\(\binom{5}{2}\times\binom{4}{3}=10\times4=40\) วิธี</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3</b><p>คน 10 คนจับมือกันคนละครั้งกับทุกคน</p><div class="sol">การจับมือหนึ่งครั้งคือการเลือกคน 2 คน ได้ \(\binom{10}{2}=45\) ครั้ง</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 4</b><p>จุด 8 จุดบนวงกลม ลากส่วนของเส้นตรงเชื่อมได้กี่เส้น และสร้างรูปสามเหลี่ยมได้กี่รูป</p><div class="sol">ส่วนของเส้นตรง \(\binom{8}{2}=28\) เส้น · สามเหลี่ยม \(\binom{8}{3}=56\) รูป</div></div>
+      <details class="try"><summary>ลองทำ <span>เลือกนักเรียน 3 คนจาก 7 คน โดยต้องมีนาย ก อยู่ด้วย</span></summary><div class="ans">เลือกนาย ก ไว้แล้ว เลือกอีก 2 คนจาก 6 คน ได้ \(\binom{6}{2}=15\) วิธี</div></details>
+    </div>
+    <div class="tool">
+      <h3>เครื่องคำนวณ C(n, r)</h3>
+      <div class="ctl">
+        <label for="cn">n<input type="number" id="cn" min="0" max="10" value="8"></label>
+        <label for="cr">r<input type="number" id="cr" min="0" max="10" value="3"></label>
+      </div>
+      <div class="out" id="cOut">56</div>
+      <div class="work" id="cWork"></div>
+      <p class="work" id="cNote"></p>
+      <div class="pas" id="pas" aria-label="สามเหลี่ยมปาสกาล แถว 0 ถึง 10"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="prob">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">4</span>
+      <h2>ความน่าจะเป็น</h2>
+      <h3>การทดลองสุ่ม</h3>
+      <p>การกระทำที่รู้ว่าผลลัพธ์เป็นอะไรได้บ้าง แต่บอกล่วงหน้าไม่ได้ว่าจะออกอะไร เซตของผลลัพธ์ทั้งหมดเรียกว่า <b>ปริภูมิตัวอย่าง</b> \(S\)</p>
+      <h3>เหตุการณ์</h3>
+      <p>สับเซตของ \(S\) เรียกว่า <b>เหตุการณ์</b> \(E\) · \(E'\) คือเหตุการณ์ที่ \(E\) ไม่เกิด · \(E_1\cup E_2\) คือ \(E_1\) หรือ \(E_2\) เกิด · \(E_1\cap E_2\) คือเกิดทั้งคู่</p>
+      <h3>ความน่าจะเป็นของเหตุการณ์</h3>
+      <div class="rule">\[P(E) = \frac{n(E)}{n(S)}\]<span class="work">เมื่อทุกผลลัพธ์มีโอกาสเกิดเท่ากัน</span></div>
+      <p>\(0 \le P(E) \le 1\), \(P(S) = 1\), \(P(\varnothing) = 0\), \(P(E') = 1 - P(E)\)</p>
+      <div class="ex"><b>ตัวอย่างที่ 1 ลูกเต๋า 2 ลูก</b><div class="sol">\(n(S) = 36\) ผลรวมเป็น 7 คือ \(\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\}\) จึงได้ \(P(E) = \dfrac{6}{36} = \dfrac{1}{6}\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 2 ใช้ส่วนเติมเต็ม</b><p>โยนเหรียญ 3 ครั้ง ความน่าจะเป็นที่ออกหัวอย่างน้อย 1 ครั้ง</p><div class="sol">\(n(S)=2^3=8\) เหตุการณ์ตรงข้ามคือออกก้อยทั้งหมด \(\{TTT\}\) จึงได้ \(1-\dfrac{1}{8}=\dfrac{7}{8}\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 3 หยิบลูกบอล</b><p>ถุงมีลูกแดง 3 ลูก น้ำเงิน 2 ลูก หยิบพร้อมกัน 2 ลูก</p><div class="sol">\(n(S)=\binom{5}{2}=10\) · ได้แดงทั้งสองลูก \(\dfrac{\binom{3}{2}}{10}=\dfrac{3}{10}\) · ได้สีต่างกัน \(\dfrac{3\times2}{10}=\dfrac{3}{5}\)</div></div>
+      <div class="ex"><b>ตัวอย่างที่ 4 ไพ่ 1 สำรับ</b><p>สุ่มไพ่ 1 ใบจาก 52 ใบ ความน่าจะเป็นที่ได้โพแดงหรือคิง</p><div class="sol">โพแดง 13 ใบ คิง 4 ใบ ซ้อนกัน 1 ใบ จึงได้ \(\dfrac{13+4-1}{52}=\dfrac{16}{52}=\dfrac{4}{13}\)</div></div>
+      <details class="try"><summary>ลองทำ <span>ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมอย่างน้อย 10</span></summary><div class="ans">\((4,6),(5,5),(6,4),(5,6),(6,5),(6,6)\) มี 6 แบบ จึงได้ \(\dfrac{6}{36}=\dfrac{1}{6}\)</div></details>
+    </div>
+    <div class="tool">
+      <h3>ทอยลูกเต๋า 2 ลูก ดูผลรวม</h3>
+      <div class="ctl">
+        <button class="btn" data-roll="1">ทอย 1 ครั้ง</button>
+        <button class="btn" data-roll="100">ทอย 100 ครั้ง</button>
+        <button class="btn" data-roll="1000">ทอย 1,000 ครั้ง</button>
+        <button class="btn ghost" id="reset">เริ่มใหม่</button>
+      </div>
+      <div class="work" id="dOut"></div>
+      <div class="bars" id="bars"></div>
+      <div class="key"><span><i style="background:var(--red)"></i>สัดส่วนที่ทอยได้จริง</span><span><i style="background:var(--blue)"></i>ความน่าจะเป็นตามทฤษฎี</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2>แบบทดสอบท้ายหน่วย</h2>
+    <p style="margin-top:10px">8 ข้อ กดเลือกคำตอบแล้วดูเฉลยได้ทันที</p>
+    <div class="qs" id="qs"></div>
+    <div class="score"><span id="score"></span><button class="btn" id="qReset">ทำใหม่</button></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap next"><a href="unit2.html">← หน่วยที่ 2 ตรรกศาสตร์เบื้องต้น</a><a class="btn" href="index.html" style="text-decoration:none">กลับหน้าแรก</a></div></section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div><b class="brand" style="font-size:18px">ห้องเรียนคณิตศาสตร์ ม.4</b><br>กลุ่มสาระการเรียนรู้คณิตศาสตร์ · รายวิชาคณิตศาสตร์พื้นฐาน</div>
+    <div>ภาคเรียนที่ 1 · <a href="unit1.html">เซต</a> · <a href="unit2.html">ตรรกศาสตร์เบื้องต้น</a><br>ภาคเรียนที่ 2 · หลักการนับเบื้องต้นและความน่าจะเป็น</div>
+    <div><small>ชื่อโรงเรียนและช่องทางติดต่อครูใส่เพิ่มได้ตรงนี้</small></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const tex=M.tex;
+const tnum=x=>x.toLocaleString('en-US').replace(/,/g,'{,}');
+const fact=n=>{let f=1n;for(let i=2n;i<=BigInt(n);i++)f*=i;return f};
+const fmt=x=>x.toLocaleString('en-US');
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* hero scene */
+const pipPos={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+let d1=3,d2=5,spin=0;
+const die=(x,y,s,v,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><g class="${spin?'die':''}">
+<rect x="${-s/2+10}" y="${-s/2+14}" width="${s}" height="${s}" rx="${s*.18}" fill="#7d0f1f" opacity=".45"/>
+<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="${s*.18}" fill="#fff" stroke="#2a1a00" stroke-width="4"/>
+<rect x="${-s/2+6}" y="${s/2-16}" width="${s-12}" height="10" rx="5" fill="#f1e4d8"/>
+${pipPos[v].map(([a,b])=>`<circle cx="${a*s*.27}" cy="${b*s*.27}" r="${s*.075}" fill="${v===1?'#d7263d':'#2a1a00'}"/>`).join('')}</g></g>`;
+const drawScene=()=>{
+  const lv=[[620,90],[620,170],[620,250]],tips=[];
+  let tree=`<g stroke="#ffd2d8" stroke-width="4" fill="none" stroke-linecap="round">`;
+  lv.forEach(([x,y])=>{tree+=`<path d="M520 170 C570 170 570 ${y} ${x} ${y}"/>`;[-28,28].forEach(o=>{tree+=`<path d="M${x} ${y} C${x+40} ${y} ${x+40} ${y+o} ${x+90} ${y+o}"/>`;tips.push([x+90,y+o])})});
+  tree+=`</g><circle cx="520" cy="170" r="11" fill="#ffc93c" stroke="#2a1a00" stroke-width="3"/>`+lv.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff"/>`).join('')+tips.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffc93c"/>`).join('');
+  const card=`<g transform="translate(850 175) rotate(12)"><rect x="-62" y="-88" width="124" height="176" rx="12" fill="#7d0f1f" opacity=".4" transform="translate(9 12)"/><rect x="-62" y="-88" width="124" height="176" rx="12" fill="#fff" stroke="#2a1a00" stroke-width="4"/><text x="-44" y="-52" font-size="30" font-weight="700" fill="#d7263d">A</text><path d="M0 -26 C-30 -60 -58 -10 0 30 C58 -10 30 -60 0 -26Z" fill="#d7263d"/><text x="44" y="70" font-size="30" font-weight="700" fill="#d7263d" text-anchor="middle" transform="rotate(180 44 60)">A</text></g>`;
+  const coin=`<g transform="translate(410 270)"><ellipse cx="0" cy="10" rx="44" ry="14" fill="#7d0f1f" opacity=".4"/><ellipse cx="0" cy="0" rx="44" ry="44" fill="#ffc93c" stroke="#2a1a00" stroke-width="4"/><ellipse cx="0" cy="0" rx="30" ry="30" fill="none" stroke="#e0a000" stroke-width="4"/><text x="0" y="12" font-size="32" text-anchor="middle" fill="#7a4b00" font-family="Mitr">ห</text></g>`;
+  $('scene').innerHTML=`<path d="M0 320 L0 300 Q500 270 1000 300 L1000 320Z" fill="#b71d32"/>`+tree+coin+card+die(150,170,150,d1,-12+spin)+die(320,200,120,d2,14-spin);
+};
+drawScene();
+$('heroRoll').onclick=()=>{d1=1+Math.floor(Math.random()*6);d2=1+Math.floor(Math.random()*6);spin+=360;drawScene();$('heroRoll').textContent=`ได้ ${d1} กับ ${d2} รวม ${d1+d2} · ทอยอีก`};
+
+/* tree diagram */
+const tree=$('tree'),shirtCol=['#d7263d','#2b59c3','#ffc93c','#1f9d55'],pantName=['ยีนส์','ขาสั้น','สแล็ก'];
+const drawTree=()=>{
+  const a=+$('nShirt').value,b=+$('nPant').value,W=tree.clientWidth,H=tree.clientHeight;
+  $('vShirt').textContent=a;$('vPant').textContent=b;tex($('treeOut'),`${a}\\times ${b}=${a*b}`);
+  const n=a*b,x0=16,x1=W*.36,x2=W*.62,leafH=H/n,ink=css('--ink'),soft=css('--soft');
+  let s='';
+  for(let i=0;i<a;i++){
+    const ys=leafH*(i*b+b/2);
+    s+=`<path d="M${x0} ${H/2} C${x0+60} ${H/2} ${x1-60} ${ys} ${x1} ${ys}" stroke="${soft}" stroke-width="2" fill="none"/>`;
+    for(let j=0;j<b;j++){const yl=leafH*(i*b+j+.5);s+=`<path d="M${x1} ${ys} C${x1+40} ${ys} ${x2-40} ${yl} ${x2} ${yl}" stroke="${soft}" stroke-width="2" fill="none"/><circle cx="${x2}" cy="${yl}" r="5" fill="${ink}"/><text x="${x2+12}" y="${yl+5}" font-size="14" fill="${ink}">เสื้อ ${i+1} + ${pantName[j]}</text>`}
+    s+=`<rect x="${x1-14}" y="${ys-16}" width="28" height="32" rx="6" fill="${shirtCol[i]}" stroke="${ink}" stroke-width="2"/><text x="${x1}" y="${ys+5}" font-size="14" text-anchor="middle" fill="${i===2?'#2a1a00':'#fff'}" font-weight="600">${i+1}</text>`;
+  }
+  s+=`<circle cx="${x0}" cy="${H/2}" r="8" fill="${ink}"/>`;
+  tree.innerHTML=s;
+};
+['nShirt','nPant'].forEach(id=>$(id).addEventListener('input',drawTree));
+const treeRO=new ResizeObserver(drawTree);treeRO.observe(tree);
+
+/* permutation */
+const clampIn=(el,max)=>{let v=Math.round(+el.value||0);v=Math.max(0,Math.min(max,v));return v};
+const perm=()=>{
+  const n=clampIn($('pn'),20),r=clampIn($('pr'),20);
+  if(r>n){$('pOut').textContent='—';$('pWork').textContent='r ต้องไม่เกิน n';$('pStory').textContent='';return}
+  const v=fact(n)/fact(n-r),terms=[];for(let i=0;i<r;i++)terms.push(n-i);
+  $('pOut').textContent=fmt(v);
+  tex($('pWork'),`P(${n},${r})=\\frac{${n}!}{${n-r}!}=`+(r===0?'1':(terms.length>6?`${terms.slice(0,3).join('\\times ')}\\times\\cdots\\times ${terms.at(-1)}`:terms.join('\\times '))+(r>1?`=${tnum(v)}`:'')),true);
+  $('pStory').textContent=`เช่น จัดนักเรียน ${n} คนยืนเรียงแถวหน้ากระดาน ${r} ตำแหน่ง ได้ ${fmt(v)} วิธี`;
+};
+['pn','pr'].forEach(id=>$(id).addEventListener('input',perm));perm();
+
+/* combination + pascal */
+const comb=()=>{
+  const n=clampIn($('cn'),10),r=clampIn($('cr'),10);
+  let rows='';
+  for(let i=0;i<=10;i++){let c=1,cells='';for(let k=0;k<=i;k++){cells+=`<span class="${i===n&&k===r?'on':''}">${c}</span>`;c=c*(i-k)/(k+1)}rows+=`<div>${cells}</div>`}
+  $('pas').innerHTML=rows;
+  if(r>n){$('cOut').textContent='—';$('cWork').textContent='r ต้องไม่เกิน n';$('cNote').textContent='';return}
+  const v=fact(n)/(fact(r)*fact(n-r));
+  $('cOut').textContent=fmt(v);
+  tex($('cWork'),`\\binom{${n}}{${r}}=\\frac{${n}!}{${r}!\\,${n-r}!}=${tnum(v)}`,true);
+  $('cNote').textContent=`ตรงกับแถวที่ ${n} ช่องที่ ${r} ของสามเหลี่ยมปาสกาล (ช่องสีแดง)`;
+};
+['cn','cr'].forEach(id=>$(id).addEventListener('input',comb));comb();
+
+/* dice simulation */
+const cnt=Array(13).fill(0);let total=0,last=null;
+const theo=s=>(6-Math.abs(s-7))/36;
+const drawBars=()=>{
+  const mx=Math.max(1/6,...cnt.map(c=>total?c/total:0))*1.1;
+  let h='';for(let s=2;s<=12;s++){const p=total?cnt[s]/total:0;h+=`<div class="bar"><span>${s}</span><i><b style="width:${p/mx*100}%"></b><u style="left:${theo(s)/mx*100}%"></u></i><em>${(p*100).toFixed(1)}%</em></div>`}
+  $('bars').innerHTML=h;
+  $('dOut').textContent=total?`ทอยไปแล้ว ${fmt(total)} ครั้ง`+(last?` · ครั้งล่าสุดได้ ${last[0]} กับ ${last[1]} รวม ${last[0]+last[1]}`:'')+` · ผลรวม 7 ออก ${(cnt[7]/total*100).toFixed(1)}% (ทฤษฎี 16.7%)`:'ยังไม่ได้ทอย กดปุ่มด้านบนเพื่อเริ่ม';
+};
+const roll=k=>{for(let i=0;i<k;i++){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);cnt[a+b]++;total++;last=[a,b]}drawBars()};
+document.querySelectorAll('[data-roll]').forEach(b=>b.addEventListener('click',()=>roll(+b.dataset.roll)));
+$('reset').onclick=()=>{cnt.fill(0);total=0;last=null;drawBars()};
+roll(60);
+
+/* quiz */
+M.quiz([
+ ['ร้านมีเสื้อ 4 แบบ และกางเกง 3 แบบ แต่งชุดได้กี่แบบ',['7','12','24','64'],1,'หลักการคูณ \\(4\\times 3=12\\)'],
+ ['\\(5!\\) มีค่าเท่าใด',['25','60','120','720'],2,'\\(5!=5\\times4\\times3\\times2\\times1=120\\)'],
+ ['สร้างจำนวนสามหลักจากเลข 1, 2, 3, 4 โดยไม่ใช้เลขซ้ำ ได้กี่จำนวน',['12','24','64','81'],1,'\\(4\\times3\\times2=24\\)'],
+ ['ให้นักเรียน 5 คน นั่งเก้าอี้ที่เรียงเป็นแถว 3 ตัว ได้กี่วิธี',['10','15','60','125'],2,'สนใจลำดับ \\(P(5,3)=5\\times4\\times3=60\\)'],
+ ['เลือกตัวแทนห้อง 2 คนจากนักเรียน 6 คน ได้กี่วิธี',['12','15','30','36'],1,'ไม่สนใจลำดับ \\(\\binom{6}{2}=15\\)'],
+ ['โยนเหรียญ 2 เหรียญ ความน่าจะเป็นที่ออกหัวทั้งสองเหรียญคือ',['\\(\\frac{1}{4}\\)','\\(\\frac{1}{3}\\)','\\(\\frac{1}{2}\\)','\\(\\frac{3}{4}\\)'],0,'\\(S=\\{HH,HT,TH,TT\\}\\) มี \\(HH\\) แบบเดียว'],
+ ['ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่ได้แต้มคู่คือ',['\\(\\frac{1}{6}\\)','\\(\\frac{1}{3}\\)','\\(\\frac{1}{2}\\)','\\(\\frac{2}{3}\\)'],2,'\\(E=\\{2,4,6\\}\\) จึงได้ \\(\\frac{3}{6}=\\frac{1}{2}\\)'],
+ ['ถุงมีลูกแดง 3 ลูก น้ำเงิน 2 ลูก หยิบพร้อมกัน 2 ลูก ความน่าจะเป็นที่ได้แดงทั้งสองลูก',['\\(\\frac{3}{10}\\)','\\(\\frac{2}{5}\\)','\\(\\frac{3}{5}\\)','\\(\\frac{9}{25}\\)'],0,'\\(\\frac{\\binom{3}{2}}{\\binom{5}{2}}=\\frac{3}{10}\\)']
+],$('qs'),$('score'),$('qReset'));
+}
+</script>
+</body>
+</html>
