@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d5c">
+<meta name="mobile-web-app-capable" content="yes">
+<title>เกาะแห่งโอกาส</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="app" aria-live="polite">
+  <div class="boot">กำลังเปิดเกาะแห่งโอกาส…</div>
+</div>
+<div id="fx" aria-hidden="true"><canvas id="confetti"></canvas></div>
+<div id="pad" hidden>
+  <canvas id="padCanvas" aria-label="กระดาษทด เขียนด้วย S Pen หรือนิ้ว"></canvas>
+  <div class="padbar">
+    <button class="pbtn on" data-tool="pen" aria-label="ปากกา">ปากกา</button>
+    <button class="pbtn" data-tool="hl" aria-label="ไฮไลต์">ไฮไลต์</button>
+    <button class="pbtn" data-tool="er" aria-label="ยางลบ">ยางลบ</button>
+    <button class="pbtn" data-tool="clear" aria-label="ล้างกระดาษ">ล้าง</button>
+    <button class="pbtn close" data-tool="close" aria-label="ปิดกระดาษทด">ปิด</button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
