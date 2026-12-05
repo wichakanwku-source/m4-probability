@@ -167,7 +167,7 @@ const level = () => Math.floor(S.xp / 100) + 1;
 
 /* ---------- HUD ---------- */
 const hud = (title, extra = '') => `<header class="hud">
-  <div class="ttl">${title}</div>${extra}
+  <a class="ibtn" href="../index.html" aria-label="หน้าแรกเว็บไซต์">หน้าแรกเว็บ</a><div class="ttl">${title}</div>${extra}
   <span class="chipx">${STAR(1).replace('<svg', '<svg width="22" height="22"')} ${totalStars()}</span>
   <span class="chipx xp">เลเวล ${level()}</span><div class="xpbar" title="XP ${S.xp}"><b style="width:${S.xp % 100}%"></b></div>
   <button class="ibtn" data-act="sound" aria-pressed="${S.sound}" aria-label="เสียง">${S.sound ? 'เสียงเปิด' : 'เสียงปิด'}</button>
@@ -189,6 +189,8 @@ function showHome() {
         <input id="nm" maxlength="24" autocomplete="off" placeholder="พิมพ์ชื่อเล่น" value="${esc(S.name)}">
         <button class="btn big" id="go">เริ่มผจญภัย</button>
         <label style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--soft)"><input type="checkbox" id="tch" style="width:26px;height:26px;min-height:0" ${S.teacher ? 'checked' : ''}> โหมดครู: เปิดทุกเกาะให้เลือกสอนได้ทันที</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn alt" href="../index.html" style="text-decoration:none">หน้าแรกเว็บไซต์</a><a class="btn alt" href="../guide/#count" style="text-decoration:none">ใบความรู้และแบบฝึก</a></div>
+        <small style="color:var(--soft)">จัดทำโดย Kru peng โรงเรียนวรคุณอุปถัมภ์ อำเภอเมืองจันทร์ จังหวัดศรีสะเกษ</small>
       </div></div>
     <svg viewBox="0 0 400 320" aria-hidden="true">${miniWorld()}</svg>
   </div></section>`;

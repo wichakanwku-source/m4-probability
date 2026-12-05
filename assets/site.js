@@ -24,3 +24,18 @@ window.M=(()=>{
   renderMath(document.body);
   return{tex,ts,esc,renderMath,quiz};
 })();
+
+/* every page: home buttons, links to the guide and game, author credit */
+(()=>{
+  const CREDIT='จัดทำโดย Kru peng โรงเรียนวรคุณอุปถัมภ์ อำเภอเมืองจันทร์ จังหวัดศรีสะเกษ';
+  const isHome=!/unit\d\.html/.test(location.pathname);
+  const nav=document.querySelector('.nav');
+  if(nav&&!nav.querySelector('a[href="guide/"]'))nav.insertAdjacentHTML('beforeend','<a href="guide/">ใบความรู้และแบบฝึก</a>');
+  if(nav&&!nav.querySelector('a[href="game/"]'))nav.insertAdjacentHTML('beforeend','<a href="game/">เกมเกาะแห่งโอกาส</a>');
+  const bar=document.createElement('div');bar.className='homebar';
+  bar.innerHTML=(isHome?'':'<a href="index.html">หน้าแรกเว็บไซต์</a>')+'<a href="#top" id="toTop">'+(isHome?'กลับด้านบน':'หน้าแรกบทเรียน')+'</a>';
+  document.body.appendChild(bar);
+  bar.querySelector('#toTop').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)};
+  const f=document.querySelector('.foot .wrap');
+  if(f){const s=f.querySelector('small');if(s&&/ชื่อโรงเรียน/.test(s.textContent))s.parentElement.remove();f.insertAdjacentHTML('beforeend','<div><small>'+CREDIT+'</small></div>')}
+})();

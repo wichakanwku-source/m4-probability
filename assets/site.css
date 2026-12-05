@@ -166,3 +166,6 @@ table.tt{border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8
 .die{transform-box:fill-box;transform-origin:center;animation:toss .7s cubic-bezier(.3,1.5,.5,1)}
 @keyframes toss{0%{transform:translateY(-90px) rotate(-200deg) scale(.8)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.die{animation:none}.bar i b{transition:none}.ucard{transition:none}}
+.homebar{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9;display:flex;gap:8px}
+.homebar a{font:500 15px Mitr,sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:99px;border:2px solid var(--ink);background:var(--sun);color:#2a1a00;text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+@media print{.homebar{display:none}}
