@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หลักการนับและความน่าจะเป็น ม.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday learning, playful but tidy: a classroom for 15-year-olds
+   IDEA a game box of chance: dice, cards and a tree of choices printed on a board-game lid
+   PICTURE hero scene of two rollable dice, a card and a tree diagram; each topic has its own live tool
+   COLOUR white ground (deep ink-violet at night), dice red dominant, sunflower yellow support, cobalt accent
+   TYPE Mitr for headings + IBM Plex Sans Thai for text
+   LAYOUT red lid band: title across top, scene full width under it; then week list, four topic bands (text | tool), quiz, footer; stacks below 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17131f);--ink:light-dark(#1e1a26,#f4f0fa);--soft:light-dark(#5d566b,#bdb4cc);--red:#d7263d;--redk:light-dark(#b71d32,#ff6b7d);--sun:#ffc93c;--blue:light-dark(#2b59c3,#8fb0ff);--card:light-dark(#fff6ec,#231d2e);--line:light-dark(#eadfd2,#3a3147);--pane:light-dark(#ffffff,#1d1827)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.nav b{font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px;font-weight:500;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+.nav b{font-size:18px;font-weight:500;margin-inline-end:auto}
+.nav a{color:#fff;text-decoration:none;font-size:15px;padding:6px 2px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--sun);outline:none}
+.hero{background:var(--red);color:#fff;padding-top:clamp(20px,3vw,40px);padding-bottom:0}
+.hero h1{font-size:clamp(34px,5.6vw,60px);max-width:16ch}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero p{font-size:17px;color:#ffe9ec;margin:0}
+.unit{display:inline-block;background:var(--sun);color:#3a1d00;font-family:Mitr,sans-serif;font-size:15px;padding:2px 12px;border-radius:99px;margin-bottom:14px}
+.scene{position:relative;height:clamp(250px,30vw,340px);margin-top:20px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.roll{position:absolute;right:0;bottom:22px;z-index:2}
+.btn{font:500 16px Mitr,sans-serif;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--sun);color:#2a1a00;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.ghost{background:var(--pane);color:var(--ink)}
+.hero .btn{border-color:#2a1a00;box-shadow:0 3px 0 #2a1a00}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 56px}
+.goals li{margin-bottom:10px}.goals code{font-family:inherit;font-weight:600;color:var(--redk);white-space:nowrap}
+.weeks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.weeks li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.weeks .wk{font:600 22px/1.1 Mitr,sans-serif;color:var(--redk);white-space:nowrap}
+.weeks .wk small{display:block;font:400 13px "IBM Plex Sans Thai",sans-serif;color:var(--soft);margin-top:4px}
+.weeks a{font:500 19px Mitr,sans-serif;color:var(--ink);text-decoration:none}
+.weeks a:hover{color:var(--redk)}
+.weeks span{display:block;color:var(--soft);font-size:15px}
+.topic{border-top:1px solid var(--line)}
+.topic:nth-of-type(even){background:var(--card)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:start}
+.num{font:600 15px Mitr,sans-serif;color:#fff;background:var(--blue);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-bottom:12px}
+:root .num{color:var(--bg)}
+.rule{background:var(--pane);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:14px 0;font-size:16px}
+.rule b{font-family:Mitr,sans-serif;font-weight:500;font-size:19px;color:var(--redk)}
+.ex{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin:14px 0}
+.ex b{font-family:Mitr,sans-serif;font-weight:500}
+.tool{background:var(--pane);border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:6px 6px 0 var(--sun);position:sticky;top:76px}
+.tool h3{margin-top:0}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:8px 0 14px}
+label{font-size:14px;color:var(--soft);display:grid;gap:4px}
+input[type=number]{font:16px "IBM Plex Sans Thai",sans-serif;width:6.5em;min-height:44px;padding:6px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--red);width:150px;height:30px}
+.out{font:600 clamp(30px,5vw,46px)/1.1 Mitr,sans-serif;color:var(--redk);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.work{color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.katex{font-size:1.12em}
+.katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.rule .katex-display .katex{font-size:1.35em;color:var(--redk)}
+.rule .work{display:block;text-align:center}
+.out .katex{font-size:1em}
+.work .katex{color:var(--ink)}
+.opt .katex{font-size:1.15em}
+.fig{position:relative;height:300px;margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"IBM Plex Sans Thai",sans-serif}
+.pas{display:grid;gap:4px;justify-items:center;margin-top:10px;font-variant-numeric:tabular-nums}
+.pas div{display:flex;gap:4px}
+.pas span{min-width:30px;height:28px;display:grid;place-items:center;font-size:13px;border-radius:7px;background:var(--card);padding:0 3px}
+.pas span.on{background:var(--red);color:#fff;font-weight:600}
+.bars{display:grid;gap:5px;margin-top:8px}
+.bar{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.8em;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.bar i{display:block;position:relative;height:18px;background:var(--card);border-radius:5px}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:5px;transition:width .25s}
+.bar i u{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--blue);border-radius:2px}
+.bar em{font-style:normal;text-align:right;color:var(--soft)}
+.key{font-size:14px;color:var(--soft);display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.quiz{background:var(--ink);color:var(--bg)}
+.quiz h2{color:var(--sun)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:24px}
+.q{background:var(--bg);color:var(--ink);border-radius:16px;padding:16px 18px}
+.q p{font-weight:600;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{font:500 16px Mitr,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--pane);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.fb{font-size:14px;color:var(--soft);margin:8px 0 0;min-height:1.6em}
+.score{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:22px;font:500 20px Mitr,sans-serif}
+.foot{background:var(--red);color:#fff;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+.foot a{color:#fff}
+.foot small{color:#ffd6dc}
+@media(max-width:760px){.hero .top,.plan,.tgrid{grid-template-columns:minmax(0,1fr)}.tool{position:static}.nav a{font-size:14px}}
+@media(max-width:600px){.weeks li{grid-template-columns:minmax(0,1fr);gap:4px}.opts{grid-template-columns:1fr 1fr}.roll{right:auto;left:0;bottom:12px}}
+.die{transform-box:fill-box;transform-origin:center;animation:toss .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes toss{0%{transform:translateY(-90px) rotate(-200deg) scale(.8)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.die{animation:none}.bar i b{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="เมนูหลัก">
+  <b>ห้องเรียนคณิตศาสตร์ ม.4</b>
+  <a href="#plan">กำหนดการ</a><a href="#count">การนับ</a><a href="#perm">เรียงสับเปลี่ยน</a><a href="#comb">จัดหมู่</a><a href="#prob">ความน่าจะเป็น</a><a href="#quiz">แบบทดสอบ</a>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div><span class="unit">หน่วยการเรียนรู้ที่ 3</span>
+      <h1>หลักการนับเบื้องต้นและความน่าจะเป็น</h1></div>
+      <p>นับให้ครบโดยไม่ต้องไล่ทีละอย่าง แล้วใช้การนับนั้นทำนายโอกาส ตั้งแต่การจัดตารางแข่งกีฬา การออกป้ายทะเบียนรถ ไปจนถึงการขายบัตรคอนเสิร์ต เลือกเรื่องที่อยากเรียนจากเมนูหรือกำหนดการด้านล่างได้เลย</p>
+    </div>
+    <div class="scene">
+      <svg id="scene" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMax slice" aria-label="ลูกเต๋าสองลูก ไพ่ และแผนภาพต้นไม้"></svg>
+      <button class="btn roll" id="heroRoll">ทอยลูกเต๋า</button>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="plan">
+  <div class="wrap plan">
+    <div>
+      <h2>เรียนอะไร ได้อะไร</h2>
+      <p style="margin-top:12px">หน่วยนี้ใช้เวลา 17 สัปดาห์ แบ่งเป็น 4 เรื่อง เมื่อเรียนจบนักเรียนจะสามารถ</p>
+      <ul class="goals">
+        <li>ใช้หลักการบวก หลักการคูณ และแผนภาพต้นไม้ นับจำนวนวิธีได้ถูกต้อง <code>ค 3.2 ม.4/1</code></li>
+        <li>แยกแยะได้ว่าโจทย์ใดสนใจลำดับ (เรียงสับเปลี่ยน) หรือไม่สนใจลำดับ (จัดหมู่)</li>
+        <li>หาความน่าจะเป็นของเหตุการณ์ และนำไปใช้ตัดสินใจในชีวิตประจำวัน <code>ค 3.2 ม.4/2</code></li>
+      </ul>
+    </div>
+    <ol class="weeks">
+      <li><div class="wk">1–4<small>สัปดาห์</small></div><div><a href="#count">กฎเกณฑ์เบื้องต้นเกี่ยวกับการนับ</a><span>แผนภาพต้นไม้ หลักการคูณ และหลักการบวก</span></div></li>
+      <li><div class="wk">5–6<small>สัปดาห์</small></div><div><a href="#perm">การเรียงสับเปลี่ยน</a><span>แฟกทอเรียล และการเรียงสับเปลี่ยนเชิงเส้น</span></div></li>
+      <li><div class="wk">7–10<small>สัปดาห์</small></div><div><a href="#comb">การจัดหมู่</a><span>การเลือกสิ่งของโดยไม่สนใจลำดับ และสามเหลี่ยมปาสกาล</span></div></li>
+      <li><div class="wk">11–17<small>สัปดาห์</small></div><div><a href="#prob">ความน่าจะเป็น</a><span>การทดลองสุ่ม ปริภูมิตัวอย่าง เหตุการณ์ และความน่าจะเป็นของเหตุการณ์</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band topic" id="count">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">1</span>
+      <h2>กฎเกณฑ์เบื้องต้นเกี่ยวกับการนับ</h2>
+      <h3>หลักการคูณ</h3>
+      <p>ถ้างานหนึ่งทำเป็น <i>ขั้นตอนต่อเนื่องกัน</i> ขั้นแรกทำได้ \(n_1\) วิธี และแต่ละวิธีนั้นทำขั้นที่สองได้ \(n_2\) วิธี ไปจนถึงขั้นที่ \(k\) ทำได้ \(n_k\) วิธี งานทั้งหมดทำได้</p>
+      <div class="rule">\[n_1 \times n_2 \times \cdots \times n_k \ \text{วิธี}\]</div>
+      <h3>หลักการบวก</h3>
+      <p>ถ้างานหนึ่งเลือกทำได้ <i>หลายกรณีที่ไม่ซ้อนกัน</i> กรณีแรกทำได้ \(n_1\) วิธี กรณีที่สองทำได้ \(n_2\) วิธี งานทั้งหมดทำได้ \(n_1 + n_2\) วิธี</p>
+      <h3>แผนภาพต้นไม้</h3>
+      <p>วาดแต่ละขั้นตอนเป็นกิ่ง ปลายกิ่งทุกปลายคือผลลัพธ์หนึ่งแบบ เหมาะกับโจทย์ที่มีเงื่อนไขทำให้กิ่งไม่เท่ากัน ลองปรับจำนวนเสื้อและกางเกงในเครื่องมือข้าง ๆ</p>
+      <div class="ex"><b>ตัวอย่าง</b> ตั้งรหัส 4 หลักจากเลข 0–9 โดยห้ามใช้เลขซ้ำ ได้ \(10 \times 9 \times 8 \times 7 = 5{,}040\) รหัส</div>
+    </div>
+    <div class="tool">
+      <h3>จับคู่ชุดแต่งกาย</h3>
+      <div class="ctl">
+        <label for="nShirt"><span>เสื้อ <span id="vShirt">3</span> ตัว</span><input type="range" id="nShirt" min="1" max="4" value="3"></label>
+        <label for="nPant"><span>กางเกง <span id="vPant">2</span> ตัว</span><input type="range" id="nPant" min="1" max="3" value="2"></label>
+      </div>
+      <div class="out"><span id="treeOut">3 × 2 = 6</span> แบบ</div>
+      <div class="fig"><svg id="tree" role="img" aria-label="แผนภาพต้นไม้ของการเลือกเสื้อและกางเกง"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="perm">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">2</span>
+      <h2>การเรียงสับเปลี่ยน</h2>
+      <h3>แฟกทอเรียล</h3>
+      <div class="rule">\[n! = n \times (n-1) \times (n-2) \times \cdots \times 2 \times 1\]</div>
+      <p>และกำหนดให้ \(0! = 1\) เช่น \(5! = 5 \times 4 \times 3 \times 2 \times 1 = 120\)</p>
+      <h3>การเรียงสับเปลี่ยนเชิงเส้น</h3>
+      <p>การนำสิ่งของ <i>ที่แตกต่างกัน</i> \(n\) สิ่งมาเรียงเป็นแถวทีละ \(r\) สิ่ง เมื่อ <b>ลำดับมีความหมาย</b> (ที่ 1 กับที่ 2 ไม่เหมือนกัน)</p>
+      <div class="rule">\[P(n,r) = {}_{n}P_{r} = \frac{n!}{(n-r)!}\]</div>
+      <p>และเรียงครบทั้ง \(n\) สิ่งได้ \(P(n,n) = n!\) วิธี</p>
+      <h3>เมื่อมีของซ้ำกัน</h3>
+      <p>ของ \(n\) สิ่ง มีซ้ำกันกลุ่มละ \(n_1, n_2, \ldots, n_k\) สิ่ง เรียงได้ \(\dfrac{n!}{n_1!\,n_2!\cdots n_k!}\) วิธี</p>
+      <div class="ex"><b>ตัวอย่าง</b> เรียงตัวอักษรของคำ BANANA ได้ \(\dfrac{6!}{3!\,2!\,1!} = 60\) แบบ</div>
+    </div>
+    <div class="tool">
+      <h3>เครื่องคำนวณ P(n, r)</h3>
+      <div class="ctl">
+        <label for="pn">n (จำนวนสิ่งของ)<input type="number" id="pn" min="0" max="20" value="7"></label>
+        <label for="pr">r (เลือกมาเรียง)<input type="number" id="pr" min="0" max="20" value="3"></label>
+      </div>
+      <div class="out" id="pOut">210</div>
+      <div class="work" id="pWork"></div>
+      <p class="work" id="pStory"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="comb">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">3</span>
+      <h2>การจัดหมู่</h2>
+      <p style="margin-top:12px">การเลือกสิ่งของ \(r\) สิ่งจาก \(n\) สิ่งที่แตกต่างกัน <b>โดยไม่สนใจลำดับ</b> เลือกนาย ก กับ นาย ข ก็คือกลุ่มเดียวกับ นาย ข กับ นาย ก</p>
+      <div class="rule">\[C(n,r) = \binom{n}{r} = \frac{n!}{r!\,(n-r)!}\]</div>
+      <h3>เรียงหรือจัดหมู่?</h3>
+      <p>ถามตัวเองว่า “สลับตำแหน่งแล้วได้ผลใหม่ไหม” ถ้าได้ใหม่ใช้การเรียงสับเปลี่ยน ถ้าเหมือนเดิมใช้การจัดหมู่ ทั้งสองแบบสัมพันธ์กันคือ \(P(n,r) = C(n,r) \times r!\)</p>
+      <h3>สามเหลี่ยมปาสกาล</h3>
+      <p>ค่าในแถวที่ \(n\) ตำแหน่งที่ \(r\) (เริ่มนับจาก 0) คือ \(\binom{n}{r}\) และแต่ละช่องเท่ากับผลบวกของสองช่องเหนือมัน \(\binom{n}{r} = \binom{n-1}{r-1} + \binom{n-1}{r}\)</p>
+      <div class="ex"><b>ตัวอย่าง</b> เลือกกรรมการ 3 คนจากนักเรียน 8 คน ได้ \(\binom{8}{3} = \dfrac{8!}{3!\,5!} = \dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56\) วิธี</div>
+    </div>
+    <div class="tool">
+      <h3>เครื่องคำนวณ C(n, r)</h3>
+      <div class="ctl">
+        <label for="cn">n<input type="number" id="cn" min="0" max="10" value="8"></label>
+        <label for="cr">r<input type="number" id="cr" min="0" max="10" value="3"></label>
+      </div>
+      <div class="out" id="cOut">56</div>
+      <div class="work" id="cWork"></div>
+      <p class="work" id="cNote"></p>
+      <div class="pas" id="pas" aria-label="สามเหลี่ยมปาสกาล แถว 0 ถึง 10"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band topic" id="prob">
+  <div class="wrap tgrid">
+    <div>
+      <span class="num">4</span>
+      <h2>ความน่าจะเป็น</h2>
+      <h3>การทดลองสุ่มและปริภูมิตัวอย่าง</h3>
+      <p>การทดลองสุ่มคือการกระทำที่รู้ว่าผลลัพธ์เป็นอะไรได้บ้าง แต่บอกล่วงหน้าไม่ได้ว่าจะออกอะไร เซตของผลลัพธ์ทั้งหมดเรียกว่า <b>ปริภูมิตัวอย่าง</b> \((S)\) และสับเซตของ \(S\) เรียกว่า <b>เหตุการณ์</b> \((E)\)</p>
+      <div class="rule">\[P(E) = \frac{n(E)}{n(S)}\]<span class="work">เมื่อทุกผลลัพธ์มีโอกาสเกิดเท่ากัน</span></div>
+      <h3>สมบัติที่ใช้บ่อย</h3>
+      <p>\(0 \le P(E) \le 1\), &nbsp; \(P(S) = 1\), &nbsp; \(P(\varnothing) = 0\), &nbsp; \(P(E') = 1 - P(E)\)</p>
+      <div class="ex"><b>ตัวอย่าง</b> ทอยลูกเต๋า 2 ลูก \(n(S) = 6 \times 6 = 36\) ผลรวมเป็น 7 คือ \(E = \{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\}\) จึงได้ \(P(E) = \dfrac{6}{36} = \dfrac{1}{6}\)</div>
+      <p>ลองทอยหลายร้อยครั้งในเครื่องมือข้าง ๆ ยิ่งทอยมาก แท่งสีแดง (ผลจริง) ยิ่งเข้าใกล้เส้นสีน้ำเงิน (ค่าตามทฤษฎี)</p>
+    </div>
+    <div class="tool">
+      <h3>ทอยลูกเต๋า 2 ลูก ดูผลรวม</h3>
+      <div class="ctl">
+        <button class="btn" data-roll="1">ทอย 1 ครั้ง</button>
+        <button class="btn" data-roll="100">ทอย 100 ครั้ง</button>
+        <button class="btn" data-roll="1000">ทอย 1,000 ครั้ง</button>
+        <button class="btn ghost" id="reset">เริ่มใหม่</button>
+      </div>
+      <div class="work" id="dOut"></div>
+      <div class="bars" id="bars"></div>
+      <div class="key"><span><i style="background:var(--red)"></i>สัดส่วนที่ทอยได้จริง</span><span><i style="background:var(--blue)"></i>ความน่าจะเป็นตามทฤษฎี</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2>แบบทดสอบท้ายหน่วย</h2>
+    <p style="margin-top:10px">6 ข้อ กดเลือกคำตอบแล้วดูเฉลยได้ทันที</p>
+    <div class="qs" id="qs"></div>
+    <div class="score"><span id="score">ได้ 0 จาก 6 คะแนน</span><button class="btn" id="qReset">ทำใหม่</button></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div><b style="font-family:Mitr,sans-serif;font-size:18px;font-weight:500">ห้องเรียนคณิตศาสตร์ ม.4</b><br>กลุ่มสาระการเรียนรู้คณิตศาสตร์ · รายวิชาคณิตศาสตร์พื้นฐาน</div>
+    <div>หน่วยอื่นในรายวิชา<br>หน่วยที่ 1 เซต · หน่วยที่ 2 ตรรกศาสตร์เบื้องต้น</div>
+    <div><a href="#plan">กลับไปที่กำหนดการ</a><br><small>ชื่อโรงเรียนและช่องทางติดต่อครูใส่เพิ่มได้ตรงนี้</small></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const tex=(el,s,d)=>{if(window.katex){try{katex.render(s,el,{displayMode:!!d,throwOnError:false,strict:false});return}catch(e){}}el.textContent=s.replace(/\\[a-z]+|[{}]/g,' ')};
+const renderMath=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:false})};
+const tnum=x=>x.toLocaleString('en-US').replace(/,/g,'{,}');
+renderMath(document.body);
+const fact=n=>{let f=1n;for(let i=2n;i<=BigInt(n);i++)f*=i;return f};
+const fmt=x=>x.toLocaleString('en-US');
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* hero scene */
+const pipPos={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const die=(x,y,s,v,rot,id)=>`<g id="${id}" transform="translate(${x} ${y}) rotate(${rot})"><g class="${spin?'die':''}">
+<rect x="${-s/2+10}" y="${-s/2+14}" width="${s}" height="${s}" rx="${s*.18}" fill="#7d0f1f" opacity=".45"/>
+<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="${s*.18}" fill="#fff" stroke="#2a1a00" stroke-width="4"/>
+<rect x="${-s/2+6}" y="${s/2-16}" width="${s-12}" height="10" rx="5" fill="#f1e4d8"/>
+${pipPos[v].map(([a,b])=>`<circle cx="${a*s*.27}" cy="${b*s*.27}" r="${s*.075}" fill="${v===1?'#d7263d':'#2a1a00'}"/>`).join('')}</g></g>`;
+const sc=$('scene');
+let d1=3,d2=5,spin=0;
+const drawScene=()=>{
+  const lv=[[620,90],[620,170],[620,250]],tips=[];
+  let tree=`<g stroke="#ffd2d8" stroke-width="4" fill="none" stroke-linecap="round">`;
+  lv.forEach(([x,y],i)=>{tree+=`<path d="M520 170 C570 170 570 ${y} ${x} ${y}"/>`;[-28,28].forEach(o=>{tree+=`<path d="M${x} ${y} C${x+40} ${y} ${x+40} ${y+o} ${x+90} ${y+o}"/>`;tips.push([x+90,y+o])})});
+  tree+=`</g><circle cx="520" cy="170" r="11" fill="#ffc93c" stroke="#2a1a00" stroke-width="3"/>`+lv.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff"/>`).join('')+tips.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffc93c"/>`).join('');
+  const card=`<g transform="translate(850 175) rotate(12)"><rect x="-62" y="-88" width="124" height="176" rx="12" fill="#7d0f1f" opacity=".4" transform="translate(9 12)"/><rect x="-62" y="-88" width="124" height="176" rx="12" fill="#fff" stroke="#2a1a00" stroke-width="4"/><text x="-44" y="-52" font-size="30" font-weight="700" fill="#d7263d">A</text><path d="M0 -26 C-30 -60 -58 -10 0 30 C58 -10 30 -60 0 -26Z" fill="#d7263d"/><text x="44" y="70" font-size="30" font-weight="700" fill="#d7263d" text-anchor="middle" transform="rotate(180 44 60)">A</text></g>`;
+  const coin=`<g transform="translate(410 270)"><ellipse cx="0" cy="10" rx="44" ry="14" fill="#7d0f1f" opacity=".4"/><ellipse cx="0" cy="0" rx="44" ry="44" fill="#ffc93c" stroke="#2a1a00" stroke-width="4"/><ellipse cx="0" cy="0" rx="30" ry="30" fill="none" stroke="#e0a000" stroke-width="4"/><text x="0" y="12" font-size="32" text-anchor="middle" fill="#7a4b00" font-family="Mitr">ห</text></g>`;
+  sc.innerHTML=`<path d="M0 320 L0 300 Q500 270 1000 300 L1000 320Z" fill="#b71d32"/>`+tree+coin+card+die(150,170,150,d1,-12+spin,'da')+die(320,200,120,d2,14-spin,'db');
+};
+drawScene();
+$('heroRoll').onclick=()=>{d1=1+Math.floor(Math.random()*6);d2=1+Math.floor(Math.random()*6);spin+=360;drawScene();$('heroRoll').textContent=`ได้ ${d1} กับ ${d2} รวม ${d1+d2} · ทอยอีก`};
+
+/* tree diagram */
+const tree=$('tree'),shirtCol=['#d7263d','#2b59c3','#ffc93c','#1f9d55'],pantName=['ยีนส์','ขาสั้น','สแล็ก'];
+const drawTree=()=>{
+  const a=+$('nShirt').value,b=+$('nPant').value,W=tree.clientWidth,H=tree.clientHeight;
+  $('vShirt').textContent=a;$('vPant').textContent=b;tex($('treeOut'),`${a}\\times ${b}=${a*b}`);
+  const n=a*b,x0=16,x1=W*.36,x2=W*.62,leafH=H/n,ink=css('--ink'),soft=css('--soft');
+  let s='';
+  for(let i=0;i<a;i++){
+    const ys=leafH*(i*b+b/2);
+    s+=`<path d="M${x0} ${H/2} C${x0+60} ${H/2} ${x1-60} ${ys} ${x1} ${ys}" stroke="${soft}" stroke-width="2" fill="none"/>`;
+    for(let j=0;j<b;j++){const yl=leafH*(i*b+j+.5);s+=`<path d="M${x1} ${ys} C${x1+40} ${ys} ${x2-40} ${yl} ${x2} ${yl}" stroke="${soft}" stroke-width="2" fill="none"/><circle cx="${x2}" cy="${yl}" r="5" fill="${ink}"/><text x="${x2+12}" y="${yl+5}" font-size="14" fill="${ink}">เสื้อ ${i+1} + ${pantName[j]}</text>`}
+    s+=`<rect x="${x1-14}" y="${ys-16}" width="28" height="32" rx="6" fill="${shirtCol[i]}" stroke="${ink}" stroke-width="2"/><text x="${x1}" y="${ys+5}" font-size="14" text-anchor="middle" fill="${i===2?'#2a1a00':'#fff'}" font-weight="600">${i+1}</text>`;
+  }
+  s+=`<circle cx="${x0}" cy="${H/2}" r="8" fill="${ink}"/>`;
+  tree.innerHTML=s;
+};
+['nShirt','nPant'].forEach(id=>$(id).addEventListener('input',drawTree));
+const treeRO=new ResizeObserver(drawTree);treeRO.observe(tree);
+
+/* permutation */
+const clampIn=(el,max)=>{let v=Math.round(+el.value||0);v=Math.max(0,Math.min(max,v));return v};
+const perm=()=>{
+  const n=clampIn($('pn'),20),r=clampIn($('pr'),20);
+  if(r>n){$('pOut').textContent='—';$('pWork').textContent='r ต้องไม่เกิน n';$('pStory').textContent='';return}
+  const v=fact(n)/fact(n-r),terms=[];for(let i=0;i<r;i++)terms.push(n-i);
+  $('pOut').textContent=fmt(v);
+  tex($('pWork'),`P(${n},${r})=\\frac{${n}!}{${n-r}!}=`+(r===0?'1':(terms.length>6?`${terms.slice(0,3).join('\\times ')}\\times\\cdots\\times ${terms.at(-1)}`:terms.join('\\times '))+(r>1?`=${tnum(v)}`:'')),true);
+  $('pStory').textContent=`เช่น จัดนักเรียน ${n} คนยืนเรียงแถวหน้ากระดาน ${r} ตำแหน่ง ได้ ${fmt(v)} วิธี`;
+};
+['pn','pr'].forEach(id=>$(id).addEventListener('input',perm));perm();
+
+/* combination + pascal */
+const comb=()=>{
+  const n=clampIn($('cn'),10),r=clampIn($('cr'),10);
+  let rows='';
+  for(let i=0;i<=10;i++){let c=1,cells='';for(let k=0;k<=i;k++){cells+=`<span class="${i===n&&k===r?'on':''}">${c}</span>`;c=c*(i-k)/(k+1)}rows+=`<div>${cells}</div>`}
+  $('pas').innerHTML=rows;
+  if(r>n){$('cOut').textContent='—';$('cWork').textContent='r ต้องไม่เกิน n';$('cNote').textContent='';return}
+  const v=fact(n)/(fact(r)*fact(n-r));
+  $('cOut').textContent=fmt(v);
+  tex($('cWork'),`\\binom{${n}}{${r}}=\\frac{${n}!}{${r}!\\,${n-r}!}=${tnum(v)}`,true);
+  $('cNote').textContent=`ตรงกับแถวที่ ${n} ช่องที่ ${r} ของสามเหลี่ยมปาสกาล (ช่องสีแดง)`;
+};
+['cn','cr'].forEach(id=>$(id).addEventListener('input',comb));comb();
+
+/* dice simulation */
+const cnt=Array(13).fill(0);let total=0,last=null;
+const theo=s=>(6-Math.abs(s-7))/36;
+const drawBars=()=>{
+  const mx=Math.max(1/6,...cnt.map(c=>total?c/total:0))*1.1;
+  let h='';for(let s=2;s<=12;s++){const p=total?cnt[s]/total:0;h+=`<div class="bar"><span>${s}</span><i><b style="width:${p/mx*100}%"></b><u style="left:${theo(s)/mx*100}%"></u></i><em>${(p*100).toFixed(1)}%</em></div>`}
+  $('bars').innerHTML=h;
+  $('dOut').textContent=total?`ทอยไปแล้ว ${fmt(total)} ครั้ง`+(last?` · ครั้งล่าสุดได้ ${last[0]} กับ ${last[1]} รวม ${last[0]+last[1]}`:'')+` · ผลรวม 7 ออก ${(cnt[7]/total*100).toFixed(1)}% (ทฤษฎี 16.7%)`:'ยังไม่ได้ทอย กดปุ่มด้านบนเพื่อเริ่ม';
+};
+const roll=k=>{for(let i=0;i<k;i++){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);cnt[a+b]++;total++;last=[a,b]}drawBars()};
+document.querySelectorAll('[data-roll]').forEach(b=>b.addEventListener('click',()=>roll(+b.dataset.roll)));
+$('reset').onclick=()=>{cnt.fill(0);total=0;last=null;drawBars()};
+roll(60);
+
+/* quiz */
+const Q=[
+ ['ร้านมีเสื้อ 4 แบบ และกางเกง 3 แบบ แต่งชุดได้กี่แบบ',['7','12','24','64'],1,'หลักการคูณ \\(4\\times 3=12\\)'],
+ ['\\(5!\\) มีค่าเท่าใด',['25','60','120','720'],2,'\\(5!=5\\times4\\times3\\times2\\times1=120\\)'],
+ ['ให้นักเรียน 5 คน นั่งเก้าอี้ที่เรียงเป็นแถว 3 ตัว ได้กี่วิธี',['10','15','60','125'],2,'สนใจลำดับ \\(P(5,3)=\\frac{5!}{2!}=5\\times4\\times3=60\\)'],
+ ['เลือกตัวแทนห้อง 2 คนจากนักเรียน 6 คน ได้กี่วิธี',['12','15','30','36'],1,'ไม่สนใจลำดับ \\(\\binom{6}{2}=\\frac{6\\times5}{2\\times1}=15\\)'],
+ ['โยนเหรียญ 2 เหรียญ ความน่าจะเป็นที่ออกหัวทั้งสองเหรียญคือ',['\\(\\frac{1}{4}\\)','\\(\\frac{1}{3}\\)','\\(\\frac{1}{2}\\)','\\(\\frac{3}{4}\\)'],0,'\\(S=\\{HH,HT,TH,TT\\}\\) มี \\(HH\\) แบบเดียว จึงได้ \\(P(E)=\\frac{1}{4}\\)'],
+ ['ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่ได้แต้มคู่คือ',['\\(\\frac{1}{6}\\)','\\(\\frac{1}{3}\\)','\\(\\frac{1}{2}\\)','\\(\\frac{2}{3}\\)'],2,'\\(E=\\{2,4,6\\}\\) จึงได้ \\(P(E)=\\frac{3}{6}=\\frac{1}{2}\\)']
+];
+const ans={};
+const drawQuiz=()=>{
+  $('qs').innerHTML=Q.map(([t,o,c,why],i)=>`<div class="q"><p>${i+1}. ${t}</p><div class="opts">${o.map((x,j)=>`<button class="opt${i in ans?(j===c?' ok':j===ans[i]?' no':''):''}" data-q="${i}" data-o="${j}" ${i in ans?'disabled':''}>${x}</button>`).join('')}</div><p class="fb">${i in ans?(ans[i]===c?'ถูกต้อง ':'ยังไม่ถูก ')+why:''}</p></div>`).join('');
+  renderMath($('qs'));
+  const sc=Object.keys(ans).filter(i=>ans[i]===Q[i][2]).length;
+  $('score').textContent=`ได้ ${sc} จาก ${Q.length} คะแนน`+(Object.keys(ans).length===Q.length?(sc===Q.length?' เยี่ยมมาก!':' ลองทบทวนข้อที่พลาดแล้วทำใหม่'):'');
+};
+$('qs').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[+b.dataset.q]=+b.dataset.o;drawQuiz()});
+$('qReset').onclick=()=>{for(const k in ans)delete ans[k];drawQuiz()};
+drawQuiz();
+}
+</script>
+</body>
+</html>
