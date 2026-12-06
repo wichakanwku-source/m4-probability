@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สำหรับครู: ตั้งค่าระบบบันทึกความก้าวหน้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tc h1{font:600 clamp(26px,4vw,38px)/1.25 Mitr,sans-serif;margin:0 0 8px}
+.tc h2{font:500 22px Mitr,sans-serif;margin:28px 0 10px}
+.tc ol{padding-left:24px;line-height:1.9;font-size:17px}
+.tc ol li{margin-bottom:6px}
+.tc code{background:var(--card);padding:1px 6px;border-radius:6px}
+.tc pre{max-height:320px;overflow:auto;background:#1e1a26;color:#f4f0fa;padding:14px;border-radius:14px;font-size:13px;line-height:1.5}
+.tc .bt{font:500 16px Mitr,sans-serif;min-height:46px;padding:4px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--sun);color:#2a1a00;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.tc input{font:16px "IBM Plex Sans Thai",sans-serif;width:100%;box-sizing:border-box;min-height:46px;border-radius:12px;border:2px solid var(--ink);padding:4px 12px;background:var(--bg);color:var(--ink)}
+.tc .box{border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--pane)}
+.tc .ok{color:var(--green)}.tc .bad{color:#e63946}
+</style>
+</head>
+<body data-u="0">
+<nav class="nav" aria-label="เมนูหลัก">
+  <a class="brand" href="index.html">ห้องเรียนคณิตศาสตร์ ม.4</a>
+  <a href="guide/">ใบความรู้และแบบฝึก</a><a href="game/">เกมเกาะแห่งโอกาส</a><a href="teacher.html" aria-current="page">สำหรับครู</a>
+</nav>
+<main class="band"><div class="wrap tc">
+<h1>ตั้งค่าระบบลงชื่อและบันทึกความก้าวหน้า</h1>
+<p>นักเรียนลงชื่อด้วยห้อง เลขที่ ชื่อเล่น และ PIN 4 หลัก ความก้าวหน้าจากใบความรู้และเกมจะถูกส่งไปที่ Google Sheet ของครู ทำครั้งเดียว ใช้เวลาประมาณ 10 นาที</p>
+
+<h2>ขั้นที่ 1 สร้างชีตและวางโค้ด</h2>
+<ol>
+<li>เปิด <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> เพื่อสร้าง Google Sheet ใหม่ ตั้งชื่อเช่น "ความก้าวหน้า ม.4"</li>
+<li>ในชีต ไปที่เมนู <b>ส่วนขยาย → Apps Script</b></li>
+<li>ลบโค้ดเดิมในไฟล์ <code>Code.gs</code> ออกทั้งหมด แล้ววางโค้ดด้านล่าง กดบันทึก</li>
+</ol>
+<p><button class="bt" id="cp">คัดลอกโค้ด</button> <span id="cpm" aria-live="polite"></span></p>
+<pre id="code">กำลังโหลดโค้ด…</pre>
+
+<h2>ขั้นที่ 2 ทำให้ใช้งานได้เป็นเว็บแอป</h2>
+<ol>
+<li>กดปุ่ม <b>การทำให้ใช้งานได้ → การทำให้ใช้งานได้รายการใหม่</b></li>
+<li>ที่รูปเฟือง เลือกประเภท <b>เว็บแอป</b></li>
+<li>ดำเนินการในฐานะ: <b>ฉัน</b> · ผู้ที่มีสิทธิ์เข้าถึง: <b>ทุกคน</b></li>
+<li>กด <b>ทำให้ใช้งานได้</b> แล้วกดอนุญาตสิทธิ์ด้วยบัญชี Google ของครู (ถ้ามีหน้าเตือน ให้กด "ขั้นสูง" แล้ว "ไปที่โปรเจกต์")</li>
+<li>คัดลอก <b>URL ของเว็บแอป</b> ที่ลงท้ายด้วย <code>/exec</code></li>
+</ol>
+
+<h2>ขั้นที่ 3 ทดสอบ URL แล้วส่งให้ผู้ดูแลเว็บ</h2>
+<div class="box">
+<label for="u">วาง URL เว็บแอปที่นี่</label>
+<input id="u" placeholder="https://script.google.com/macros/s/…/exec">
+<p><button class="bt" id="t">ทดสอบการเชื่อมต่อ</button> <span id="tm" aria-live="polite"></span></p>
+<p>เมื่อทดสอบผ่าน ให้นำ URL ไปใส่ในไฟล์ <code>assets/config.js</code> ของเว็บ (บรรทัด <code>window.M4_API = '…'</code>) หรือส่ง URL ให้ผู้ดูแลเว็บใส่ให้</p>
+</div>
+
+<h2>การดูผลและดูแลระบบ</h2>
+<ol>
+<li>ผลอยู่ในแท็บ <b>นักเรียน</b> ของชีต เรียงตามห้องและเลขที่ มีจำนวนข้อที่ทำถูกรายหัวข้อ ดาวในเกม และเวลาที่อัปเดตล่าสุด</li>
+<li>นักเรียนลืม PIN: คลิกแถวของนักเรียนคนนั้น แล้วใน Apps Script เลือกฟังก์ชัน <code>resetPinOfSelectedRow</code> กดเรียกใช้ นักเรียนจะตั้ง PIN ใหม่ได้ตอนลงชื่อครั้งถัดไป</li>
+<li>ถ้าแก้โค้ด Apps Script ภายหลัง ให้ทำ "จัดการการทำให้ใช้งานได้ → แก้ไข → เวอร์ชันใหม่" URL จะยังเหมือนเดิม</li>
+<li>ข้อมูลที่เก็บ: ห้อง เลขที่ ชื่อเล่น คะแนน และ PIN ที่เข้ารหัสแล้วเท่านั้น อยู่ในบัญชี Google ของครูคนเดียว</li>
+</ol>
+</div></main>
+<footer class="band foot"><div class="wrap"><div><b class="brand" style="font-size:18px">ห้องเรียนคณิตศาสตร์ ม.4</b></div></div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var code = document.getElementById('code'), u = document.getElementById('u');
+  if (window.M4_API) u.value = window.M4_API;
+  fetch('apps-script/Code.gs').then(function (r) { return r.text(); }).then(function (t) { code.textContent = t; })
+    .catch(function () { code.textContent = 'โหลดโค้ดไม่สำเร็จ เปิดไฟล์ apps-script/Code.gs แทน'; });
+  document.getElementById('cp').onclick = function () {
+    var m = document.getElementById('cpm');
+    navigator.clipboard.writeText(code.textContent).then(function () { m.textContent = 'คัดลอกแล้ว'; m.className = 'ok'; },
+      function () { m.textContent = 'คัดลอกไม่ได้ ให้ลากเลือกโค้ดแล้วคัดลอกเอง'; m.className = 'bad'; });
+  };
+  document.getElementById('t').onclick = function () {
+    var m = document.getElementById('tm'), url = u.value.trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(url)) { m.textContent = 'URL ต้องขึ้นต้นด้วย https://script.google.com/macros/s/ และลงท้ายด้วย /exec'; m.className = 'bad'; return; }
+    m.textContent = 'กำลังทดสอบ…'; m.className = '';
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      m.textContent = j.ok ? 'เชื่อมต่อสำเร็จ: ' + j.msg : 'เชื่อมต่อได้แต่ตอบกลับผิดรูปแบบ'; m.className = j.ok ? 'ok' : 'bad';
+    }).catch(function () { m.textContent = 'เชื่อมต่อไม่ได้ ตรวจว่าตั้งสิทธิ์เป็น "ทุกคน" แล้ว'; m.className = 'bad'; });
+  };
+})();
+</script>
+</body>
+</html>
