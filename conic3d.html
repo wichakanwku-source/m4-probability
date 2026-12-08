@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาคตัดกรวย 3 มิติ · วงรี ม.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* conic unit: violet lid; component colours shared by the 3D and 2D views */
+body[data-u="c"]{--hero:#5b3cc4;--heroDk:#40289a;--heroTx:#ebe4ff;--hk:light-dark(#5b3cc4,#b9a6ff)}
+:root{--cE:light-dark(#5b3cc4,#b9a6ff);--cF:#d7263d;--cV:light-dark(#2b59c3,#8fb0ff);--cB:light-dark(#0b6e78,#5fd0da);--cC:#e07a00;--cL:#1f9d55;--cP:#c2185b;--cG:#e07a00}
+.hero.slim{padding-bottom:clamp(20px,3vw,32px)}
+.hero.slim h1{max-width:none;font-size:clamp(30px,4.6vw,50px)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.steps a,.steps span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 6px;border-radius:99px;font:500 15px Mitr,sans-serif;text-decoration:none;border:2px solid rgba(255,255,255,.35);color:#fff}
+.steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);font-weight:500}
+.steps span{opacity:.6}
+.steps a[aria-current=page]{background:var(--sun);border-color:var(--sun);color:#2a1a00}
+.steps a[aria-current=page] b{background:#2a1a00;color:var(--sun)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 340px;gap:16px;padding:16px max(2vw,12px);max-width:1680px;margin:0 auto}
+.view{container-type:size;position:relative;background:var(--pane);border:2px solid var(--ink);border-radius:18px;overflow:hidden;height:min(68vh,640px);min-height:380px;touch-action:none}
+.view h2{position:absolute;left:14px;top:10px;font-size:17px;font-weight:500;z-index:2;pointer-events:none;background:var(--pane);padding:2px 8px;border-radius:8px}
+.view canvas{display:block;width:100%;height:100%}
+#g2{display:block;width:100%;height:100%;cursor:grab;user-select:none;-webkit-user-select:none}
+#g2:active{cursor:grabbing}
+.vbar{position:absolute;right:10px;top:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:70%}
+.vbtn{font:500 14px Mitr,sans-serif;min-height:40px;min-width:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--pane);color:var(--ink);cursor:pointer}
+.vbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hint{position:absolute;left:14px;bottom:10px;z-index:2;font-size:13px;color:var(--soft);background:var(--pane);padding:2px 8px;border-radius:8px;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;z-index:1;pointer-events:none;font:500 14px Mitr,sans-serif;white-space:nowrap;padding:0 6px;border-radius:6px;background:color-mix(in srgb,var(--pane) 82%,transparent);transform:translate(8px,-110%)}
+.lbl.big{font-size:16px;outline:2px solid currentColor}
+.panel{display:flex;flex-direction:column;gap:12px;max-height:min(68vh,640px);min-height:380px;overflow-y:auto;padding:2px 6px 2px 2px}
+.card{background:var(--pane);border:2px solid var(--ink);border-radius:18px;padding:14px 16px}
+.card h3{margin:0 0 8px;font-size:18px}
+.eq{font-size:20px;text-align:center;min-height:56px;display:grid;place-items:center;overflow-x:auto}
+.ctl label{display:grid;grid-template-columns:7.2em 1fr 3.4em;align-items:center;gap:8px;font-size:15px;margin:4px 0}
+.ctl output{font:500 15px Mitr,sans-serif;text-align:right}
+input[type=range]{width:100%;accent-color:var(--hero);min-height:32px}
+.comps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.comps button{width:100%;display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;font:15px "IBM Plex Sans Thai",sans-serif;color:var(--ink);background:none;border:2px solid transparent;border-radius:10px;padding:6px 8px;cursor:pointer;min-height:40px}
+.comps button:hover{border-color:var(--line)}
+.comps button[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+.comps i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.comps i.ln{height:4px;border-radius:2px}
+.comps span:last-child{font:500 14px Mitr,sans-serif;color:var(--soft);text-align:right}
+.info{border-left:4px solid var(--c,var(--hk));padding:2px 0 2px 12px;font-size:15px}
+.info b{font-family:Mitr,sans-serif;font-weight:500}
+.info p{margin:4px 0}
+.sum{font:500 16px Mitr,sans-serif;text-align:center;margin-top:6px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 48px}
+.notes table{border-collapse:collapse;width:100%;font-size:15.5px}
+.notes td,.notes th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.notes th{font-family:Mitr,sans-serif;font-weight:500}
+.try .go{margin-top:8px}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--soft)}
+@media(max-width:1180px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.panel{max-height:none;min-height:0;overflow:visible;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}.view{height:56vh;min-height:320px}}
+@container (max-width:560px){.view h2{top:auto;bottom:34px;font-size:15px}}
+.comps button{min-height:36px;padding:4px 8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-u="c">
+<nav class="nav" aria-label="เมนูหลัก">
+  <a class="brand" href="index.html">ห้องเรียนคณิตศาสตร์ ม.4</a>
+  <span class="t">ภาคเรียนที่ 1</span><a href="unit1.html">เซต</a><a href="unit2.html">ตรรกศาสตร์</a>
+  <span class="t">ภาคเรียนที่ 2</span><a href="unit3.html">การนับและความน่าจะเป็น</a>
+  <span class="t">เพิ่มเติม</span><a href="conic3d.html" aria-current="page">ภาคตัดกรวย 3 มิติ</a>
+</nav>
+
+<header class="band hero slim" id="top">
+  <div class="wrap">
+    <span class="unit">คณิตศาสตร์เพิ่มเติม ม.4 · เรขาคณิตวิเคราะห์และภาคตัดกรวย</span>
+    <h1>วงรี: ตัดกรวยแล้วดูทุกส่วนประกอบ</h1>
+    <p style="margin-top:10px;max-width:72ch">หมุน ซูมเข้าออก และแตะส่วนประกอบเพื่อดูว่าอยู่ตรงไหนทั้งบนกรวยสามมิติและบนกราฟสองมิติ ทรงกลมสองลูกที่แตะระนาบพอดีคือที่มาของจุดโฟกัสทั้งสอง</p>
+    <ul class="steps" aria-label="ลำดับเรื่องในชุดภาคตัดกรวย">
+      <li><span title="กำลังจัดทำ"><b>0</b>ทบทวน</span></li>
+      <li><span title="กำลังจัดทำ"><b>1</b>วงกลม</span></li>
+      <li><span title="กำลังจัดทำ"><b>2</b>พาราโบลา</span></li>
+      <li><a href="#lab" aria-current="page"><b>3</b>วงรี</a></li>
+      <li><span title="กำลังจัดทำ"><b>4</b>ไฮเพอร์โบลา</span></li>
+      <li><span title="กำลังจัดทำ"><b>5</b>ไฮเพอร์โบลาแบบเอียง</span></li>
+      <li><span title="กำลังจัดทำ"><b>6</b>รูปทั่วไป</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="lab" id="lab">
+  <section class="view" id="v3" aria-label="มุมมองสามมิติ: กรวยคู่ถูกระนาบตัดเป็นวงรี">
+    <h2>สามมิติ: ระนาบตัดกรวย</h2>
+    <div class="vbar">
+      <button class="vbtn" id="tDan" aria-pressed="true">ทรงกลมแดนเดอลิน</button>
+      <button class="vbtn" id="tProof" aria-pressed="false">ทำไม PF₁+PF₂ คงที่</button>
+      <button class="vbtn" id="tSpin" aria-pressed="false">หมุนอัตโนมัติ</button>
+      <button class="vbtn" id="r3">ภาพรวม</button>
+    </div>
+    <canvas id="c3"></canvas>
+    <div id="lb3"></div>
+    <p class="hint">ลากเพื่อหมุน · จีบนิ้วหรือล้อเมาส์เพื่อซูม · สองนิ้วลากเพื่อเลื่อน</p>
+  </section>
+
+  <section class="view" id="v2" aria-label="มุมมองสองมิติ: กราฟวงรีบนระนาบพิกัด">
+    <h2>สองมิติ: กราฟบนระนาบ XY</h2>
+    <div class="vbar">
+      <button class="vbtn" id="tXY" aria-pressed="true">แสดงพิกัด</button>
+      <button class="vbtn" id="zIn" aria-label="ซูมเข้า">+</button>
+      <button class="vbtn" id="zOut" aria-label="ซูมออก">−</button>
+      <button class="vbtn" id="zFit">พอดีจอ</button>
+    </div>
+    <svg id="g2" role="img" aria-label="กราฟวงรีพร้อมจุดศูนย์กลาง จุดยอด และโฟกัส"></svg>
+    <p class="hint">ลากจุด P ไปตามวงรี · ลากพื้นหลังเพื่อเลื่อน · จีบนิ้วเพื่อซูม</p>
+  </section>
+
+  <aside class="panel">
+    <div class="card">
+      <h3>สมการรูปแบบมาตรฐาน</h3>
+      <div class="eq" id="eq" aria-live="polite"></div>
+      <div class="chips" role="group" aria-label="แนวของแกนเอก">
+        <button class="chip" id="oH" aria-pressed="true">แกนเอกแนวนอน</button>
+        <button class="chip" id="oV" aria-pressed="false">แกนเอกแนวตั้ง</button>
+      </div>
+      <div class="ctl">
+        <label><span>a (ครึ่งแกนเอก)</span><input type="range" id="sa" min="1" max="8" step="0.5"><output id="oa"></output></label>
+        <label><span>b (ครึ่งแกนโท)</span><input type="range" id="sb" min="0.5" max="8" step="0.5"><output id="ob"></output></label>
+        <label><span>h (ศูนย์กลาง x)</span><input type="range" id="sh" min="-6" max="6" step="1"><output id="oh"></output></label>
+        <label><span>k (ศูนย์กลาง y)</span><input type="range" id="sk" min="-6" max="6" step="1"><output id="ok"></output></label>
+        <label><span>ตำแหน่งจุด P</span><input type="range" id="sp" min="0" max="359" step="1"><output id="op"></output></label>
+      </div>
+      <div class="chips" role="group" aria-label="ตัวอย่างจากใบงาน">
+        <button class="chip" data-ex="1">ตย.1 ใบงาน</button>
+        <button class="chip" data-ex="2">ตย.2 ใบงาน</button>
+        <button class="chip" data-ex="3">เกือบเป็นวงกลม</button>
+        <button class="chip" data-ex="4">รีมาก</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="info" id="info"></div>
+      <p class="sum" id="sum"></p>
+    </div>
+    <div class="card">
+      <h3>ส่วนประกอบ (แตะเพื่อซูมไปดู)</h3>
+      <ul class="comps" id="comps"></ul>
+    </div>
+  </aside>
+</main>
+
+<section class="band topic" id="notes">
+  <div class="wrap notes">
+    <div>
+      <h2>สรุปก่อนทำแบบฝึกหัด</h2>
+      <p style="margin-top:12px">วงรีคือเซตของจุดทั้งหมดบนระนาบที่ผลบวกของระยะทางไปยังจุดตรึง 2 จุด (โฟกัส) มีค่าคงตัวเท่ากับ \(2a\) และมากกว่าระยะห่างระหว่างโฟกัส</p>
+      <table>
+        <tr><th>แนวนอน</th><td>\(\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1\)</td></tr>
+        <tr><th>แนวตั้ง</th><td>\(\dfrac{(x-h)^2}{b^2}+\dfrac{(y-k)^2}{a^2}=1\)</td></tr>
+        <tr><th>เงื่อนไข</th><td>\(a&gt;b&gt;0\) แกนเอกอยู่ตามตัวแปรที่มีตัวหารมากกว่า</td></tr>
+        <tr><th>ศูนย์กลาง</th><td>\((h,k)\)</td></tr>
+        <tr><th>แกนเอก / แกนโท</th><td>ยาว \(2a\) / ยาว \(2b\)</td></tr>
+        <tr><th>จุดยอด / โฟกัส</th><td>อยู่บนแกนเอก ห่างศูนย์กลาง \(a\) / \(c\) โดย \(c^2=a^2-b^2\)</td></tr>
+        <tr><th>ลาตัสเรกตัม</th><td>ยาว \(\dfrac{2b^2}{a}\)</td></tr>
+        <tr><th>ความเยื้องศูนย์กลาง</th><td>\(e=\dfrac{c}{a}\), \(0&lt;e&lt;1\)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>ลองทำแล้วดูบนกราฟ</h2>
+      <details class="try"><summary>ข้อ 1 <span>\(\dfrac{x^2}{25}+\dfrac{y^2}{16}=1\) หาศูนย์กลาง จุดยอด โฟกัส และ \(e\)</span></summary><div class="ans">ตัวหารที่มากกว่าอยู่ใต้ \(x^2\) จึงเป็นแนวนอน \(a=5,\ b=4,\ c=\sqrt{25-16}=3\) · ศูนย์กลาง \((0,0)\) · จุดยอด \((\pm5,0)\) · โฟกัส \((\pm3,0)\) · \(e=\tfrac35\)</div><button class="btn ghost go" data-ex="t1">ดูบนกราฟ</button></details>
+      <details class="try"><summary>ข้อ 2 <span>\(\dfrac{x^2}{9}+\dfrac{y^2}{25}=1\)</span></summary><div class="ans">ตัวหารที่มากกว่าอยู่ใต้ \(y^2\) จึงเป็นแนวตั้ง \(a=5,\ b=3,\ c=4\) · จุดยอด \((0,\pm5)\) · โฟกัส \((0,\pm4)\) · \(e=\tfrac45\)</div><button class="btn ghost go" data-ex="t2">ดูบนกราฟ</button></details>
+      <details class="try"><summary>ข้อ 3 <span>\(\dfrac{(x-3)^2}{36}+\dfrac{(y+1)^2}{20}=1\)</span></summary><div class="ans">แนวนอน \(a=6,\ b=\sqrt{20},\ c=\sqrt{36-20}=4\) · ศูนย์กลาง \((3,-1)\) · จุดยอด \((-3,-1),(9,-1)\) · โฟกัส \((-1,-1),(7,-1)\) · \(e=\tfrac46=\tfrac23\)</div><button class="btn ghost go" data-ex="t3">ดูบนกราฟ</button></details>
+      <details class="try"><summary>ข้อ 20 <span>อุโมงค์รูปครึ่งวงรีกว้าง 12 เมตร สูงตรงกลาง 4 เมตร รถบรรทุกกว้าง 6 เมตร สูง 3.2 เมตร วิ่งกลางถนน ผ่านได้หรือไม่</span></summary><div class="ans">วางศูนย์กลางที่ \((0,0)\): \(\dfrac{x^2}{36}+\dfrac{y^2}{16}=1\) · ขอบรถอยู่ที่ \(x=3\) ได้ \(y=4\sqrt{1-\tfrac{9}{36}}=2\sqrt3\approx3.46\) เมตร ซึ่งสูงกว่า 3.2 เมตร <b>รถผ่านได้</b> (ลากจุด P ไปที่ \(x=3\) เพื่อตรวจ)</div><button class="btn ghost go" data-ex="t4">ดูบนกราฟ</button></details>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div>ภาคตัดกรวย 3 มิติ · เรื่องที่ 3 วงรี (ฉบับทดลอง) · <a href="index.html">กลับหน้าแรก</a></div>
+    <div><small>จัดทำโดย Kru peng โรงเรียนวรคุณอุปถัมภ์ อำเภอเมืองจันทร์ จังหวัดศรีสะเกษ</small></div>
+  </div>
+</footer>
+<div class="homebar"><a href="index.html">หน้าแรกเว็บไซต์</a><a href="#top">กลับด้านบน</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script type="module">
+import * as THREE from './conic/vendor/three.module.min.js';
+import {OrbitControls} from './conic/vendor/OrbitControls.js';
+
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.renderMathInElement)renderMathInElement($('#notes'),{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+
+/* ---------- state: a² and b² are stored exactly so sheet examples like b² = 20 stay exact ---------- */
+const S={A2:25,B2:9,h:1,k:-2,vert:false,th:50,sel:'F',xy:true,dan:true,proof:false};
+const D=()=>{const a=Math.sqrt(S.A2),b=Math.sqrt(S.B2),C2=Math.max(0,S.A2-S.B2),c=Math.sqrt(C2);
+  const M=S.vert?[0,1]:[1,0],m=S.vert?[1,0]:[0,1];return{a,b,c,C2,e:c/a,M,m}};
+
+/* ---------- number formatting ---------- */
+const r2=x=>Math.round(x*100)/100;
+const fmt=x=>{x=r2(x);if(Object.is(x,-0))x=0;return(x<0?'−':'')+String(Math.abs(x))};
+const isInt=x=>Math.abs(x-Math.round(x))<1e-9;
+const root=n2=>isInt(Math.sqrt(n2))?fmt(Math.sqrt(n2)):isInt(n2)?'√'+Math.round(n2):fmt(Math.sqrt(n2));
+const rootTex=n2=>isInt(Math.sqrt(n2))?fmt(Math.sqrt(n2)):isInt(n2)?`\\sqrt{${Math.round(n2)}}`:fmt(Math.sqrt(n2));
+/* base ± √n2, kept as a surd when n2 is a non-square integer */
+const off=(base,sg,n2)=>{if(!n2)return fmt(base);const s=Math.sqrt(n2);
+  if(isInt(s)||!isInt(n2))return fmt(base+sg*s);
+  return base===0?(sg<0?'−':'')+'√'+Math.round(n2):`${fmt(base)}${sg<0?'−':'+'}√${Math.round(n2)}`};
+const pt=(x,y)=>`(${x}, ${y})`;
+
+/* ---------- the parts of the ellipse in plane coordinates ---------- */
+function parts(){
+  const {a,b,c,C2,M,m}=D(),{h,k}=S,P=(u,v)=>[h+u*M[0]+v*m[0],k+u*M[1]+v*m[1]];
+  const t=S.th*Math.PI/180,L=S.B2/a;
+  return{C:[h,k],V1:P(-a,0),V2:P(a,0),B1:P(0,-b),B2:P(0,b),F1:P(-c,0),F2:P(c,0),
+    Pp:P(a*Math.cos(t),b*Math.sin(t)),L1:[P(-c,-L),P(-c,L)],L2:[P(c,-L),P(c,L)],P,a,b,c,C2,L};
+}
+/* coordinate strings, surds kept */
+function coords(){
+  const {a,b,C2}=D(),{h,k,vert}=S,ax=vert?'y':'x';
+  const along=(sg,d2)=>vert?pt(fmt(h),off(k,sg,d2)):pt(off(h,sg,d2),fmt(k));
+  const across=(sg,d2)=>vert?pt(off(h,sg,d2),fmt(k)):pt(fmt(h),off(k,sg,d2));
+  return{C:pt(fmt(h),fmt(k)),V1:along(-1,S.A2),V2:along(1,S.A2),B1:across(-1,S.B2),B2:across(1,S.B2),F1:along(-1,C2),F2:along(1,C2),ax};
+}
+
+/* ---------- component list ---------- */
+const COMP=[
+  ['C','จุดศูนย์กลาง C','--cC','pt'],['V','จุดยอด V₁, V₂','--cV','pt'],['B','ปลายแกนโท B₁, B₂','--cB','pt'],
+  ['F','โฟกัส F₁, F₂','--cF','pt'],['major','แกนเอก (ยาว 2a)','--cV','ln'],['minor','แกนโท (ยาว 2b)','--cB','ln'],
+  ['LR','ลาตัสเรกตัม','--cL','ln'],['e','ความเยื้องศูนย์กลาง e','--cE','ln'],['sum','PF₁ + PF₂ = 2a','--cP','ln']];
+$('#comps').innerHTML=COMP.map(([k,n,c,t])=>`<li><button data-k="${k}" style="--c:var(${c})"><i class="${t==='ln'?'ln':''}"></i><span>${n}</span><span id="cv-${k}"></span></button></li>`).join('');
+$('#comps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.k,true)});
+
+function info(){
+  const {a,b,c,C2,e}=D(),X=coords(),p=parts(),bt=root(S.B2),at=root(S.A2),ct=root(C2),A=Math.sqrt(S.A2);
+  const ang=geo3().betaDeg;
+  const T={
+    C:['จุดศูนย์กลาง',`C${X.C} เป็นจุดกึ่งกลางของแกนเอกและแกนโท ได้จาก (h, k) ในสมการ`,'--cC'],
+    V:['จุดยอด',`อยู่ปลายแกนเอก ห่างจากศูนย์กลาง a = ${at} หน่วย: V₁${X.V1}, V₂${X.V2}`,'--cV'],
+    B:['ปลายแกนโท',`ห่างจากศูนย์กลาง b = ${bt} หน่วย ในแนวตั้งฉากกับแกนเอก: B₁${X.B1}, B₂${X.B2}`,'--cB'],
+    F:['โฟกัส',`อยู่บนแกนเอก ห่างศูนย์กลาง c โดย c² = a² − b² = ${fmt(S.A2)} − ${fmt(S.B2)} = ${fmt(C2)} จึงได้ c = ${ct}: F₁${X.F1}, F₂${X.F2}. ในภาพสามมิติ โฟกัสคือจุดที่ทรงกลมแดนเดอลินแต่ละลูกแตะระนาบพอดี`,'--cF'],
+    major:['แกนเอก',`ส่วนของเส้นตรง V₁V₂ ยาว 2a = ${fmt(2*A)} หน่วย อยู่แนว${S.vert?'ตั้ง':'นอน'}เพราะตัวหารที่มากกว่า (${fmt(S.A2)}) อยู่ใต้ ${X.ax}`,'--cV'],
+    minor:['แกนโท',`ส่วนของเส้นตรง B₁B₂ ยาว 2b = ${fmt(2*b)} หน่วย ตั้งฉากกับแกนเอกที่จุดศูนย์กลาง`,'--cB'],
+    LR:['ลาตัสเรกตัม',`คอร์ดที่ผ่านโฟกัสและตั้งฉากกับแกนเอก ยาว 2b²/a = 2(${fmt(S.B2)})/${at} = ${fmt(2*S.B2/A)} หน่วย`,'--cL'],
+    e:['ความเยื้องศูนย์กลาง',`e = c/a = ${ct}/${at} ≈ ${e.toFixed(2)}. ค่า e ใกล้ 0 วงรีเกือบกลม ใกล้ 1 วงรีแบนรี ในภาพสามมิติ ระนาบทำมุมกับแกนกรวย ${ang.toFixed(0)}° (ถ้าตั้งฉากกับแกน 90° จะได้วงกลม)`,'--cE'],
+    sum:['ผลบวกระยะทางถึงโฟกัส',`ไม่ว่า P อยู่ตรงไหนบนวงรี PF₁ + PF₂ = 2a = ${fmt(2*A)} เสมอ ลองลากจุด P ดู แล้วกดปุ่ม "ทำไม PF₁+PF₂ คงที่" ในภาพสามมิติ`,'--cP']};
+  const [t,d,c2]=T[S.sel]||T.F;
+  $('#info').style.setProperty('--c',`var(${c2})`);
+  $('#info').innerHTML=`<b>${t}</b><p>${d}</p>`+(c===0&&(S.sel==='F'||S.sel==='e')?'<p>ตอนนี้ a = b จึงได้ c = 0 โฟกัสทั้งสองรวมเป็นจุดศูนย์กลาง กราฟกลายเป็นวงกลม</p>':'');
+  const d1=Math.hypot(p.Pp[0]-p.F1[0],p.Pp[1]-p.F1[1]),d2=Math.hypot(p.Pp[0]-p.F2[0],p.Pp[1]-p.F2[1]);
+  $('#sum').innerHTML=`P(${fmt(p.Pp[0])}, ${fmt(p.Pp[1])}) · PF₁ = ${d1.toFixed(2)} · PF₂ = ${d2.toFixed(2)}<br>รวม = ${(d1+d2).toFixed(2)} = 2a`;
+  $('#cv-C').textContent=X.C;$('#cv-V').textContent='±'+at;$('#cv-B').textContent='±'+bt;$('#cv-F').textContent='c = '+ct;
+  $('#cv-major').textContent=fmt(2*A);$('#cv-minor').textContent=fmt(2*b);$('#cv-LR').textContent=fmt(2*S.B2/A);
+  $('#cv-e').textContent=e.toFixed(2);$('#cv-sum').textContent=fmt(2*A);
+  document.querySelectorAll('#comps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.sel));
+}
+
+function equation(){
+  const term=(v,c)=>c===0?`${v}^2`:`(${v}${c>0?'-':'+'}${Math.abs(r2(c))})^2`;
+  const n=x=>String(r2(x));
+  const [dx,dy]=S.vert?[S.B2,S.A2]:[S.A2,S.B2];
+  const tex=`\\dfrac{${term('x',S.h)}}{${n(dx)}}+\\dfrac{${term('y',S.k)}}{${n(dy)}}=1`;
+  const el=$('#eq');
+  if(window.katex)katex.render(tex,el,{throwOnError:false,displayMode:true});
+  else el.textContent=`${term('x',S.h).replace('^2','²')}/${n(dx)} + ${term('y',S.k).replace('^2','²')}/${n(dy)} = 1`;
+}
+
+/* ---------- controls ---------- */
+const sa=$('#sa'),sb=$('#sb'),sh=$('#sh'),sk=$('#sk'),sp=$('#sp');
+function syncCtl(){
+  sa.value=Math.sqrt(S.A2);sb.value=Math.sqrt(S.B2);sh.value=S.h;sk.value=S.k;sp.value=S.th;
+  $('#oa').textContent=root(S.A2);$('#ob').textContent=root(S.B2);$('#oh').textContent=fmt(S.h);$('#ok').textContent=fmt(S.k);$('#op').textContent=S.th+'°';
+  $('#oH').setAttribute('aria-pressed',!S.vert);$('#oV').setAttribute('aria-pressed',S.vert);
+}
+function update(shape=true){syncCtl();equation();info();draw2();if(shape)build3();else moveP3()}
+sa.oninput=()=>{const a=+sa.value;S.A2=a*a;if(S.B2>S.A2)S.B2=S.A2;update()};
+sb.oninput=()=>{const b=+sb.value;S.B2=b*b;if(S.B2>S.A2)S.A2=S.B2;update()};
+sh.oninput=()=>{S.h=+sh.value;update(false);fit2()};
+sk.oninput=()=>{S.k=+sk.value;update(false);fit2()};
+sp.oninput=()=>{S.th=+sp.value;update(false)};
+$('#oH').onclick=()=>{S.vert=false;update();fit2()};
+$('#oV').onclick=()=>{S.vert=true;update();fit2()};
+const EX={1:[25,9,1,-2,false],2:[9,4,2,-1,true],3:[25,24,0,0,false],4:[49,4,0,0,false],
+  t1:[25,16,0,0,false],t2:[25,9,0,0,true],t3:[36,20,3,-1,false],t4:[36,16,0,0,false]};
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{
+  const [A2,B2,h,k,v]=EX[b.dataset.ex];Object.assign(S,{A2,B2,h,k,vert:v});
+  if(b.dataset.ex==='t4'){S.th=60;S.sel='sum'}
+  update();fit2();home3();if(b.closest('#notes'))$('#lab').scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
+const tog=(id,key,fn)=>{const b=$(id);b.onclick=()=>{S[key]=!S[key];b.setAttribute('aria-pressed',S[key]);fn()}};
+
+/* =================================== 2D view =================================== */
+const svg=$('#g2'),NS='http://www.w3.org/2000/svg';
+const V={cx:1,cy:-2,w:16};
+const box=()=>{const r=svg.getBoundingClientRect();return{W:r.width||600,H:r.height||400}};
+const toS=([x,y])=>{const {W,H}=box(),s=W/V.w;return[(x-V.cx)*s+W/2,H/2-(y-V.cy)*s]};
+const toW=(X,Y)=>{const {W,H}=box(),s=W/V.w;return[(X-W/2)/s+V.cx,(H/2-Y)/s+V.cy]};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col=n=>{const p=document.createElement('i');p.style.color=`var(${n})`;document.body.appendChild(p);const c=getComputedStyle(p).color;p.remove();return c};
+
+function draw2(){
+  const {W,H}=box(),s=W/V.w,p=parts(),X=coords(),sel=S.sel;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const raw=46/s,step=[.25,.5,1,2,5,10,20].find(v=>v>=raw)||20;
+  const [x0,y1]=toW(0,0),[x1,y0]=toW(W,H);
+  let g='';
+  for(let x=Math.ceil(x0/step)*step;x<=x1;x+=step){const [X]=toS([x,0]);g+=`<line x1="${X}" y1="0" x2="${X}" y2="${H}" stroke="var(--line)" stroke-width="1"/>`}
+  for(let y=Math.ceil(y0/step)*step;y<=y1;y+=step){const [,Y]=toS([0,y]);g+=`<line x1="0" y1="${Y}" x2="${W}" y2="${Y}" stroke="var(--line)" stroke-width="1"/>`}
+  const [ox,oy]=toS([0,0]);
+  g+=`<line x1="0" y1="${oy}" x2="${W}" y2="${oy}" stroke="var(--soft)" stroke-width="1.5"/><line x1="${ox}" y1="0" x2="${ox}" y2="${H}" stroke="var(--soft)" stroke-width="1.5"/>`;
+  const ty=Math.min(Math.max(oy+16,16),H-6),tx=Math.min(Math.max(ox-6,22),W-4);
+  for(let x=Math.ceil(x0/step)*step;x<=x1;x+=step){if(Math.abs(x)<1e-9)continue;const [X]=toS([x,0]);g+=`<text x="${X}" y="${ty}" font-size="12" text-anchor="middle" fill="var(--soft)">${fmt(x)}</text>`}
+  for(let y=Math.ceil(y0/step)*step;y<=y1;y+=step){if(Math.abs(y)<1e-9)continue;const [,Y]=toS([0,y]);g+=`<text x="${tx}" y="${Y+4}" font-size="12" text-anchor="end" fill="var(--soft)">${fmt(y)}</text>`}
+  g+=`<text x="${W-10}" y="${Math.min(Math.max(oy-8,14),H-20)}" font-size="15" text-anchor="end" fill="var(--soft)" font-style="italic">x</text><text x="${Math.min(Math.max(ox+8,8),W-20)}" y="18" font-size="15" fill="var(--soft)" font-style="italic">y</text>`;
+  const ln=(a,b,c,w,k,dash)=>{const [A,B]=[toS(a),toS(b)];return`<line data-k="${k}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(${c})" stroke-width="${sel===k?w+2.5:w}" ${dash?'stroke-dasharray="7 6"':''} stroke-linecap="round"/>`+`<line data-k="${k}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="transparent" stroke-width="16"/>`};
+  g+=ln(p.V1,p.V2,'--cV',2.5,'major');
+  g+=ln(p.B1,p.B2,'--cB',2.5,'minor');
+  if(p.c>0){g+=ln(p.L1[0],p.L1[1],'--cL',2.5,'LR');g+=ln(p.L2[0],p.L2[1],'--cL',2.5,'LR')}
+  let d='';for(let i=0;i<=180;i++){const t=i/180*2*Math.PI,q=toS(p.P(p.a*Math.cos(t),p.b*Math.sin(t)));d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}
+  g+=`<path data-k="e" d="${d}Z" fill="color-mix(in srgb,var(--cE) 8%,transparent)" stroke="var(--cE)" stroke-width="${sel==='e'?5:3.5}"/>`;
+  const hiSum=sel==='sum';
+  g+=ln(p.Pp,p.F1,'--cP',hiSum?3.5:2,'sum',true)+ln(p.Pp,p.F2,'--cP',hiSum?3.5:2,'sum',true);
+  const {M:Md,m:md}=D();
+  const dir=(u,v)=>{const x=u*Md[0]+v*md[0],y=-(u*Md[1]+v*md[1]),l=Math.hypot(x,y)||1;return[x/l,y/l]};
+  const dot=(q,c,k,name,lab,o=[.7,-.7],r=6)=>{const [X,Y]=toS(q),on=sel===k;
+    const t=S.xy||on?`${name}${lab}`:name,an=o[0]>.3?'start':o[0]<-.3?'end':'middle',tx=X+o[0]*15,ty=Y+o[1]*17+5;
+    return`<circle data-k="${k}" cx="${X}" cy="${Y}" r="${on?r+3:r}" fill="var(${c})" stroke="var(--pane)" stroke-width="2"/>`+
+      `<circle data-k="${k}" cx="${X}" cy="${Y}" r="18" fill="transparent"/>`+
+      `<text x="${tx}" y="${ty}" text-anchor="${an}" font-size="${on?16:14}" font-family="Mitr" font-weight="500" fill="var(${c})" paint-order="stroke" stroke="var(--pane)" stroke-width="4">${t}</text>`};
+  g+=dot(p.C,'--cC','C','C',X.C,dir(.6,-1));
+  g+=dot(p.V1,'--cV','V','V₁',X.V1,dir(-1,-.8))+dot(p.V2,'--cV','V','V₂',X.V2,dir(1,-.8));
+  g+=dot(p.B1,'--cB','B','B₁',X.B1,dir(.5,-1))+dot(p.B2,'--cB','B','B₂',X.B2,dir(.5,1));
+  if(p.c>0)g+=dot(p.F1,'--cF','F','F₁',X.F1,dir(-.15,1))+dot(p.F2,'--cF','F','F₂',X.F2,dir(.15,1));
+  const [PX,PY]=toS(p.Pp);
+  g+=`<g data-k="P" style="cursor:grab"><circle cx="${PX}" cy="${PY}" r="22" fill="transparent"/><circle cx="${PX}" cy="${PY}" r="9" fill="var(--cP)" stroke="var(--pane)" stroke-width="3"/><text x="${PX+12}" y="${PY+22}" font-size="15" font-family="Mitr" font-weight="500" fill="var(--cP)" paint-order="stroke" stroke="var(--pane)" stroke-width="4">P</text></g>`;
+  svg.innerHTML=g;
+}
+function frame2(pts,pad){
+  const {W,H}=box();let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+  const w=Math.max(Math.max(...xs)-Math.min(...xs)+2*pad,(Math.max(...ys)-Math.min(...ys)+2*pad)*W/H,3);
+  anim2(cx,cy,w);
+}
+let a2=null;
+function anim2(cx,cy,w){
+  const f={...V},t0=performance.now(),T=reduce?1:450;cancelAnimationFrame(a2);
+  const step=t=>{const u=Math.min(1,(t-t0)/T),e=1-Math.pow(1-u,3);
+    V.cx=f.cx+(cx-f.cx)*e;V.cy=f.cy+(cy-f.cy)*e;V.w=f.w*Math.pow(w/f.w,e);draw2();if(u<1)a2=requestAnimationFrame(step)};
+  a2=requestAnimationFrame(step);
+}
+function fit2(){const p=parts();frame2([p.V1,p.V2,p.B1,p.B2],Math.max(1.8,p.a*.35))}
+function focus2(k){
+  const p=parts(),pad=Math.max(.9,p.a*.14);
+  const F={C:[p.C],V:[p.V1,p.V2],B:[p.B1,p.B2],F:[p.F1,p.F2],major:[p.V1,p.V2],minor:[p.B1,p.B2],LR:[...p.L1,...p.L2],sum:[p.Pp,p.F1,p.F2],e:[p.V1,p.V2,p.B1,p.B2]}[k];
+  if(k==='C')return anim2(p.C[0],p.C[1],Math.max(4,p.a*.9));
+  frame2(F,k==='e'||k==='V'||k==='major'?Math.max(1.2,p.a*.25):pad);
+}
+$('#zIn').onclick=()=>anim2(V.cx,V.cy,V.w/1.5);
+$('#zOut').onclick=()=>anim2(V.cx,V.cy,V.w*1.5);
+$('#zFit').onclick=fit2;
+tog('#tXY','xy',draw2);
+
+/* pointer: drag P, pan, pinch, wheel */
+const ptr=new Map();let drag=null;
+svg.addEventListener('pointerdown',e=>{
+  svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  const t=e.target.closest('[data-k]');
+  if(ptr.size===1)drag=t&&t.dataset.k==='P'?{P:1}:{sx:e.clientX,sy:e.clientY,cx:V.cx,cy:V.cy,k:t&&t.dataset.k,moved:0};
+  else if(ptr.size===2){const [p1,p2]=[...ptr.values()],r=svg.getBoundingClientRect();
+    const mx=(p1[0]+p2[0])/2-r.left,my=(p1[1]+p2[1])/2-r.top;drag={pinch:1,d0:Math.hypot(p1[0]-p2[0],p1[1]-p2[1]),w0:V.w,wm:toW(mx,my)}}
+});
+svg.addEventListener('pointermove',e=>{
+  if(!ptr.has(e.pointerId)||!drag)return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  const r=svg.getBoundingClientRect();
+  if(drag.P){const [x,y]=toW(e.clientX-r.left,e.clientY-r.top),{a,b,M,m}=D(),dx=x-S.h,dy=y-S.k;
+    S.th=Math.round((Math.atan2((dx*m[0]+dy*m[1])/b,(dx*M[0]+dy*M[1])/a)*180/Math.PI+360)%360);update(false);return}
+  if(drag.pinch&&ptr.size===2){const [p1,p2]=[...ptr.values()],d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);
+    V.w=Math.min(200,Math.max(.8,drag.w0*drag.d0/d));const mx=(p1[0]+p2[0])/2-r.left,my=(p1[1]+p2[1])/2-r.top,[wx,wy]=toW(mx,my);
+    V.cx+=drag.wm[0]-wx;V.cy+=drag.wm[1]-wy;draw2();return}
+  if(drag.sx!==undefined){const s=box().W/V.w,dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>4)drag.moved=1;
+    if(drag.moved){V.cx=drag.cx-dx/s;V.cy=drag.cy+dy/s;draw2()}}
+});
+const up=e=>{ptr.delete(e.pointerId);if(drag&&drag.sx!==undefined&&!drag.moved&&drag.k&&drag.k!=='P')select(drag.k,true);if(ptr.size===0)drag=null};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top,[wx,wy]=toW(X,Y);
+  V.w=Math.min(200,Math.max(.8,V.w*Math.exp(e.deltaY*.0015)));const [nx,ny]=toW(X,Y);V.cx+=wx-nx;V.cy+=wy-ny;draw2()},{passive:false});
+
+/* =================================== 3D view ===================================
+   Cone: apex at the origin, axis = y, half-angle ALPHA.  A plane through (0,d,0) making angle beta with the axis,
+   spanned by u=(sinβ,cosβ,0) and w=(0,0,1), cuts the cone in an ellipse with
+   semi-axes a3 = d·tanα·sinβ/A and b3 = a3·√A, where A = sin²β − cos²β·tan²α, so e = cosβ / cosα.
+   Choosing cosβ = e·cosα and d = a·A/(tanα·sinβ) gives exactly the ellipse of the 2D view. */
+const ALPHA=27*Math.PI/180,TA=Math.tan(ALPHA);
+function geo3(){
+  const {a,b,c,e}=D();
+  const cb=Math.min(.999,e*Math.cos(ALPHA)),beta=Math.acos(cb),sb=Math.sin(beta);
+  const A=sb*sb-cb*cb*TA*TA,d=a*A/(TA*sb),s0=d*TA*TA*cb/A;
+  const u=new THREE.Vector3(sb,cb,0),w=new THREE.Vector3(0,0,1),n=new THREE.Vector3(cb,-sb,0);
+  const P0=new THREE.Vector3(0,d,0),Pc=P0.clone().addScaledVector(u,s0);
+  const yc1=d*sb/(sb+Math.sin(ALPHA)),yc2=d*sb/(sb-Math.sin(ALPHA));
+  const at=(U,W)=>Pc.clone().addScaledVector(u,U).addScaledVector(w,W);
+  return{a,b,c,e,u,w,n,P0,Pc,d,s0,beta,betaDeg:beta*180/Math.PI,at,
+    sph:[{y:yc1,r:yc1*Math.sin(ALPHA)},{y:yc2,r:yc2*Math.sin(ALPHA)}]};
+}
+const wrap3=$('#v3'),cv=$('#c3'),lb=$('#lb3');
+let R,scene,cam,ctl,G,PG,labels=[],picks={},anim3=null;
+try{
+  R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+}catch(err){wrap3.insertAdjacentHTML('beforeend','<p class="nogl">เครื่องนี้เปิดภาพสามมิติ (WebGL) ไม่ได้ ใช้กราฟสองมิติด้านข้างแทนได้</p>');R=null}
+if(R){
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(38,1,.05,2000);
+  ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotateSpeed=1.2;
+  scene.add(new THREE.AmbientLight(0xffffff,1.6));const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(6,12,10);scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0xffffff,.8);dl2.position.set(-8,-4,-6);scene.add(dl2);
+  G=new THREE.Group();PG=new THREE.Group();scene.add(G,PG);
+  new ResizeObserver(size3).observe(wrap3);
+  tog('#tDan','dan',()=>update());tog('#tProof','proof',()=>update(false));
+  tog('#tSpin','spin',()=>{ctl.autoRotate=!!S.spin});
+  $('#r3').onclick=home3;
+  cv.addEventListener('pointerdown',()=>{cancelAnimationFrame(anim3);anim3=null});
+  requestAnimationFrame(loop);
+}
+function size3(){const r=wrap3.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+const C3=n=>new THREE.Color(col(n));
+const clear=g=>{g.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose()});g.clear()};
+const mat=(c,o={})=>new THREE.MeshPhongMaterial({color:c,shininess:40,...o});
+const glass=(c,op)=>mat(c,{transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false});
+function seg(p,q,r,c,g){const v=q.clone().sub(p),L=v.length();if(L<1e-6)return;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,12),mat(c));
+  m.position.copy(p).addScaledVector(v,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());g.add(m);return m}
+function dot3(p,r,c,g){const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),mat(c,{emissive:c,emissiveIntensity:.25}));m.position.copy(p);g.add(m);return m}
+function ring(y,c,g){const R0=y*TA,pts=[];for(let i=0;i<=96;i++){const t=i/96*2*Math.PI;pts.push(new THREE.Vector3(R0*Math.cos(t),y,R0*Math.sin(t)))}
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),96,RAD*.7,8,true),mat(c));g.add(m)}
+function label(text,pos,cssCol,k){const el=document.createElement('div');el.className='lbl';el.textContent=text;el.style.color=`var(${cssCol})`;lb.appendChild(el);labels.push({el,pos,k})}
+let RAD=.05,GEO=null;
+function build3(){
+  if(!R)return;clear(G);lb.innerHTML='';labels=[];picks={};
+  const g=GEO=geo3(),{a,b,c,u,w,Pc,at}=g;RAD=Math.max(a,b)*.011;
+  /* cone: tall enough for the ellipse and the far Dandelin sphere's contact circle */
+  const top=Math.max(Pc.y+a*g.u.y,g.sph[1].y*Math.cos(ALPHA)**2)*1.15,H2=top*.42;
+  const cm=glass(C3('--cE'),.13);
+  const up=new THREE.CylinderGeometry(top*TA,0,top,96,1,true);up.translate(0,top/2,0);G.add(new THREE.Mesh(up,cm));
+  const lo=new THREE.CylinderGeometry(0,H2*TA,H2,96,1,true);lo.translate(0,-H2/2,0);G.add(new THREE.Mesh(lo,cm.clone()));
+  const gl=new THREE.LineBasicMaterial({color:C3('--cE'),transparent:true,opacity:.35});const gp=[];
+  for(let i=0;i<24;i++){const t=i/24*2*Math.PI,dx=Math.cos(t)*TA,dz=Math.sin(t)*TA;gp.push(new THREE.Vector3(-dx*H2,-H2,-dz*H2),new THREE.Vector3(dx*top,top,dz*top))}
+  G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gp),gl));
+  G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-H2,0),new THREE.Vector3(0,top,0)]),new THREE.LineDashedMaterial({color:C3('--soft'),dashSize:.3,gapSize:.2})).computeLineDistances());
+  /* cutting plane */
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(2*a*1.45,2*Math.max(b,a*.45)*1.6),glass(new THREE.Color('#ffc93c'),.38));
+  pl.matrixAutoUpdate=false;pl.matrix.makeBasis(u,w,u.clone().cross(w)).setPosition(Pc);G.add(pl);
+  /* ellipse */
+  const ep=[];for(let i=0;i<160;i++){const t=i/160*2*Math.PI;ep.push(at(a*Math.cos(t),b*Math.sin(t)))}
+  picks.e=[new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ep,true),200,RAD*1.6,10,true),mat(C3('--cE')))];G.add(picks.e[0]);
+  /* axes, latus recta */
+  picks.major=[seg(at(-a,0),at(a,0),RAD,C3('--cV'),G)];picks.minor=[seg(at(0,-b),at(0,b),RAD,C3('--cB'),G)];
+  const L=b*b/a;picks.LR=c>0?[seg(at(-c,-L),at(-c,L),RAD,C3('--cL'),G),seg(at(c,-L),at(c,L),RAD,C3('--cL'),G)]:[];
+  /* points */
+  const pr=RAD*3.2;
+  picks.C=[dot3(Pc,pr,C3('--cC'),G)];label('C',Pc,'--cC','C');
+  picks.V=[dot3(at(-a,0),pr,C3('--cV'),G),dot3(at(a,0),pr,C3('--cV'),G)];label('V₁',at(-a,0),'--cV','V');label('V₂',at(a,0),'--cV','V');
+  picks.B=[dot3(at(0,-b),pr,C3('--cB'),G),dot3(at(0,b),pr,C3('--cB'),G)];label('B₁',at(0,-b),'--cB','B');label('B₂',at(0,b),'--cB','B');
+  if(c>0){picks.F=[dot3(at(-c,0),pr*1.1,C3('--cF'),G),dot3(at(c,0),pr*1.1,C3('--cF'),G)];label('F₁',at(-c,0),'--cF','F');label('F₂',at(c,0),'--cF','F')}else picks.F=[];
+  /* Dandelin spheres: inscribed in the cone and tangent to the plane; the tangency points are the foci */
+  if(S.dan){g.sph.forEach((s,i)=>{const sp=new THREE.Mesh(new THREE.SphereGeometry(s.r,48,32),glass(C3('--cV'),.2));sp.position.set(0,s.y,0);G.add(sp);
+    ring(s.y*Math.cos(ALPHA)**2,C3('--cB'),G);
+    const foot=sp.position.clone().addScaledVector(g.n,-sp.position.clone().sub(g.P0).dot(g.n));
+    if(c>0)seg(sp.position,foot,RAD*.5,C3('--cF'),G)})}
+  label('จุดยอดกรวย',new THREE.Vector3(0,0,0),'--soft','');
+  moveP3();applySel3();
+  if(!build3.done){build3.done=1;home3(true)}
+}
+function moveP3(){
+  if(!R||!GEO)return;clear(PG);labels=labels.filter(l=>{if(l.k==='P'||l.k==='G'){l.el.remove();return false}return true});
+  const g=GEO,{a,b,c,at}=g,t=S.th*Math.PI/180,Q=at(a*Math.cos(t),b*Math.sin(t));
+  const hi=S.sel==='sum'?1.8:1;
+  dot3(Q,RAD*3.6,C3('--cP'),PG);label('P',Q,'--cP','P');
+  picks.sum=[seg(Q,at(-c,0),RAD*.8*hi,C3('--cP'),PG),seg(Q,at(c,0),RAD*.8*hi,C3('--cP'),PG)];
+  if(S.proof&&S.dan){
+    /* generator through P meets the two contact circles at G1, G2; tangent lengths give PF1 = PG1, PF2 = PG2 */
+    const y1=g.sph[0].y*Math.cos(ALPHA)**2,y2=g.sph[1].y*Math.cos(ALPHA)**2;
+    const G1=Q.clone().multiplyScalar(y1/Q.y),G2=Q.clone().multiplyScalar(y2/Q.y);
+    seg(new THREE.Vector3(),G2,RAD*.45,C3('--soft'),PG);
+    seg(G1,G2,RAD*1.1,C3('--cG'),PG);dot3(G1,RAD*2.6,C3('--cG'),PG);dot3(G2,RAD*2.6,C3('--cG'),PG);
+    label('G₁',G1,'--cG','G');label('G₂',G2,'--cG','G');
+    const lab=$('#sum');lab.insertAdjacentHTML('beforeend',`<br><span style="color:var(--cG)">PF₁ = PG₁ และ PF₂ = PG₂ (เส้นสัมผัสทรงกลมจากจุดเดียวกันยาวเท่ากัน) จึงได้ PF₁+PF₂ = G₁G₂ = ${(G2.distanceTo(G1)).toFixed(2)} ซึ่งเท่ากันทุกแนวเส้นข้างกรวย</span>`);
+  }
+}
+function applySel3(){
+  if(!R)return;
+  for(const k in picks)for(const m of picks[k]){if(!m)continue;const on=k===S.sel;m.scale.setScalar(on&&m.geometry.type==='SphereGeometry'?1.6:1);
+    if(m.material.emissive)m.material.emissiveIntensity=on?.7:.2}
+  labels.forEach(l=>l.el.classList.toggle('big',l.k===S.sel));
+}
+function fly3(target,dist,dir){
+  const f0=ctl.target.clone(),p0=cam.position.clone(),d=dir||p0.clone().sub(f0).normalize(),p1=target.clone().addScaledVector(d,dist),t0=performance.now(),T=reduce?1:800;
+  cancelAnimationFrame(anim3);
+  const step=t=>{const u=Math.min(1,(t-t0)/T),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+    ctl.target.lerpVectors(f0,target,e);cam.position.lerpVectors(p0,p1,e);if(u<1)anim3=requestAnimationFrame(step);else anim3=null};
+  anim3=requestAnimationFrame(step);
+}
+function home3(instant){
+  if(!R)return;const g=GEO||geo3();
+  const dir=new THREE.Vector3(-g.n.x,-g.n.y,0).multiplyScalar(1).add(new THREE.Vector3(.15,.25,1.15)).normalize();
+  const pts=[new THREE.Vector3(),g.at(-g.a,0),g.at(g.a,0),g.at(0,-g.b),g.at(0,g.b),new THREE.Vector3(0,g.sph[0].y-g.sph[0].r,0),new THREE.Vector3(0,g.sph[0].y+g.sph[0].r,0)];
+  const bb=new THREE.Box3().setFromPoints(pts),tgt=bb.getCenter(new THREE.Vector3()),rad=bb.getSize(new THREE.Vector3()).length()/2;
+  const hf=19*Math.PI/180,half=Math.min(hf,Math.atan(Math.tan(hf)*cam.aspect)),dist=rad/Math.sin(half)*1.3;
+  if(instant===true){ctl.target.copy(tgt);cam.position.copy(tgt).addScaledVector(dir,dist);ctl.update()}else fly3(tgt,dist,dir);
+}
+function focus3(k){
+  if(!R||!GEO)return;const g=GEO,{a,b,c,at}=g,t=S.th*Math.PI/180;
+  const P={C:[g.Pc],V:[at(-a,0),at(a,0)],B:[at(0,-b),at(0,b)],F:[at(-c,0),at(c,0)],major:[at(-a,0),at(a,0)],minor:[at(0,-b),at(0,b)],
+    LR:[at(-c,0),at(c,0)],sum:[at(a*Math.cos(t),b*Math.sin(t)),at(-c,0),at(c,0)]}[k];
+  if(k==='e'||!P)return home3();
+  const tgt=P.reduce((s,p)=>s.add(p),new THREE.Vector3()).multiplyScalar(1/P.length);
+  let ext=0;P.forEach(p=>ext=Math.max(ext,p.distanceTo(tgt)));
+  const dir=cam.position.clone().sub(ctl.target).normalize();
+  /* look at the plane from its upper face so points are not hidden behind the cone */
+  const face=new THREE.Vector3(-g.n.x,-g.n.y,0);if(dir.dot(face)<.2)dir.add(face.multiplyScalar(.8)).normalize();
+  fly3(tgt,Math.max(ext*2.6,a*.55),dir);
+}
+function select(k,zoom){S.sel=k;info();draw2();if(R){moveP3();applySel3()}if(zoom){focus2(k);focus3(k)}}
+const v=new THREE.Vector3();
+function loop(){
+  requestAnimationFrame(loop);ctl.update();R.render(scene,cam);
+  const r=wrap3.getBoundingClientRect();
+  for(const l of labels){v.copy(l.pos).project(cam);const vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;
+    l.el.style.display=vis?'':'none';if(vis)l.el.style.transform=`translate(${(v.x+1)/2*r.width+8}px,${(1-v.y)/2*r.height}px) translateY(-110%)`}
+}
+
+/* ---------- start ---------- */
+new ResizeObserver(()=>draw2()).observe(svg);
+update();fit2();
+</script>
+</body>
+</html>
