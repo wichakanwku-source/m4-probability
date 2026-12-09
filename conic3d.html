@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ภาคตัดกรวย 3 มิติ ม.4</title>
-<meta name="claude:search" content="Interactive 3D lessons on conic sections for grade 10: circle, parabola and ellipse, each shown as a double cone cut by a plane and linked to a zoomable 2D coordinate graph. Learners rotate and zoom, tap parts such as centre, vertex, focus, directrix, axes and latus rectum to fly the camera to them, drag a point along the curve, and view Dandelin spheres that explain the focus. Thai-language math teaching page.">
+<meta name="claude:search" content="Interactive 3D lessons for grade 10 analytic geometry and conic sections: a review of distance, midpoint, slope and lines, then circle, parabola and ellipse, each shown as a double cone cut by a plane and linked to a zoomable 2D coordinate graph. Learners rotate and zoom, tap parts such as centre, vertex, focus, directrix, axes and latus rectum to fly the camera to them, drag a point along the curve, and view Dandelin spheres that explain the focus. Thai-language math teaching page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -81,7 +81,7 @@ input[type=range]{width:100%;accent-color:var(--hero);min-height:32px}
     <h1 id="h1">ภาคตัดกรวย 3 มิติ</h1>
     <p id="lede" style="margin-top:10px;max-width:72ch"></p>
     <ul class="steps" aria-label="ลำดับเรื่องในชุดภาคตัดกรวย">
-      <li><span title="กำลังจัดทำ"><b>0</b>ทบทวน</span></li>
+      <li><a href="#review" data-t="review"><b>0</b>ทบทวน</a></li>
       <li><a href="#circle" data-t="circle"><b>1</b>วงกลม</a></li>
       <li><a href="#parabola" data-t="parabola"><b>2</b>พาราโบลา</a></li>
       <li><a href="#ellipse" data-t="ellipse"><b>3</b>วงรี</a></li>
@@ -120,7 +120,7 @@ input[type=range]{width:100%;accent-color:var(--hero);min-height:32px}
 
   <aside class="panel">
     <div class="card">
-      <h3>สมการรูปแบบมาตรฐาน</h3>
+      <h3 id="eqT">สมการรูปแบบมาตรฐาน</h3>
       <div class="eq" id="eq" aria-live="polite"></div>
       <div class="chips" id="orient" role="group" aria-label="ทิศของกราฟ"></div>
       <div class="ctl" id="ctl"></div>
@@ -138,6 +138,32 @@ input[type=range]{width:100%;accent-color:var(--hero);min-height:32px}
 </main>
 
 <section class="band topic" id="notes"><div class="wrap notes" id="notesIn"></div></section>
+
+<template id="n-review">
+  <div>
+    <h2>สรุปก่อนทำแบบฝึกหัด</h2>
+    <p style="margin-top:12px">ให้ \(A(x_1,y_1)\) และ \(B(x_2,y_2)\) เป็นจุดบนระนาบ</p>
+    <table>
+      <tr><th>ระยะทาง</th><td>\(AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</td></tr>
+      <tr><th>จุดกึ่งกลาง</th><td>\(\left(\dfrac{x_1+x_2}{2},\dfrac{y_1+y_2}{2}\right)\)</td></tr>
+      <tr><th>ความชัน</th><td>\(m=\dfrac{y_2-y_1}{x_2-x_1}\) (เส้นขนานแกน Y ไม่มีความชัน)</td></tr>
+      <tr><th>สมการเส้นตรง</th><td>ผ่านจุด \((x_1,y_1)\) ความชัน \(m\): \(y-y_1=m(x-x_1)\) · รูปทั่วไป \(Ax+By+C=0\) มีความชัน \(-\dfrac AB\)</td></tr>
+      <tr><th>ตัดแกน</th><td>ตัดแกน X ที่ \(y=0\) · ตัดแกน Y ที่ \(x=0\)</td></tr>
+      <tr><th>ขนาน / ตั้งฉาก</th><td>\(m_1=m_2\) / \(m_1m_2=-1\)</td></tr>
+      <tr><th>ระยะจากจุดถึงเส้นตรง</th><td>\(\dfrac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}\)</td></tr>
+      <tr><th>ระยะระหว่างเส้นขนาน</th><td>\(Ax+By+C_1=0\) กับ \(Ax+By+C_2=0\) ห่างกัน \(\dfrac{|C_1-C_2|}{\sqrt{A^2+B^2}}\)</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>ลองทำแล้วดูบนกราฟ</h2>
+    <details class="try"><summary>ข้อ 1 <span>หาระยะทางระหว่างจุด \((1,2)\) และ \((4,6)\)</span></summary><div class="ans">\(\sqrt{3^2+4^2}=\sqrt{25}=5\) หน่วย</div><button class="btn ghost go" data-ex="t1">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 3 <span>หาจุดกึ่งกลางของส่วนของเส้นตรงที่เชื่อม \((-2,7)\) และ \((6,1)\)</span></summary><div class="ans">\(\left(\tfrac{-2+6}{2},\tfrac{7+1}{2}\right)=(2,4)\)</div><button class="btn ghost go" data-ex="t2">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 6 <span>หาสมการเส้นตรงที่ผ่าน \((-1,1)\) และ \((3,9)\)</span></summary><div class="ans">\(m=\tfrac{9-1}{3+1}=2\) · \(y-1=2(x+1)\) จึงได้ \(2x-y+3=0\)</div><button class="btn ghost go" data-ex="t3">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 8 <span>หาสมการเส้นตรงที่ผ่าน \((0,1)\) และขนานกับ \(2x-y+3=0\)</span></summary><div class="ans">ความชันเท่ากัน \(m=2\): \(y-1=2x\) จึงได้ \(2x-y+1=0\) (ในกราฟ AB คือเส้นเดิม P คือ \((0,1)\))</div><button class="btn ghost go" data-ex="t4">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 11 <span>หาระยะจากจุด \((1,2)\) ถึงเส้นตรง \(3x+4y-20=0\)</span></summary><div class="ans">\(\dfrac{|3(1)+4(2)-20|}{\sqrt{3^2+4^2}}=\dfrac{9}{5}=1.8\) หน่วย</div><button class="btn ghost go" data-ex="t5">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 14 <span>หาสมการเส้นตรงแบ่งครึ่งและตั้งฉากกับ AB เมื่อ \(A(-1,2)\), \(B(5,6)\)</span></summary><div class="ans">จุดกึ่งกลาง \((2,4)\) · ความชัน AB \(=\tfrac23\) เส้นตั้งฉากจึงมีความชัน \(-\tfrac32\): \(y-4=-\tfrac32(x-2)\) ได้ \(3x+2y-14=0\)</div><button class="btn ghost go" data-ex="t6">ดูบนกราฟ</button></details>
+  </div>
+</template>
 
 <template id="n-circle">
   <div>
@@ -243,11 +269,12 @@ const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
 
 /* ---------- state per topic, kept when switching ---------- */
 const ST={
+  review:{A:[-1,2],B:[5,10],P:[6,2],sel:'d'},
   circle:{r2:16,h:3,k:-2,th:40,sel:'C'},
   parabola:{c:2,h:1,k:-2,o:'up',s:1.2,sel:'F'},
   ellipse:{A2:25,B2:9,h:1,k:-2,vert:false,th:50,sel:'F'}};
 const G0={xy:true,dan:true,proof:false,spin:false};
-let tp='circle',S=ST.circle;
+let tp='review',S=ST.review;
 const OR={up:[0,1],down:[0,-1],right:[1,0],left:[-1,0]};
 const sl=(id,lab,min,max,step,get,set,show,shape)=>({id,lab,min,max,step,get,set,show,shape});
 const sH=l=>sl('h',l,-6,6,1,()=>S.h,v=>S.h=v,()=>fmt(S.h),0);
@@ -279,6 +306,92 @@ function geoP(c){
 }
 
 const TOPIC={
+review:(()=>{
+  /* exact arithmetic for integer points: fractions, simplified surds, lines in integer general form */
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+  const lineN=(a,b,c)=>{const g=gcd(gcd(a,b),c);a/=g;b/=g;c/=g;if(a<0||(a===0&&b<0)){a=-a;b=-b;c=-c}return[a+0,b+0,c+0]};
+  const frac=(p,q,tex)=>{if(q===0)return null;if(q<0){p=-p;q=-q}const g=gcd(p,q);p/=g;q/=g;
+    return q===1?(tex?String(p):fmt(p)):tex?`${p<0?'-':''}\\frac{${Math.abs(p)}}{${q}}`:`${fmt(p)}/${q}`};
+  const surd=n=>{if(n===0)return'0';let k=1;for(let i=Math.floor(Math.sqrt(n));i>1;i--)if(n%(i*i)===0){k=i;break}const r=n/(k*k);return r===1?String(k):(k===1?'':k)+'√'+r};
+  const lstr=(a,b,c,tex)=>{const mi=tex?'-':'−';let s='';
+    const add=(k,v)=>{if(!k)return;const ab=Math.abs(k),co=v&&ab===1?'':String(ab);s+=s?` ${k<0?mi:'+'} ${co}${v}`:`${k<0?mi:''}${co}${v}`};
+    add(a,'x');add(b,'y');add(c,'');return(s||'0')+' = 0'};
+  const yform=(a,b,c)=>{if(b===0)return`x = ${frac(-c,a)}`;const m=frac(-a,b),q=-c/b,qs=frac(Math.abs(c),Math.abs(b));
+    const mx=a===0?'':m==='1'?'x':m==='−1'?'−x':`${m}x`;
+    return`y = ${mx}${q===0?(mx?'':'0'):mx?` ${q<0?'−':'+'} ${qs}`:(q<0?'−':'')+qs}`};
+  /* clip a line through Q with direction v to the square |x|,|y| <= L */
+  const clip=(Q,v,L)=>{let t0=-1e9,t1=1e9;for(let i=0;i<2;i++){if(Math.abs(v[i])<1e-12){if(Math.abs(Q[i])>L)return null;continue}
+    const a=(-L-Q[i])/v[i],b=(L-Q[i])/v[i];t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b))}
+    return t0<t1?[[Q[0]+t0*v[0],Q[1]+t0*v[1]],[Q[0]+t1*v[0],Q[1]+t1*v[1]]]:null};
+  const fix=k=>{if(S.A[0]===S.B[0]&&S.A[1]===S.B[1]){const o=S[k];S[k]=[o[0]+(o[0]<8?1:-1),o[1]]}};
+  const sq=x=>x<0?`(${fmt(x)})`:fmt(x);
+  return{
+  name:'ทบทวนเรขาคณิตวิเคราะห์',h1:'ทบทวนเรขาคณิตวิเคราะห์: จุด เส้นตรง ระยะทาง',
+  lede:'ทุกภาคตัดกรวยวาดอยู่บนระนาบพิกัดนี้ ก่อนเริ่มจึงทบทวนระยะทาง จุดกึ่งกลาง ความชัน สมการเส้นตรง เส้นขนาน เส้นตั้งฉาก และระยะจากจุดถึงเส้นตรง ลากจุด A, B และ P แล้วดูค่าทุกอย่างเปลี่ยนตาม',
+  eqT:'สมการเส้นตรง AB',noDan:true,proof:null,orient:null,drags:['A','B','P'],
+  sliders:()=>['A','B','P'].flatMap(q=>[0,1].map(i=>sl(q+'xy'[i],`จุด ${q} พิกัด ${'xy'[i]}`,-8,8,1,()=>S[q][i],v=>{S[q]=[...S[q]];S[q][i]=v;fix(q)},()=>fmt(S[q][i]),0))),
+  ex:{1:['ตย.1 ใบงาน',{A:[-1,2],B:[5,10],P:[6,2],sel:'d'}],2:['ตย.2 ใบงาน',{A:[1,2],B:[5,5],P:[2,-1],sel:'perp'}],
+    t1:{A:[1,2],B:[4,6],sel:'d'},t2:{A:[-2,7],B:[6,1],sel:'M'},t3:{A:[-1,1],B:[3,9],sel:'line'},
+    t4:{A:[0,3],B:[1,5],P:[0,1],sel:'par'},t5:{A:[0,5],B:[4,2],P:[1,2],sel:'dist'},t6:{A:[-1,2],B:[5,6],sel:'bis'}},
+  comps:[['d','ระยะทาง AB','--cV','ln'],['M','จุดกึ่งกลาง M','--cC','pt'],['m','ความชัน m','--cG','ln'],['line','สมการเส้นตรง AB','--cE','ln'],
+    ['par','เส้นขนานผ่าน P','--cL','ln'],['perp','เส้นตั้งฉากผ่าน P','--cB','ln'],['bis','เส้นแบ่งครึ่งตั้งฉาก AB','--cB','ln'],['dist','ระยะจาก P ถึงเส้น AB','--cF','ln']],
+  parts(){const {A,B,P}=S,dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L],t=(P[0]-A[0])*u[0]+(P[1]-A[1])*u[1];
+    const abc=lineN(dy,-dx,dx*A[1]-dy*A[0]),[a,b,c]=abc;
+    return{A,B,P,dx,dy,L,u,nv:[-u[1],u[0]],H:[A[0]+t*u[0],A[1]+t*u[1]],M:[(A[0]+B[0])/2,(A[1]+B[1])/2],K:[B[0],A[1]],abc,
+      par:lineN(a,b,-(a*P[0]+b*P[1])),perp:lineN(b,-a,a*P[1]-b*P[0]),bis:lineN(2*b,-2*a,a*(A[1]+B[1])-b*(A[0]+B[0])),
+      dn:Math.abs(a*P[0]+b*P[1]+c),d2:a*a+b*b,sc:Math.max(3,L/2)}},
+  eq(){return lstr(...this.parts().abc,true)},
+  info(k,p){const [a,b,c]=p.abc,{A,B,P,dx,dy}=p,n2=dx*dx+dy*dy,ds=surd(n2),dap=isInt(Math.sqrt(n2))?'':` ≈ ${Math.sqrt(n2).toFixed(2)}`;
+    const m=frac(dy,dx),mp=a===0?null:frac(b,a);
+    const xi=a!==0?`(${frac(-c,a)}, 0)`:'ไม่ตัด (ขนานแกน X)',yi=b!==0?`(0, ${frac(-c,b)})`:'ไม่ตัด (ขนานแกน Y)';
+    const dd=Math.sqrt(p.d2),dval=p.dn/dd,dfr=isInt(dd)?frac(p.dn,dd):`${p.dn}/${surd(p.d2)}`;
+    return{
+    d:['ระยะทางระหว่างจุดสองจุด',`AB = √((x₂−x₁)² + (y₂−y₁)²) = √(${sq(dx)}² + ${sq(dy)}²) = √${n2} = ${ds}${dap} หน่วย<br>เส้นประคือสามเหลี่ยมมุมฉากที่มีด้านประกอบมุมฉากยาว |Δx| = ${Math.abs(dx)} และ |Δy| = ${Math.abs(dy)} ระยะทางจึงมาจากทฤษฎีบทพีทาโกรัส`,'--cV'],
+    M:['จุดกึ่งกลาง',`M = ((x₁+x₂)/2, (y₁+y₂)/2) = ((${fmt(A[0])}+${sq(B[0])})/2, (${fmt(A[1])}+${sq(B[1])})/2) = ${P2(p.M)}<br>M ห่างจาก A และ B เท่ากัน คือ ${(p.L/2).toFixed(2)} หน่วย`,'--cC'],
+    m:['ความชัน',dx===0?'x₂ − x₁ = 0 หารด้วยศูนย์ไม่ได้ เส้นตรง AB ขนานแกน Y จึงไม่มีความชัน':
+      `m = (y₂−y₁)/(x₂−x₁) = ${fmt(dy)}/${fmt(dx)} = ${m}<br>`+(dy===0?'m = 0 เส้นตรงขนานแกน X':dy*dx>0?'m เป็นบวก เส้นตรงชันขึ้นเมื่ออ่านจากซ้ายไปขวา':'m เป็นลบ เส้นตรงลาดลงเมื่ออ่านจากซ้ายไปขวา')+` (ขึ้น ${fmt(dy)} เมื่อไปทางขวา ${fmt(dx)})`,'--cG'],
+    line:['สมการเส้นตรง AB',`รูปทั่วไป ${lstr(a,b,c)} · ${yform(a,b,c)}<br>ตัดแกน X ที่ ${xi} · ตัดแกน Y ที่ ${yi}`,'--cE'],
+    par:['เส้นขนานผ่าน P',`เส้นขนานมีความชันเท่ากัน (m₁ = m₂) จึงใช้ A, B ชุดเดิมแล้วหา C ใหม่จากจุด P${P2(P)}: ${lstr(...p.par)}<br>ระยะห่างระหว่างเส้นขนานทั้งสองเท่ากับระยะจาก P ถึง AB คือ ${dval.toFixed(2)} หน่วย`,'--cL'],
+    perp:['เส้นตั้งฉากผ่าน P',(a===0?'AB ขนานแกน X เส้นตั้งฉากจึงขนานแกน Y':b===0?'AB ขนานแกน Y เส้นตั้งฉากจึงขนานแกน X':`ความชัน AB = ${frac(-a,b)} เส้นตั้งฉากมีความชัน ${mp} (คูณกันได้ −1)`)+`<br>ผ่าน P${P2(P)}: ${lstr(...p.perp)} · ตัด AB ที่ H${P2(p.H)}`,'--cB'],
+    bis:['เส้นแบ่งครึ่งตั้งฉาก',`ผ่านจุดกึ่งกลาง M${P2(p.M)} และตั้งฉากกับ AB: ${lstr(...p.bis)}<br>ทุกจุดบนเส้นนี้ห่างจาก A และ B เท่ากัน (ใช้หาจุดศูนย์กลางวงกลมที่ผ่าน A และ B)`,'--cB'],
+    dist:['ระยะจากจุดถึงเส้นตรง',`|Ax₁ + By₁ + C| / √(A² + B²) = |${a}(${fmt(P[0])}) + ${sq(b)}(${fmt(P[1])}) + ${sq(c)}| / √(${sq(a)}² + ${sq(b)}²) = ${dfr}${isInt(dval*1e6)?'':` ≈ ${dval.toFixed(2)}`} หน่วย<br>คือความยาว PH ที่ตั้งฉากกับเส้น AB (ระยะที่สั้นที่สุดจาก P ถึงเส้นนั้น)`,'--cF']}[k]},
+  readout(p){return`A${P2(p.A)} · B${P2(p.B)} · P${P2(p.P)}<br>AB = ${p.L.toFixed(2)} · PH = ${(p.dn/Math.sqrt(p.d2)).toFixed(2)}`},
+  cv(p){return{d:surd(p.dx*p.dx+p.dy*p.dy),M:P2(p.M),m:frac(p.dy,p.dx)||'ไม่มี',line:lstr(...p.abc),par:'',perp:'',bis:'',dist:(p.dn/Math.sqrt(p.d2)).toFixed(2)}},
+  draw2(p,D){const far=D.W*4,thru=(Q,v)=>[[Q[0]-far*v[0],Q[1]-far*v[1]],[Q[0]+far*v[0],Q[1]+far*v[1]]],sel=S.sel,X=G0.xy;
+    let g=D.ln(...thru(p.A,p.u),'--cE',2.5,'line');
+    if(sel==='par')g+=D.ln(...thru(p.P,p.u),'--cL',2.5,'par');
+    if(sel==='perp')g+=D.ln(...thru(p.P,p.nv),'--cB',2.5,'perp');
+    if(sel==='bis')g+=D.ln(...thru(p.M,p.nv),'--cB',2.5,'bis')+D.right(p.M,p.u,p.nv,'--cB');
+    const tw=sel==='d'||sel==='m'?2.5:1.5;
+    if(p.dx&&p.dy){g+=D.ln(p.A,p.K,'--cG',tw,'m',true)+D.ln(p.K,p.B,'--cG',tw,'m',true)+D.right(p.K,[-Math.sign(p.dx),0],[0,Math.sign(p.dy)],'--cG');
+      g+=D.text([(p.A[0]+p.K[0])/2,p.A[1]],'--cG',`Δx = ${fmt(p.dx)}`,[0,-Math.sign(p.dy)])+D.text([p.B[0],(p.K[1]+p.B[1])/2],'--cG',`Δy = ${fmt(p.dy)}`,[Math.sign(p.dx),0])}
+    g+=D.ln(p.A,p.B,'--cV',sel==='d'?3.5:3,'d');
+    const ph=Math.hypot(p.P[0]-p.H[0],p.P[1]-p.H[1]);
+    if(ph>1e-6){g+=D.ln(p.P,p.H,'--cF',2,'dist',true)+D.right(p.H,p.u,[(p.P[0]-p.H[0])/ph,(p.P[1]-p.H[1])/ph],'--cF')+D.dot(p.H,'--cF','dist','H','',[.7,-.7],4)}
+    if(sel==='line'){const [a,b,c]=p.abc;if(a)g+=D.dot([-c/a,0],'--cE','line','',`(${fmt(-c/a)}, 0)`,[.6,-1],5);if(b)g+=D.dot([0,-c/b],'--cE','line','',`(0, ${fmt(-c/b)})`,[.8,.6],5)}
+    g+=D.dot(p.M,'--cC','M','M',P2(p.M),[p.nv[0],-p.nv[1]]);
+    return g+D.handle(p.A,'A','--cV','A'+(X?P2(p.A):''))+D.handle(p.B,'B','--cV','B'+(X?P2(p.B):''))+D.handle(p.P,'P','--cP','P'+(X?P2(p.P):''))},
+  fit:p=>[p.A,p.B,p.P,[0,0]],
+  focus(k,p){return{d:[p.A,p.B],M:[p.A,p.B,p.M],m:[p.A,p.K,p.B],line:[p.A,p.B,[0,0]],par:[p.P,p.A,p.B],perp:[p.P,p.H,p.A,p.B],bis:[p.M,p.A,p.B],dist:[p.P,p.H]}[k]},
+  dragTo(k,x,y){S[k]=[Math.max(-9,Math.min(9,Math.round(x))),Math.max(-9,Math.min(9,Math.round(y)))];fix(k);update(false)},
+  geo(){return{size:10,n:new THREE.Vector3(0,-1,0),at:(x,y)=>new THREE.Vector3(x,.03,-y)}},
+  build3(g,H){const board=new THREE.Mesh(new THREE.PlaneGeometry(20,20),H.glass('--sun',.22));board.rotation.x=-Math.PI/2;H.add(board);
+    const grid=new THREE.GridHelper(20,20,C3('--soft'),C3('--line'));grid.position.y=.005;H.add(grid);
+    H.seg(g.at(-10,0),g.at(10,0),'--soft',.5);H.seg(g.at(0,-10),g.at(0,10),'--soft',.5);
+    H.label('x',g.at(10.2,0),'--soft','');H.label('y',g.at(0,10.2),'--soft','');H.label('O',g.at(0,0),'--soft','')},
+  moveP3(g,H){const p=this.parts(),at=q=>g.at(q[0],q[1]),sel=S.sel,ln=(Q,v,col,k,w)=>{const c2=clip(Q,v,10);if(c2)H.pick(k,H.seg(at(c2[0]),at(c2[1]),col,w))};
+    ln(p.A,p.u,'--cE','line',sel==='line'?1.4:.8);
+    if(sel==='par')ln(p.P,p.u,'--cL','par',1.2);if(sel==='perp')ln(p.P,p.nv,'--cB','perp',1.2);if(sel==='bis')ln(p.M,p.nv,'--cB','bis',1.2);
+    H.pick('d',H.seg(at(p.A),at(p.B),'--cV',sel==='d'?2:1.4));
+    if(p.dx&&p.dy)H.pick('m',H.seg(at(p.A),at(p.K),'--cG',.8),H.seg(at(p.K),at(p.B),'--cG',.8));
+    H.pick('dist',H.seg(at(p.P),at(p.H),'--cF',sel==='dist'?1.4:.7));
+    H.pick('M',H.dot(at(p.M),'--cC'));H.label('M',at(p.M),'--cC','M');
+    H.dot(at(p.A),'--cV',1.2);H.label('A',at(p.A),'--cV','d');H.dot(at(p.B),'--cV',1.2);H.label('B',at(p.B),'--cV','d');
+    H.dot(at(p.P),'--cP',1.2);H.label('P',at(p.P),'--cP','dist');H.dot(at(p.H),'--cF',.7);H.label('H',at(p.H),'--cF','dist')},
+  pts3(g){const p=this.parts();return[p.A,p.B,p.P,[-5,-5],[5,5]].map(q=>g.at(q[0],q[1]))},
+  focus3(k,g){const P=this.focus(k,this.parts());return P&&P.map(q=>g.at(q[0],q[1]))}
+}})(),
+
 circle:{
   name:'วงกลม',h1:'วงกลม: ระนาบตั้งฉากกับแกนกรวย',
   lede:'ตัดกรวยด้วยระนาบที่ตั้งฉากกับแกน ได้รอยตัดเป็นวงกลม ทุกจุดบนวงกลมห่างจากจุดศูนย์กลางเท่ากับรัศมี และรัศมีที่ลากไปจุดสัมผัสตั้งฉากกับเส้นสัมผัสเสมอ',
@@ -471,7 +584,7 @@ function buildPanel(){
   T.sliders().forEach(s=>{$('#s-'+s.id).oninput=e=>{s.set(+e.target.value);update(!!s.shape);if(s.id==='h'||s.id==='k')fit2()}});
   $('#exs').innerHTML=Object.entries(T.ex).filter(([k,v])=>Array.isArray(v)).map(([k,[l]])=>`<button class="chip" data-ex="${k}">${l}</button>`).join('');
   $('#comps').innerHTML=T.comps.map(([k,nm,c,t])=>`<li><button data-k="${k}" style="--c:var(${c})"><i class="${t==='ln'?'ln':''}"></i><span>${nm}</span><span id="cv-${k}"></span></button></li>`).join('');
-  $('#tProof').hidden=!T.proof;if(T.proof)$('#tProof').textContent=T.proof;
+  $('#tProof').hidden=!T.proof;$('#tDan').hidden=!!T.noDan;$('#eqT').textContent=T.eqT||'สมการรูปแบบมาตรฐาน';$('#v2 .hint').textContent=T.drags?'ลากจุด A, B และ P · ลากพื้นหลังเพื่อเลื่อน · จีบนิ้วเพื่อซูม':'ลากจุด P ไปตามเส้นโค้ง · ลากพื้นหลังเพื่อเลื่อน · จีบนิ้วเพื่อซูม';if(T.proof)$('#tProof').textContent=T.proof;
   $('#notesIn').innerHTML=$('#n-'+tp).innerHTML;
   if(window.renderMathInElement)renderMathInElement($('#notesIn'),{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
   $('#h1').textContent=T.h1;$('#lede').textContent=T.lede;document.title=`ภาคตัดกรวย 3 มิติ · ${T.name} ม.4`;
@@ -481,7 +594,7 @@ $('#orient').addEventListener('click',e=>{const b=e.target.closest('[data-o]');i
   if(tp==='ellipse')S.vert=b.dataset.o==='v';else S.o=b.dataset.o;update();fit2();home3()});
 $('#comps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.k,true)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const v=TP().ex[b.dataset.ex];
-  Object.assign(S,Array.isArray(v)?v[1]:v);update();fit2();home3();
+  Object.assign(S,structuredClone(Array.isArray(v)?v[1]:v));update();fit2();home3();
   if(b.closest('#notes'))$('#lab').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 function syncCtl(){
   TP().sliders().forEach(s=>{$('#s-'+s.id).value=s.get();$('#o-'+s.id).textContent=s.show()});
@@ -499,7 +612,7 @@ function equation(){const el=$('#eq'),tex=TP().eq();
 function update(shape=true){syncCtl();equation();info();draw2();if(shape)build3();else moveP3()}
 const tog=(id,key,fn)=>{const b=$(id);b.onclick=()=>{G0[key]=!G0[key];b.setAttribute('aria-pressed',G0[key]);fn()}};
 function setTopic(t,first){
-  if(!TOPIC[t])t='circle';if(t===tp&&!first)return;tp=t;S=ST[t];
+  if(!TOPIC[t])t='review';if(t===tp&&!first)return;tp=t;S=ST[t];
   buildPanel();update();fit2(true);home3(true);
 }
 addEventListener('hashchange',()=>setTopic(location.hash.slice(1)));
@@ -546,6 +659,7 @@ function draw2(){
       const q=[a[0]+t*dx,a[1]+t*dy],l=Math.hypot(dx,dy),sh=D.W*.28;return[q[0]+dx/l*sh,q[1]+dy/l*sh]},
     right:(q,u,v,c)=>{const [X,Y]=toS(q),s2=11,a=[X+u[0]*s2,Y-u[1]*s2],b=[X+u[0]*s2+v[0]*s2,Y-u[1]*s2-v[1]*s2],d=[X+v[0]*s2,Y-v[1]*s2];
       return`<path d="M${a} L${b} L${d}" fill="none" stroke="var(${c})" stroke-width="1.5"/>`},
+    handle:(q,k,c,t)=>{const [X,Y]=toS(q);return`<g data-k="${k}" style="cursor:grab"><circle cx="${X}" cy="${Y}" r="22" fill="transparent"/><circle cx="${X}" cy="${Y}" r="${sel===k?11:9}" fill="var(${c})" stroke="var(--pane)" stroke-width="3"/><text x="${X+12}" y="${Y-12}" font-size="15" font-family="Mitr" font-weight="500" fill="var(${c})" paint-order="stroke" stroke="var(--pane)" stroke-width="4">${t}</text></g>`},
     P:q=>{const [X,Y]=toS(q);return`<g data-k="P" style="cursor:grab"><circle cx="${X}" cy="${Y}" r="22" fill="transparent"/><circle cx="${X}" cy="${Y}" r="9" fill="var(--cP)" stroke="var(--pane)" stroke-width="3"/><text x="${X+12}" y="${Y+22}" font-size="15" font-family="Mitr" font-weight="500" fill="var(--cP)" paint-order="stroke" stroke="var(--pane)" stroke-width="4">P</text></g>`}};
   svg.innerHTML=g+T.draw2(p,D);
 }
@@ -561,7 +675,7 @@ function frame2(pts,pad,instant){
   const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
   anim2(cx,cy,Math.max(Math.max(...xs)-Math.min(...xs)+2*pad,(Math.max(...ys)-Math.min(...ys)+2*pad)*W/H,3),instant);
 }
-const scale2=p=>p.a||p.r||p.c*3;
+const scale2=p=>p.sc||p.a||p.r||p.c*3;
 function fit2(instant){const T=TP(),p=T.parts();frame2(T.fit(p),Math.max(1.8,scale2(p)*.35),instant===true)}
 function focus2(k){const T=TP(),p=T.parts(),P=T.focus(k,p);
   if(!P)return fit2();if(P.length===1)return anim2(P[0][0],P[0][1],Math.max(4,scale2(p)*.9));frame2(P,Math.max(.9,scale2(p)*.15))}
@@ -582,21 +696,21 @@ function dragP(x,y){
 svg.addEventListener('pointerdown',e=>{
   svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
   const t=e.target.closest('[data-k]');
-  if(ptr.size===1)drag=t&&t.dataset.k==='P'?{P:1}:{sx:e.clientX,sy:e.clientY,cx:V.cx,cy:V.cy,k:t&&t.dataset.k,moved:0};
+  if(ptr.size===1)drag=t&&(TP().drags||['P']).includes(t.dataset.k)?{P:t.dataset.k}:{sx:e.clientX,sy:e.clientY,cx:V.cx,cy:V.cy,k:t&&t.dataset.k,moved:0};
   else if(ptr.size===2){const [p1,p2]=[...ptr.values()],r=svg.getBoundingClientRect();
     drag={pinch:1,d0:Math.hypot(p1[0]-p2[0],p1[1]-p2[1]),w0:V.w,wm:toW((p1[0]+p2[0])/2-r.left,(p1[1]+p2[1])/2-r.top)}}
 });
 svg.addEventListener('pointermove',e=>{
   if(!ptr.has(e.pointerId)||!drag)return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
   const r=svg.getBoundingClientRect();
-  if(drag.P){const [x,y]=toW(e.clientX-r.left,e.clientY-r.top);dragP(x,y);return}
+  if(drag.P){const [x,y]=toW(e.clientX-r.left,e.clientY-r.top);if(TP().dragTo)TP().dragTo(drag.P,x,y);else dragP(x,y);return}
   if(drag.pinch&&ptr.size===2){const [p1,p2]=[...ptr.values()],d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);
     V.w=Math.min(300,Math.max(.8,drag.w0*drag.d0/d));const [wx,wy]=toW((p1[0]+p2[0])/2-r.left,(p1[1]+p2[1])/2-r.top);
     V.cx+=drag.wm[0]-wx;V.cy+=drag.wm[1]-wy;draw2();return}
   if(drag.sx!==undefined){const s=box().W/V.w,dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>4)drag.moved=1;
     if(drag.moved){V.cx=drag.cx-dx/s;V.cy=drag.cy+dy/s;draw2()}}
 });
-const up=e=>{ptr.delete(e.pointerId);if(drag&&drag.sx!==undefined&&!drag.moved&&drag.k&&drag.k!=='P'&&TP().comps.some(c=>c[0]===drag.k))select(drag.k,true);if(ptr.size===0)drag=null};
+const up=e=>{ptr.delete(e.pointerId);if(drag&&drag.sx!==undefined&&!drag.moved&&drag.k&&!(TP().drags||['P']).includes(drag.k)&&TP().comps.some(c=>c[0]===drag.k))select(drag.k,true);if(ptr.size===0)drag=null};
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top,[wx,wy]=toW(X,Y);
   V.w=Math.min(300,Math.max(.8,V.w*Math.exp(e.deltaY*.0015)));const [nx,ny]=toW(X,Y);V.cx+=wx-nx;V.cy+=wy-ny;draw2()},{passive:false});
