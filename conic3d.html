@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ภาคตัดกรวย 3 มิติ ม.4</title>
-<meta name="claude:search" content="Interactive 3D lessons for grade 10 analytic geometry and conic sections: a review of distance, midpoint, slope and lines, then circle, parabola and ellipse, each shown as a double cone cut by a plane and linked to a zoomable 2D coordinate graph. Learners rotate and zoom, tap parts such as centre, vertex, focus, directrix, axes and latus rectum to fly the camera to them, drag a point along the curve, and view Dandelin spheres that explain the focus. Thai-language math teaching page.">
+<meta name="claude:search" content="Interactive 3D lessons for grade 10 analytic geometry and conic sections: a review of distance, midpoint, slope and lines, then circle, parabola, ellipse, hyperbola, the rectangular hyperbola xy = m and the general second-degree equation, each shown as a double cone cut by a plane and linked to a zoomable 2D coordinate graph. Learners rotate and zoom, tap parts such as centre, vertex, focus, directrix, axes and asymptotes and latus rectum to fly the camera to them, drag a point along the curve, and view Dandelin spheres that explain the focus. Thai-language math teaching page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -85,9 +85,9 @@ input[type=range]{width:100%;accent-color:var(--hero);min-height:32px}
       <li><a href="#circle" data-t="circle"><b>1</b>วงกลม</a></li>
       <li><a href="#parabola" data-t="parabola"><b>2</b>พาราโบลา</a></li>
       <li><a href="#ellipse" data-t="ellipse"><b>3</b>วงรี</a></li>
-      <li><span title="กำลังจัดทำ"><b>4</b>ไฮเพอร์โบลา</span></li>
-      <li><span title="กำลังจัดทำ"><b>5</b>ไฮเพอร์โบลาแบบเอียง</span></li>
-      <li><span title="กำลังจัดทำ"><b>6</b>รูปทั่วไป</span></li>
+      <li><a href="#hyperbola" data-t="hyperbola"><b>4</b>ไฮเพอร์โบลา</a></li>
+      <li><a href="#rect" data-t="rect"><b>5</b>ไฮเพอร์โบลาแบบเอียง</a></li>
+      <li><a href="#general" data-t="general"><b>6</b>รูปทั่วไป</a></li>
     </ul>
   </div>
 </header>
@@ -235,6 +235,94 @@ input[type=range]{width:100%;accent-color:var(--hero);min-height:32px}
   </div>
 </template>
 
+<template id="n-hyperbola">
+  <div>
+    <h2>สรุปก่อนทำแบบฝึกหัด</h2>
+    <p style="margin-top:12px">ไฮเพอร์โบลาคือเซตของจุดทั้งหมดบนระนาบที่ผลต่างของระยะทางไปยังจุดตรึง 2 จุด (โฟกัส) มีค่าคงตัวเท่ากับ \(2a\)</p>
+    <table>
+      <tr><th>แนวนอน</th><td>\(\dfrac{(x-h)^2}{a^2}-\dfrac{(y-k)^2}{b^2}=1\)</td></tr>
+      <tr><th>แนวตั้ง</th><td>\(\dfrac{(y-k)^2}{a^2}-\dfrac{(x-h)^2}{b^2}=1\)</td></tr>
+      <tr><th>เงื่อนไข</th><td>\(a^2\) อยู่ใต้พจน์ที่เป็นบวก ไม่จำเป็นต้องมากกว่า \(b^2\)</td></tr>
+      <tr><th>จุดยอด</th><td>แนวนอน \((h\pm a,\,k)\) · แนวตั้ง \((h,\,k\pm a)\)</td></tr>
+      <tr><th>โฟกัส</th><td>\(c^2=a^2+b^2\) · แนวนอน \((h\pm c,\,k)\) · แนวตั้ง \((h,\,k\pm c)\)</td></tr>
+      <tr><th>เส้นกำกับ</th><td>แนวนอน \(y-k=\pm\dfrac{b}{a}(x-h)\) · แนวตั้ง \(y-k=\pm\dfrac{a}{b}(x-h)\)</td></tr>
+      <tr><th>ความยาว</th><td>แกนตามขวาง \(2a\) · แกนสังยุค \(2b\) · ลาตัสเรกตัม \(\dfrac{2b^2}{a}\)</td></tr>
+      <tr><th>ความเยื้องศูนย์กลาง</th><td>\(e=\dfrac{c}{a}&gt;1\) · ถ้า \(a=b\) เป็นไฮเพอร์โบลามุมฉาก (เส้นกำกับตั้งฉากกัน)</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>ลองทำแล้วดูบนกราฟ</h2>
+    <details class="try"><summary>ข้อ 1 <span>\(\dfrac{x^2}{16}-\dfrac{y^2}{9}=1\) หาศูนย์กลาง จุดยอด โฟกัส เส้นกำกับ</span></summary><div class="ans">พจน์ \(x\) เป็นบวก จึงเป็นแนวนอน \(a=4,\ b=3,\ c=5\) · ศูนย์กลาง \((0,0)\) · จุดยอด \((\pm4,0)\) · โฟกัส \((\pm5,0)\) · เส้นกำกับ \(y=\pm\tfrac34x\)</div><button class="btn ghost go" data-ex="t1">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 2 <span>\(\dfrac{y^2}{16}-\dfrac{x^2}{9}=1\)</span></summary><div class="ans">พจน์ \(y\) เป็นบวก จึงเป็นแนวตั้ง \(a=4,\ b=3,\ c=5\) · จุดยอด \((0,\pm4)\) · โฟกัส \((0,\pm5)\) · เส้นกำกับ \(y=\pm\tfrac43x\)</div><button class="btn ghost go" data-ex="t2">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 4 <span>\(\dfrac{(x-2)^2}{9}-\dfrac{(y+1)^2}{7}=1\)</span></summary><div class="ans">แนวนอน \(a=3,\ b=\sqrt7,\ c=\sqrt{9+7}=4\) · ศูนย์กลาง \((2,-1)\) · จุดยอด \((5,-1),(-1,-1)\) · โฟกัส \((6,-1),(-2,-1)\) · เส้นกำกับ \(y+1=\pm\tfrac{\sqrt7}{3}(x-2)\)</div><button class="btn ghost go" data-ex="t4">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 6 <span>\(4x^2-9y^2=36\) เป็นไฮเพอร์โบลามุมฉากหรือไม่</span></summary><div class="ans">หารด้วย 36: \(\dfrac{x^2}{9}-\dfrac{y^2}{4}=1\) · \(a=3,\ b=2,\ c=\sqrt{13}\) · จุดยอด \((\pm3,0)\) · โฟกัส \((\pm\sqrt{13},0)\) · เส้นกำกับ \(y=\pm\tfrac23x\) · \(a\ne b\) จึง<b>ไม่เป็น</b>ไฮเพอร์โบลามุมฉาก</div><button class="btn ghost go" data-ex="t6">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 11 <span>จัดรูป \(x^2-4y^2-6x-8y-11=0\)</span></summary><div class="ans">\((x^2-6x)-4(y^2+2y)=11\) · \((x-3)^2-4(y+1)^2=11+9-4=16\) · \(\dfrac{(x-3)^2}{16}-\dfrac{(y+1)^2}{4}=1\) · ศูนย์กลาง \((3,-1)\) · จุดยอด \((7,-1),(-1,-1)\) · โฟกัส \((3\pm2\sqrt5,-1)\) · เส้นกำกับ \(y+1=\pm\tfrac12(x-3)\)</div><button class="btn ghost go" data-ex="t11">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 13 <span>จุดยอด \((1,2),(7,2)\) โฟกัสจุดหนึ่ง \((9,2)\) หาสมการ</span></summary><div class="ans">ศูนย์กลางคือจุดกึ่งกลางจุดยอด \((4,2)\) · \(a=3,\ c=5,\ b^2=25-9=16\) · \(\dfrac{(x-4)^2}{9}-\dfrac{(y-2)^2}{16}=1\)</div><button class="btn ghost go" data-ex="t13">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 16 <span>P อยู่บน \(\dfrac{x^2}{9}-\dfrac{y^2}{16}=1\) ถ้าระยะจาก P ถึงโฟกัส \((5,0)\) เท่ากับ 11 หาระยะถึงโฟกัส \((-5,0)\)</span></summary><div class="ans">\(|PF_1-PF_2|=2a=6\) ดังนั้นระยะถึง \((-5,0)\) เท่ากับ \(11-6=5\) หรือ \(11+6=17\) ทั้งสองค่ามากกว่า \(c-a=2\) จึงเป็นไปได้ทั้งคู่ <b>ตอบ 5 หรือ 17</b> (กราฟแสดงกรณี P อยู่กิ่งซ้าย ห่าง \((5,0)\) เท่ากับ 11 และห่าง \((-5,0)\) เท่ากับ 5)</div><button class="btn ghost go" data-ex="t16">ดูบนกราฟ</button></details>
+  </div>
+</template>
+
+<template id="n-rect">
+  <div>
+    <h2>สรุปก่อนทำแบบฝึกหัด</h2>
+    <p style="margin-top:12px">\(xy=m\) เป็นไฮเพอร์โบลามุมฉาก ศูนย์กลางที่ \((0,0)\) เส้นกำกับคือแกน X และแกน Y</p>
+    <table>
+      <tr><th>\(m&gt;0\)</th><td>กราฟอยู่จตุภาคที่ 1 และ 3 · จุดยอด \((\sqrt m,\sqrt m),\ (-\sqrt m,-\sqrt m)\)</td></tr>
+      <tr><th>\(m&lt;0\)</th><td>กราฟอยู่จตุภาคที่ 2 และ 4 · จุดยอด \((-\sqrt{|m|},\sqrt{|m|}),\ (\sqrt{|m|},-\sqrt{|m|})\)</td></tr>
+      <tr><th>เลื่อนกราฟ</th><td>\((x-h)(y-k)=m\) · ศูนย์กลาง \((h,k)\) · เส้นกำกับ \(x=h\) และ \(y=k\) · จุดยอดคือจุดยอดเดิมบวก \((h,k)\)</td></tr>
+      <tr><th>รูปอื่นที่เจอ</th><td>\(y-k=\dfrac{m}{x-h}\) คือ \((x-h)(y-k)=m\)</td></tr>
+      <tr><th>รูปทั่วไป</th><td>\(xy+Dx+Ey+F=0\) จัดเป็น \((x+E)(y+D)=DE-F\)</td></tr>
+      <tr><th>ระยะระหว่างจุดยอด</th><td>\(\sqrt{8|m|}\)</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>ลองทำแล้วดูบนกราฟ</h2>
+    <details class="try"><summary>ข้อ 1 <span>\(xy=9\)</span></summary><div class="ans">ศูนย์กลาง \((0,0)\) · \(m&gt;0\) จุดยอด \((3,3),(-3,-3)\) · เส้นกำกับ \(x=0,\ y=0\)</div><button class="btn ghost go" data-ex="t1">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 2 <span>\(xy=-16\)</span></summary><div class="ans">ศูนย์กลาง \((0,0)\) · \(m&lt;0\) จุดยอด \((-4,4),(4,-4)\) · เส้นกำกับ \(x=0,\ y=0\)</div><button class="btn ghost go" data-ex="t2">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 4 <span>\((x-2)(y-1)=4\)</span></summary><div class="ans">ศูนย์กลาง \((2,1)\) · จุดยอดของ \(xy=4\) คือ \((2,2),(-2,-2)\) บวก \((2,1)\) ได้ \((4,3),(0,-1)\) · เส้นกำกับ \(x=2,\ y=1\)</div><button class="btn ghost go" data-ex="t4">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 6 <span>\((x-3)(y+2)=-9\)</span></summary><div class="ans">ศูนย์กลาง \((3,-2)\) · \(\sqrt9=3\) จุดยอด \((0,1),(6,-5)\) · เส้นกำกับ \(x=3,\ y=-2\)</div><button class="btn ghost go" data-ex="t6">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 11 <span>จัดรูป \(xy+2x-y-6=0\)</span></summary><div class="ans">\(D=2,\ E=-1,\ F=-6\): \((x-1)(y+2)=(2)(-1)-(-6)=4\) · ศูนย์กลาง \((1,-2)\) · จุดยอด \((3,0),(-1,-4)\)</div><button class="btn ghost go" data-ex="t11">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 12 <span>จัดรูป \(xy-3x+2y-2=0\)</span></summary><div class="ans">\(D=-3,\ E=2,\ F=-2\): \((x+2)(y-3)=-6+2=-4\) · ศูนย์กลาง \((-2,3)\) · จุดยอด \((-4,5),(0,1)\) · เส้นกำกับ \(x=-2,\ y=3\)</div><button class="btn ghost go" data-ex="t12">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 13 <span>\(xy=m\) ผ่าน \((2,-3)\)</span></summary><div class="ans">\(m=(2)(-3)=-6\) · \(xy=-6\) · จุดยอด \((-\sqrt6,\sqrt6),(\sqrt6,-\sqrt6)\) · กราฟอยู่จตุภาคที่ 2 และ 4</div><button class="btn ghost go" data-ex="t13">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 17 <span>P บน \(xy=12\) ในจตุภาคที่ 1 ทำให้สี่เหลี่ยมใต้ P มีเส้นรอบรูปน้อยที่สุด</span></summary><div class="ans">พื้นที่ \(xy=12\) คงที่ เส้นรอบรูป \(2(x+y)\) น้อยที่สุดเมื่อ \(x=y=\sqrt{12}=2\sqrt3\) (สี่เหลี่ยมจัตุรัส) · <b>P\((2\sqrt3,2\sqrt3)\) เส้นรอบรูป \(8\sqrt3\)</b> ซึ่งคือจุดยอดพอดี</div><button class="btn ghost go" data-ex="t17">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 20 <span>เส้นกำกับ \(x=2,\ y=-1\) จุดยอดหนึ่งที่ \((4,1)\)</span></summary><div class="ans">\(m=(4-2)(1+1)=4\) · \((x-2)(y+1)=4\) · จุดยอดอีกจุด \((0,-3)\) · ระยะระหว่างจุดยอด \(\sqrt{32}=4\sqrt2\)</div><button class="btn ghost go" data-ex="t20">ดูบนกราฟ</button></details>
+  </div>
+</template>
+
+<template id="n-general">
+  <div>
+    <h2>สรุปก่อนทำแบบฝึกหัด</h2>
+    <p style="margin-top:12px">จัดทุกกราฟให้อยู่ในรูป \(Ax^2+By^2+Cx+Dy+E=0\) แล้วดูสัมประสิทธิ์ \(A\) และ \(B\)</p>
+    <table>
+      <tr><th>\(A=0\) และ \(B=0\)</th><td>เส้นตรง</td></tr>
+      <tr><th>\(A=0\) หรือ \(B=0\) อย่างใดอย่างหนึ่ง</th><td>พาราโบลา (มี \(y^2\) ตะแคง · มี \(x^2\) หงายหรือคว่ำ)</td></tr>
+      <tr><th>\(A=B\ne0\)</th><td>วงกลม</td></tr>
+      <tr><th>\(A\ne B\) เครื่องหมายเหมือนกัน</th><td>วงรี</td></tr>
+      <tr><th>\(A,B\) เครื่องหมายต่างกัน</th><td>ไฮเพอร์โบลา</td></tr>
+      <tr><th>ข้อควรระวัง</th><td>เงื่อนไขนี้เป็นเพียงการดูเบื้องต้น ต้องจัดกำลังสองสมบูรณ์ต่อ เพราะบางครั้งขวามือเป็น 0 (ได้จุดเดียว) หรือติดลบ (ไม่มีกราฟ)</td></tr>
+      <tr><th>เส้นทางของจุด</th><td>ให้ \(P(x,y)\) → เขียนเงื่อนไขด้วยสูตรระยะทางหรือความชัน → ยกกำลังสองและจัดรูป → ดูชนิดจาก \(A,B\)</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>ลองทำแล้วดูบนกราฟ</h2>
+    <details class="try"><summary>ข้อ 4 <span>\(y=x^2-2x+3\)</span></summary><div class="ans">มีแต่ \(x^2\) จึงเป็น<b>พาราโบลา</b> · \(y-2=(x-1)^2\) หงาย จุดยอด \((1,2)\)</div><button class="btn ghost go" data-ex="t4">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 5 <span>\(x^2+y^2+4x-6y=3\)</span></summary><div class="ans">\(A=B=1\) <b>วงกลม</b> · \((x+2)^2+(y-3)^2=3+4+9=16\) · ศูนย์กลาง \((-2,3)\) รัศมี 4</div><button class="btn ghost go" data-ex="t5">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 7 <span>\(y^2-4x+2y+9=0\)</span></summary><div class="ans">มีแต่ \(y^2\) <b>พาราโบลาตะแคง</b> · \((y+1)^2=4x-8=4(x-2)\) · จุดยอด \((2,-1)\) ตะแคงขวา \(c=1\)</div><button class="btn ghost go" data-ex="t7">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 9 <span>\(-x^2-y^2+2x=0\)</span></summary><div class="ans">\(A=B=-1\) <b>วงกลม</b> · คูณ \(-1\): \(x^2-2x+y^2=0\) · \((x-1)^2+y^2=1\) ศูนย์กลาง \((1,0)\) รัศมี 1</div><button class="btn ghost go" data-ex="t9">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 10 <span>\((x-1)^2=3y^2+4\)</span></summary><div class="ans">\((x-1)^2-3y^2=4\) เครื่องหมายต่างกัน <b>ไฮเพอร์โบลา</b> · \(\dfrac{(x-1)^2}{4}-\dfrac{y^2}{4/3}=1\)</div><button class="btn ghost go" data-ex="t10">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 11 <span>\(4x^2+y^2-8x+6y+9=0\) หาศูนย์กลางและจุดยอด</span></summary><div class="ans"><b>วงรี</b> · \(4(x-1)^2+(y+3)^2=-9+4+9=4\) · \(\dfrac{(x-1)^2}{1}+\dfrac{(y+3)^2}{4}=1\) · ศูนย์กลาง \((1,-3)\) · จุดยอด \((1,-1),(1,-5)\)</div><button class="btn ghost go" data-ex="t11">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 12 <span>\(x^2-4y^2-2x-16y-19=0\) หาศูนย์กลางและเส้นกำกับ</span></summary><div class="ans"><b>ไฮเพอร์โบลา</b> · \((x-1)^2-4(y+2)^2=19+1-16=4\) · \(\dfrac{(x-1)^2}{4}-\dfrac{(y+2)^2}{1}=1\) · ศูนย์กลาง \((1,-2)\) · เส้นกำกับ \(y+2=\pm\tfrac12(x-1)\)</div><button class="btn ghost go" data-ex="t12">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 13 <span>\(y^2-6y-8x+1=0\) หาจุดยอด โฟกัส ไดเรกตริกซ์</span></summary><div class="ans"><b>พาราโบลา</b> · \((y-3)^2=8x+8=8(x+1)\) · จุดยอด \((-1,3)\) · \(c=2\) โฟกัส \((1,3)\) · ไดเรกตริกซ์ \(x=-3\)</div><button class="btn ghost go" data-ex="t13">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 14 <span>\(x^2+y^2-6x+8y+25=0\) มีกราฟเป็นอะไร</span></summary><div class="ans">\((x-3)^2+(y+4)^2=-25+9+16=0\) ผลบวกกำลังสองเป็น 0 ได้ทางเดียว <b>กราฟเป็นจุดเดียว \((3,-4)\)</b> (ดูจาก A, B แล้วเหมือนวงกลม แต่ไม่ใช่)</div><button class="btn ghost go" data-ex="t14">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 15 <span>\(2x^2+2y^2-4x+8y+k=0\) เป็นวงกลม จุดเดียว หรือไม่มีกราฟ เมื่อใด</span></summary><div class="ans">\(2(x-1)^2+2(y+2)^2=10-k\) · <b>วงกลมเมื่อ \(k&lt;10\)</b> · <b>จุดเดียวเมื่อ \(k=10\)</b> · <b>ไม่มีกราฟเมื่อ \(k&gt;10\)</b> (กดดูแล้วเลื่อนแถบ E ซึ่งก็คือ \(k\))</div><button class="btn ghost go" data-ex="t15">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 16 <span>ระยะจาก P ถึง A(0,0) เป็น 2 เท่าของระยะจาก P ถึง B(3,0)</span></summary><div class="ans">\(x^2+y^2=4\big((x-3)^2+y^2\big)\) · \(3x^2+3y^2-24x+36=0\) · \(x^2+y^2-8x+12=0\) · \((x-4)^2+y^2=4\) <b>วงกลม</b> ศูนย์กลาง \((4,0)\) รัศมี 2</div><button class="btn ghost go" data-ex="t16">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 17 <span>P ห่างจาก F(0,2) เท่ากับห่างจากเส้นตรง \(y=-2\)</span></summary><div class="ans">\(x^2+(y-2)^2=(y+2)^2\) · \(x^2=8y\) <b>พาราโบลาหงาย</b> จุดยอด \((0,0)\)</div><button class="btn ghost go" data-ex="t17">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 18 <span>ผลบวกระยะจาก P ถึง \((-3,0)\) และ \((3,0)\) เท่ากับ 10</span></summary><div class="ans">นิยามวงรี \(2a=10,\ c=3,\ b^2=16\) · \(\dfrac{x^2}{25}+\dfrac{y^2}{16}=1\) <b>วงรี</b> (รูปทั่วไป \(16x^2+25y^2-400=0\))</div><button class="btn ghost go" data-ex="t18">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 19 <span>ผลต่างระยะจาก P ถึง \((-5,0)\) และ \((5,0)\) เท่ากับ 6</span></summary><div class="ans">นิยามไฮเพอร์โบลา \(2a=6,\ c=5,\ b^2=16\) · \(\dfrac{x^2}{9}-\dfrac{y^2}{16}=1\) <b>ไฮเพอร์โบลา</b> (รูปทั่วไป \(16x^2-9y^2-144=0\))</div><button class="btn ghost go" data-ex="t19">ดูบนกราฟ</button></details>
+    <details class="try"><summary>ข้อ 20 <span>ผลคูณความชันของ PA กับ PB เท่ากับ \(-\tfrac12\) เมื่อ A(−2,0), B(2,0)</span></summary><div class="ans">\(\dfrac{y}{x+2}\cdot\dfrac{y}{x-2}=-\dfrac12\) · \(2y^2=-(x^2-4)\) · \(x^2+2y^2=4\) · \(\dfrac{x^2}{4}+\dfrac{y^2}{2}=1\) <b>วงรี</b> (ไม่รวมจุด A และ B)</div><button class="btn ghost go" data-ex="t20">ดูบนกราฟ</button></details>
+  </div>
+</template>
+
 <footer class="band foot">
   <div class="wrap">
     <div>ภาคตัดกรวย 3 มิติ (ฉบับทดลอง) · <a href="index.html">กลับหน้าแรก</a></div>
@@ -260,19 +348,30 @@ const isInt=x=>Math.abs(x-Math.round(x))<1e-9;
 const root=q=>isInt(Math.sqrt(q))?fmt(Math.sqrt(q)):isInt(q)?'√'+Math.round(q):fmt(Math.sqrt(q));
 const off=(base,sg,q)=>{if(!q)return fmt(base);const s=Math.sqrt(q);
   if(isInt(s)||!isInt(q))return fmt(base+sg*s);
-  return base===0?(sg<0?'−':'')+'√'+Math.round(q):`${fmt(base)}${sg<0?'−':'+'}√${Math.round(q)}`};
+  return base===0?(sg<0?'−':'')+rootS(q):`${fmt(base)}${sg<0?'−':'+'}${rootS(q)}`};
 const pt=(x,y)=>`(${x}, ${y})`;
 const P2=q=>pt(fmt(q[0]),fmt(q[1]));
 const term=(v,c)=>c===0?`${v}^2`:`(${v}${c>0?'-':'+'}${n(Math.abs(c))})^2`;
 const lin=(v,c)=>c===0?v:`(${v}${c>0?'-':'+'}${n(Math.abs(c))})`;
 const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const rootS=q=>{if(!isInt(q))return root(q);q=Math.round(q);if(q===0)return'0';let k=1;for(let i=Math.floor(Math.sqrt(q));i>1;i--)if(q%(i*i)===0){k=i;break}const r=q/(k*k);return r===1?String(k):(k===1?'':k)+'√'+r};
+const gcdN=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+/* slope b/a written the way the sheet does: 3/4, √7/3, or blank for 1 */
+const ratio=(p2,q2)=>{if(Math.abs(p2-q2)<1e-9)return'';const p=Math.sqrt(p2),q=Math.sqrt(q2);
+  if(isInt(p)&&isInt(q)){const P=Math.round(p),Q=Math.round(q),g=gcdN(P,Q);return Q/g===1?String(P/g):`${P/g}/${Q/g}`}
+  return isInt(p2)&&isInt(q2)?`${rootS(p2)}/${rootS(q2)}`:fmt(p/q)};
+const linT=(v,c,par)=>Math.abs(c)<1e-9?v:(par||v==='x')?`(${v} ${c>0?'−':'+'} ${fmt(Math.abs(c))})`:`${v} ${c>0?'−':'+'} ${fmt(Math.abs(c))}`;
+const poly=(ts,tex)=>{const mi=tex?'-':'−';let s='';for(const [k,v] of ts){if(!k)continue;const ab=Math.abs(k),co=v&&ab===1?'':n(ab);s+=s?` ${k<0?mi:'+'} ${co}${v}`:`${k<0?mi:''}${co}${v}`}return(s||'0')+' = 0'};
 
 /* ---------- state per topic, kept when switching ---------- */
 const ST={
   review:{A:[-1,2],B:[5,10],P:[6,2],sel:'d'},
   circle:{r2:16,h:3,k:-2,th:40,sel:'C'},
   parabola:{c:2,h:1,k:-2,o:'up',s:1.2,sel:'F'},
-  ellipse:{A2:25,B2:9,h:1,k:-2,vert:false,th:50,sel:'F'}};
+  ellipse:{A2:25,B2:9,h:1,k:-2,vert:false,th:50,sel:'F'},
+  hyperbola:{A2:9,B2:16,h:1,k:-2,vert:false,t:.8,br:1,sel:'F'},
+  rect:{m:4,h:0,k:0,t:.5,br:1,sel:'V'},
+  general:{A:2,B:-3,C:8,D:6,E:-1,sel:'type'}};
 const G0={xy:true,dan:true,proof:false,spin:false};
 let tp='review',S=ST.review;
 const OR={up:[0,1],down:[0,-1],right:[1,0],left:[-1,0]};
@@ -283,6 +382,7 @@ const sTh=sl('th','ตำแหน่งจุด P',0,359,1,()=>S.th,v=>S.th=v,
 
 /* ============================== topic definitions ============================== */
 const ALPHA=27*Math.PI/180,TA=Math.tan(ALPHA);
+let KA=ALPHA,KT=TA;/* half-angle of the cone being drawn: hyperbolas widen it */
 /* Ellipse/circle in 3D. Cone apex at the origin, axis y, half-angle ALPHA. A plane through (0,d,0) at angle beta to the axis,
    spanned by u=(sinβ,cosβ,0), w=(0,0,1), cuts semi-axes a3=d·tanα·sinβ/A and b3=a3·√A with A=sin²β−cos²β·tan²α, so e=cosβ/cosα.
    cosβ = e·cosα and d = a·A/(tanα·sinβ) reproduce the 2D curve exactly. */
@@ -304,6 +404,42 @@ function geoP(c){
   const O=P0.clone().addScaledVector(u,sv),yc=d/2,SM=2.4;
   return{c,u,w,n:nn,P0,O,SM,at:(U,W)=>O.clone().addScaledVector(u,U).addScaledVector(w,W),sph:[{y:yc,r:yc*sa}],yt:yc*ca*ca,size:c*SM*SM};
 }
+
+/* Hyperbola in 3D. A plane steeper than the cone's side (beta < alpha) cuts both nappes. With A' = tan²α·cos²β − sin²β the cut is
+   (s−s0)²/a² − W²/b² = 1 with a = d·tanα·sinβ/A' and b = a·√A', so again e = cosβ/cosα. A hyperbola's e can be far above 1/cos 27°,
+   so the cone's half-angle is chosen per curve (β = 0.3α solved by bisection). One Dandelin sphere sits in each nappe. */
+function geoH(a,b){
+  const c=Math.hypot(a,b),e=c/a,K=.3;let lo=Math.acos(Math.min(1,1/e)),hi=Math.PI/2-1e-6;
+  for(let i=0;i<60;i++){const m=(lo+hi)/2;if(Math.cos(K*m)-e*Math.cos(m)>0)hi=m;else lo=m}
+  const al=(lo+hi)/2,T=Math.tan(al),sa=Math.sin(al),beta=K*al,sb=Math.sin(beta),cb=Math.cos(beta);
+  const Ap=T*T*cb*cb-sb*sb,d=a*Ap/(T*sb),s0=-d*T*T*cb/Ap;
+  const u=new THREE.Vector3(sb,cb,0),w=new THREE.Vector3(0,0,1),nn=new THREE.Vector3(cb,-sb,0);
+  const P0=new THREE.Vector3(0,d,0),O=P0.clone().addScaledVector(u,s0),y1=d*sb/(sb+sa),y2=d*sb/(sb-sa);
+  return{a,b,c,e,u,w,n:nn,P0,O,alpha:al,betaDeg:beta*180/Math.PI,at:(U,W)=>O.clone().addScaledVector(u,U).addScaledVector(w,W),
+    sph:[{y:y2,r:-y2*sa},{y:y1,r:y1*sa}],size:Math.max(a,b)};
+}
+function hypPts(g,T){const {a,b,at}=g,ch=a*Math.cosh(T),sh=b*Math.sinh(T);
+  return[new THREE.Vector3(),at(ch,sh),at(ch,-sh),at(-ch,sh),at(-ch,-sh)]}
+function hyp3(g,H,k,T){const {a,b,at}=g,ys=hypPts(g,T).map(v=>v.y).concat(G0.dan?[g.sph[1].y+g.sph[1].r,g.sph[0].y-g.sph[0].r]:[]),top=Math.max(...ys)*1.1,bot=-Math.min(...ys)*1.1;
+  H.cone(top,bot/top);H.plane(g,0,0,2*a*Math.cosh(T)*1.12,2*b*Math.sinh(T)*1.15);
+  for(const s of[1,-1])H.pick(k,H.curve(t=>at(s*a*Math.cosh(t),b*Math.sinh(t)),-T,T,false,'--cE',1.6))}
+/* point P on either branch; the generator through P and the apex meets both contact circles, so |PF1 − PF2| = G1G2 */
+function hypP3(g,H,U,W,k){const {c,at}=g,Q=at(U,W),w=S.sel===k?1.4:.8;
+  H.dot(Q,'--cP',1.15);H.label('P',Q,'--cP','P');H.pick(k,H.seg(Q,at(-c,0),'--cP',w),H.seg(Q,at(c,0),'--cP',w));
+  if(G0.proof&&G0.dan){const c2=Math.cos(KA)**2,G1=Q.clone().multiplyScalar(g.sph[0].y*c2/Q.y),G2=Q.clone().multiplyScalar(g.sph[1].y*c2/Q.y);
+    H.seg(Q,G1,'--soft',.4);H.seg(Q,G2,'--soft',.4);H.seg(G1,G2,'--cG',1.1);H.dot(G1,'--cG',.8);H.dot(G2,'--cG',.8);H.label('G₁',G1,'--cG','P');H.label('G₂',G2,'--cG','P')}}
+function hyp2(p,D,o){const {a,b,at}=p,span=Math.max(D.W,D.H)*1.5+dist(p.C,[D.cx,D.cy]),Tm=Math.acosh(Math.max(2,span/Math.min(a,b))),L=span/Math.min(a,b);
+  let g=D.ln(at(-a*L,-b*L),at(a*L,b*L),'--cG',2,'asy',true)+D.ln(at(-a*L,b*L),at(a*L,-b*L),'--cG',2,'asy',true);
+  g+=p.box.map((q,i)=>D.ln(q,p.box[(i+1)%4],'--soft',1.2,'conj',true)).join('');
+  g+=D.ln(p.V1,p.V2,'--cV',2.5,'trans')+D.ln(p.B1,p.B2,'--cB',2.5,'conj');
+  g+=D.ln(...p.L1,'--cL',2.5,'LR')+D.ln(...p.L2,'--cL',2.5,'LR');
+  for(const s of[1,-1])g+=D.path(t=>at(s*a*Math.cosh(t),b*Math.sinh(t)),-Tm,Tm,320,o.cut,'--cE',false);
+  g+=D.ln(p.P,p.F1,'--cP',2,'diff',true)+D.ln(p.P,p.F2,'--cP',2,'diff',true);
+  g+=D.dot(p.C,'--cC','C','C',o.C[1],D.dir(.4,1));
+  g+=D.dot(p.V1,'--cV','V','V₁',o.V[1],D.dir(1,-.9))+D.dot(p.V2,'--cV','V','V₂',o.V[2],D.dir(-1,-.9));
+  g+=D.dot(p.B1,'--cB','conj','B₁',o.B[1],D.dir(.6,-1),4)+D.dot(p.B2,'--cB','conj','B₂',o.B[2],D.dir(.6,1),4);
+  g+=D.dot(p.F1,'--cF','F','F₁',o.F[1],D.dir(-.2,1))+D.dot(p.F2,'--cF','F','F₂',o.F[2],D.dir(.2,1));
+  return g+D.P(p.P)}
 
 const TOPIC={
 review:(()=>{
@@ -572,7 +708,295 @@ ellipse:{
   pts3(g){return[new THREE.Vector3(),g.at(-g.a,0),g.at(g.a,0),g.at(0,-g.b),g.at(0,g.b),new THREE.Vector3(0,g.sph[0].y-g.sph[0].r,0),new THREE.Vector3(0,g.sph[0].y+g.sph[0].r,0)]},
   focus3(k,g){const {a,b,c,at}=g,t=S.th*Math.PI/180;
     return{C:[g.O],V:[at(-a,0),at(a,0)],B:[at(0,-b),at(0,b)],F:[at(-c,0),at(c,0)],major:[at(-a,0),at(a,0)],minor:[at(0,-b),at(0,b)],LR:[at(-c,0),at(c,0)],sum:[at(a*Math.cos(t),b*Math.sin(t)),at(-c,0),at(c,0)]}[k]}
-}};
+},
+
+hyperbola:{
+  name:'ไฮเพอร์โบลา',h1:'ไฮเพอร์โบลา: ระนาบชันจนตัดกรวยทั้งสองข้าง',
+  lede:'เมื่อระนาบชันกว่าเส้นข้างกรวย ระนาบจะตัดทั้งกรวยบนและกรวยล่าง ได้ไฮเพอร์โบลาสองกิ่ง ทรงกลมแดนเดอลินอยู่กรวยละลูก แตะระนาบที่โฟกัสทั้งสอง และอธิบายว่าทำไม |PF₁ − PF₂| = 2a เสมอ',
+  sliders:()=>[sl('a','a (ครึ่งแกนตามขวาง)',.5,8,.5,()=>Math.sqrt(S.A2),v=>S.A2=v*v,()=>root(S.A2),1),
+    sl('b','b (ครึ่งแกนสังยุค)',.5,8,.5,()=>Math.sqrt(S.B2),v=>S.B2=v*v,()=>root(S.B2),1),
+    sH('h (ศูนย์กลาง x)'),sK('k (ศูนย์กลาง y)'),sl('t','ตำแหน่งจุด P',-1.5,1.5,.05,()=>S.t,v=>S.t=v,()=>fmt(S.t),0)],
+  orient:[['h','แกนตามขวางแนวนอน'],['v','แกนตามขวางแนวตั้ง']],
+  proof:'ทำไม |PF₁−PF₂| คงที่',
+  ex:{1:['ตย.1 ใบงาน',{A2:9,B2:16,h:1,k:-2,vert:false}],2:['ตย.2 ใบงาน',{A2:9,B2:4,h:-2,k:1,vert:true}],3:['มุมฉาก (a = b)',{A2:9,B2:9,h:0,k:0,vert:false,sel:'asy'}],
+    t1:{A2:16,B2:9,h:0,k:0,vert:false},t2:{A2:16,B2:9,h:0,k:0,vert:true},t4:{A2:9,B2:7,h:2,k:-1,vert:false},t6:{A2:9,B2:4,h:0,k:0,vert:false,sel:'asy'},
+    t11:{A2:16,B2:4,h:3,k:-1,vert:false},t13:{A2:9,B2:16,h:4,k:2,vert:false},t16:{A2:9,B2:16,h:0,k:0,vert:false,t:1.05,br:-1,sel:'diff'}},
+  comps:[['C','จุดศูนย์กลาง C','--cC','pt'],['V','จุดยอด V₁, V₂','--cV','pt'],['F','โฟกัส F₁, F₂','--cF','pt'],
+    ['trans','แกนตามขวาง (ยาว 2a)','--cV','ln'],['conj','แกนสังยุค (ยาว 2b)','--cB','ln'],['asy','เส้นกำกับ','--cG','ln'],
+    ['LR','ลาตัสเรกตัม','--cL','ln'],['e','ความเยื้องศูนย์กลาง e','--cE','ln'],['diff','|PF₁ − PF₂| = 2a','--cP','ln']],
+  parts(){const a=Math.sqrt(S.A2),b=Math.sqrt(S.B2),C2=S.A2+S.B2,c=Math.sqrt(C2),M=S.vert?[0,1]:[1,0],m=S.vert?[1,0]:[0,1];
+    const at=(u,v)=>[S.h+u*M[0]+v*m[0],S.k+u*M[1]+v*m[1]],L=S.B2/a,br=S.br||1;
+    return{a,b,c,C2,e:c/a,M,m,at,C:at(0,0),V1:at(-a,0),V2:at(a,0),B1:at(0,-b),B2:at(0,b),F1:at(-c,0),F2:at(c,0),
+      U:br*a*Math.cosh(S.t),W:b*Math.sinh(S.t),P:at(br*a*Math.cosh(S.t),b*Math.sinh(S.t)),L1:[at(-c,-L),at(-c,L)],L2:[at(c,-L),at(c,L)],
+      box:[at(a,b),at(-a,b),at(-a,-b),at(a,-b)]}},
+  eq(){const X=`\\dfrac{${term('x',S.h)}}{${n(S.vert?S.B2:S.A2)}}`,Y=`\\dfrac{${term('y',S.k)}}{${n(S.vert?S.A2:S.B2)}}`;return S.vert?`${Y}-${X}=1`:`${X}-${Y}=1`},
+  X(){const {h,k,vert}=S,C2=S.A2+S.B2;
+    const along=(sg,q)=>vert?pt(fmt(h),off(k,sg,q)):pt(off(h,sg,q),fmt(k)),across=(sg,q)=>vert?pt(off(h,sg,q),fmt(k)):pt(fmt(h),off(k,sg,q));
+    const sl=vert?ratio(S.A2,S.B2):ratio(S.B2,S.A2);
+    return{C:pt(fmt(h),fmt(k)),V1:along(-1,S.A2),V2:along(1,S.A2),B1:across(-1,S.B2),B2:across(1,S.B2),F1:along(-1,C2),F2:along(1,C2),ax:vert?'y':'x',
+      sl,asy:`${linT('y',k)} = ±${sl.includes('/')?`(${sl})`:sl}${linT('x',h)}`}},
+  info(k,p){const X=this.X(),at=root(S.A2),bt=root(S.B2),ct=root(p.C2),g=geoH(p.a,p.b);
+    const T={
+    C:['จุดศูนย์กลาง',`C${X.C} ได้จาก (h, k) ในสมการ เป็นจุดกึ่งกลางของจุดยอดทั้งสองและของโฟกัสทั้งสอง และเป็นจุดที่เส้นกำกับทั้งสองตัดกัน`,'--cC'],
+    V:['จุดยอด',`อยู่บนแกนตามขวาง ห่างจากศูนย์กลาง a = ${at} หน่วย: V₁${X.V1}, V₂${X.V2}<br>a² คือตัวหารใต้พจน์ที่เป็นบวก (${fmt(S.A2)} อยู่ใต้ ${X.ax}) ไม่จำเป็นต้องมากกว่า b²`,'--cV'],
+    F:['โฟกัส',`อยู่บนแกนตามขวาง ห่างศูนย์กลาง c โดย c² = a² + b² = ${fmt(S.A2)} + ${fmt(S.B2)} = ${fmt(p.C2)} จึงได้ c = ${ct}: F₁${X.F1}, F₂${X.F2}<br>ต่างจากวงรีที่ใช้ c² = a² − b² ในภาพสามมิติ โฟกัสคือจุดที่ทรงกลมแดนเดอลิน (กรวยบนลูกหนึ่ง กรวยล่างลูกหนึ่ง) แตะระนาบพอดี`,'--cF'],
+    trans:['แกนตามขวาง',`ส่วนของเส้นตรง V₁V₂ ยาว 2a = ${fmt(2*p.a)} หน่วย อยู่แนว${S.vert?'ตั้ง':'นอน'} เพราะพจน์ที่มี ${X.ax} เป็นพจน์บวก (ดูเครื่องหมาย ไม่ใช่ดูว่าตัวหารใดมากกว่า)`,'--cV'],
+    conj:['แกนสังยุค',`ส่วนของเส้นตรง B₁B₂ ยาว 2b = ${fmt(2*p.b)} หน่วย ตั้งฉากกับแกนตามขวางที่ศูนย์กลาง กราฟไม่ผ่าน B₁, B₂ แต่ใช้สร้างสี่เหลี่ยมมุมฉากขนาด 2a × 2b ซึ่งเส้นทแยงมุมคือเส้นกำกับ`,'--cB'],
+    asy:['เส้นกำกับ',`${X.asy}<br>ผ่านศูนย์กลาง ความชัน ±${S.vert?'a/b':'b/a'} กิ่งของกราฟเข้าใกล้เส้นทั้งสองมากขึ้นเรื่อย ๆ แต่ไม่ตัด`+(Math.abs(S.A2-S.B2)<1e-9?'<br>ตอนนี้ a = b เส้นกำกับทั้งสองตั้งฉากกัน จึงเป็น<b>ไฮเพอร์โบลามุมฉาก</b>':''),'--cG'],
+    LR:['ลาตัสเรกตัม',`คอร์ดที่ผ่านโฟกัสและตั้งฉากกับแกนตามขวาง ยาว 2b²/a = 2(${fmt(S.B2)})/${at} = ${fmt(2*S.B2/p.a)} หน่วย`,'--cL'],
+    e:['ความเยื้องศูนย์กลาง',`e = c/a = ${ct}/${at} ≈ ${p.e.toFixed(2)} ไฮเพอร์โบลามี e > 1 เสมอ ยิ่ง e มาก กิ่งยิ่งบานออก<br>ในภาพสามมิติ ระนาบทำมุมกับแกนกรวย ${g.betaDeg.toFixed(0)}° ซึ่งน้อยกว่าครึ่งมุมยอดกรวย (${(g.alpha*180/Math.PI).toFixed(0)}°) ระนาบจึงตัดกรวยทั้งสองข้าง (มุมยอดกรวยในภาพปรับตามค่า e เพื่อให้ได้ไฮเพอร์โบลารูปนี้พอดี)`,'--cE'],
+    diff:['ผลต่างระยะทางถึงโฟกัส',`ทุกจุด P บนไฮเพอร์โบลา |PF₁ − PF₂| = 2a = ${fmt(2*p.a)} เสมอ ลากจุด P ไปกิ่งใดก็ได้ แล้วกดปุ่ม "ทำไม |PF₁−PF₂| คงที่" ในภาพสามมิติ`,'--cP']};
+    return T[k]},
+  readout(p){const d1=dist(p.P,p.F1),d2=dist(p.P,p.F2);
+    return`P${P2(p.P)} · PF₁ = ${d1.toFixed(2)} · PF₂ = ${d2.toFixed(2)}<br>|PF₁ − PF₂| = ${Math.abs(d1-d2).toFixed(2)} = 2a`+
+      (G0.proof&&G0.dan?`<small>PF₁ = PG₁ และ PF₂ = PG₂ (เส้นสัมผัสทรงกลมจากจุดเดียวกันยาวเท่ากัน) G₁ กับ G₂ อยู่บนเส้นข้างกรวยเส้นเดียวกันซึ่งผ่านจุดยอดกรวย จึงได้ |PF₁ − PF₂| = G₁G₂ = ${fmt(2*p.a)} เท่ากันทุกแนว</small>`:'')},
+  cv(p){const X=this.X();return{C:X.C,V:'±'+root(S.A2),F:'c = '+root(p.C2),trans:fmt(2*p.a),conj:fmt(2*p.b),asy:'±'+(X.sl||'1'),LR:fmt(2*S.B2/p.a),e:p.e.toFixed(2),diff:fmt(2*p.a)}},
+  draw2(p,D){const X=this.X();return hyp2(p,D,{C:['C',X.C],V:['V',X.V1,X.V2],F:['F',X.F1,X.F2],B:['conj',X.B1,X.B2],cut:'e'})},
+  fit:p=>[p.V1,p.V2,p.B1,p.B2,p.F1,p.F2,p.at(p.a*1.9,p.b*1.6),p.at(-p.a*1.9,-p.b*1.6)],
+  focus(k,p){return{C:[p.C],V:[p.V1,p.V2],F:[p.F1,p.F2],trans:[p.V1,p.V2],conj:[p.B1,p.B2],asy:p.box,LR:[...p.L1,...p.L2],e:[p.F1,p.F2,...p.box],diff:[p.P,p.F1,p.F2]}[k]},
+  dragTo(k,x,y){const p=this.parts(),dx=x-S.h,dy=y-S.k,U=dx*p.M[0]+dy*p.M[1],W=dx*p.m[0]+dy*p.m[1];
+    S.br=U<0?-1:1;S.t=Math.max(-1.5,Math.min(1.5,Math.round(Math.asinh(W/p.b)*20)/20));update(false)},
+  geo(){return geoH(Math.sqrt(S.A2),Math.sqrt(S.B2))},
+  build3(g,H){const {a,b,c,at}=g;hyp3(g,H,'e',1.6);
+    H.pick('trans',H.seg(at(-a,0),at(a,0),'--cV'));H.pick('conj',H.seg(at(0,-b),at(0,b),'--cB'));
+    const L=b*b/a;H.pick('LR',H.seg(at(-c,-L),at(-c,L),'--cL'),H.seg(at(c,-L),at(c,L),'--cL'));
+    H.pick('C',H.dot(g.O,'--cC'));H.label('C',g.O,'--cC','C');
+    H.pick('V',H.dot(at(-a,0),'--cV'),H.dot(at(a,0),'--cV'));H.label('V₁',at(-a,0),'--cV','V');H.label('V₂',at(a,0),'--cV','V');
+    H.pick('F',H.dot(at(-c,0),'--cF',1.1),H.dot(at(c,0),'--cF',1.1));H.label('F₁',at(-c,0),'--cF','F');H.label('F₂',at(c,0),'--cF','F');
+    H.dandelin(g,2)},
+  moveP3(g,H){const p=this.parts();hypP3(g,H,p.U,p.W,'diff')},
+  pts3(g){return hypPts(g,1.6)},
+  focus3(k,g){const {a,b,c,at}=g,p=this.parts(),L=b*b/a,bx=[at(a,b),at(-a,-b)];
+    return{C:[g.O],V:[at(-a,0),at(a,0)],F:[at(-c,0),at(c,0)],trans:[at(-a,0),at(a,0)],conj:[at(0,-b),at(0,b)],asy:bx,LR:[at(-c,-L),at(c,L)],diff:[at(p.U,p.W),at(-c,0),at(c,0)]}[k]}
+},
+
+rect:{
+  name:'ไฮเพอร์โบลาแบบเอียง',h1:'ไฮเพอร์โบลาแบบเอียง: (x − h)(y − k) = m',
+  lede:'ไฮเพอร์โบลามุมฉาก (a = b) ที่หมุนไป 45° จนเส้นกำกับทั้งสองขนานกับแกน X และแกน Y สมการจึงเหลือเพียง (x − h)(y − k) = m ในภาพสามมิติเป็นรอยตัดแบบเดียวกับเรื่องที่แล้ว เพียงวางแกนตามขวางตามแนวเส้นทแยงมุม',
+  eqT:'สมการ (x − h)(y − k) = m',
+  sliders:()=>[sl('m','m',-20,20,1,()=>S.m,v=>S.m=v||(S.m>0?-1:1),()=>fmt(S.m),1),sH('h (ศูนย์กลาง x)'),sK('k (ศูนย์กลาง y)'),
+    sl('t','ตำแหน่งจุด P',-1.5,1.5,.05,()=>S.t,v=>S.t=v,()=>fmt(S.t),0)],
+  orient:null,proof:'ทำไม |PF₁−PF₂| คงที่',
+  ex:{1:['ตย.1 ใบงาน',{m:4,h:0,k:0,sel:'V'}],2:['ตย.2 ใบงาน',{m:-4,h:1,k:-2,sel:'V'}],
+    t1:{m:9,h:0,k:0,sel:'V'},t2:{m:-16,h:0,k:0,sel:'V'},t4:{m:4,h:2,k:1,sel:'V'},t6:{m:-9,h:3,k:-2,sel:'V'},
+    t11:{m:4,h:1,k:-2,sel:'G'},t12:{m:-4,h:-2,k:3,sel:'G'},t13:{m:-6,h:0,k:0,sel:'V'},t17:{m:12,h:0,k:0,t:0,br:1,sel:'area'},t20:{m:4,h:2,k:-1,sel:'trans'}},
+  comps:[['C','จุดศูนย์กลาง C','--cC','pt'],['asy','เส้นกำกับ x = h, y = k','--cG','ln'],['V','จุดยอด V₁, V₂','--cV','pt'],
+    ['trans','ระยะระหว่างจุดยอด','--cV','ln'],['F','โฟกัส F₁, F₂','--cF','pt'],['area','สี่เหลี่ยมพื้นที่ |m|','--cL','ln'],
+    ['G','รูปทั่วไป xy + Dx + Ey + F = 0','--cE','ln'],['diff','|PF₁ − PF₂| = 2a','--cP','ln'],['cut','การตัดกรวย','--cE','ln']],
+  parts(){const mv=S.m,q=Math.abs(mv),r=Math.sqrt(q),a=Math.sqrt(2*q),c=2*r,s2=Math.SQRT1_2,M=mv>0?[s2,s2]:[s2,-s2],m=mv>0?[-s2,s2]:[s2,s2];
+    const at=(u,v)=>[S.h+u*M[0]+v*m[0],S.k+u*M[1]+v*m[1]],br=S.br||1,X=br*r*Math.exp(S.t),Y=mv/X;
+    const P=[S.h+X,S.k+Y],U=X*M[0]+Y*M[1],W=X*m[0]+Y*m[1];
+    return{mv,q,r,a,b:a,c,M,m,at,C:[S.h,S.k],V1:at(-a,0),V2:at(a,0),F1:at(-c,0),F2:at(c,0),P,X,Y,U,W,
+      Kx:[P[0],S.k],Ky:[S.h,P[1]],box:[at(a,a),at(-a,a),at(-a,-a),at(a,-a)]}},
+  eq(){return`${lin('x',S.h)}${lin('y',S.k)}=${n(S.m)}`},
+  X(){const {h,k,m}=S,q=Math.abs(m),sy=m>0?1:-1;
+    return{C:pt(fmt(h),fmt(k)),V1:pt(off(h,-1,q),off(k,-sy,q)),V2:pt(off(h,1,q),off(k,sy,q)),F1:pt(off(h,-1,2*q),off(k,-sy,2*q)),F2:pt(off(h,1,2*q),off(k,sy,2*q)),
+      d:rootS(8*q),r:rootS(q)}},
+  gen(tex){const {h,k,m}=S;return poly([[1,'xy'],[-k,'x'],[-h,'y'],[h*k-m,'']],tex)},
+  info(k,p){const X=this.X(),{h}=S,kk=S.k,m=S.m,q=Math.abs(m),org=h===0&&kk===0,g=geoH(p.a,p.a);
+    const T={
+    C:['จุดศูนย์กลาง',`C${X.C} อ่านจาก (x − h)(y − k) = m`+(org?' สมการอยู่ในรูป xy = m ศูนย์กลางจึงเป็นจุดกำเนิด':' ถ้าเลื่อนกราฟ xy = m ไปให้ศูนย์กลางอยู่ที่ (h, k) จะได้สมการนี้'),'--cC'],
+    asy:['เส้นกำกับ',`x = ${fmt(h)} และ y = ${fmt(kk)}`+(org?' คือแกน Y และแกน X':'')+` เส้นกำกับทั้งสองตั้งฉากกัน จึงเป็นไฮเพอร์โบลามุมฉาก กราฟเข้าใกล้เส้นทั้งสองแต่ไม่ตัด`,'--cG'],
+    V:['จุดยอด',`m = ${fmt(m)} ${m>0?'> 0 กราฟอยู่ในจตุภาคที่ 1 และ 3':'< 0 กราฟอยู่ในจตุภาคที่ 2 และ 4'}${org?'':' (นับจตุภาครอบศูนย์กลาง)'}<br>√|m| = ${X.r} `+
+      (org?`จุดยอด V₁${X.V1}, V₂${X.V2}`:`จุดยอดของ xy = ${fmt(m)} คือ `+(m>0?`(${X.r}, ${X.r}) และ (−${X.r}, −${X.r})`:`(−${X.r}, ${X.r}) และ (${X.r}, −${X.r})`)+` บวก (h, k) = ${X.C} ได้ V₁${X.V1}, V₂${X.V2}`),'--cV'],
+    trans:['ระยะระหว่างจุดยอด',`จุดยอดทั้งสองอยู่บนเส้นทแยง ${linT('y',kk)} = ${m>0?'':'−'}${linT('x',h)} ห่างกัน V₁V₂ = √((2√|m|)² + (2√|m|)²) = √(8|m|) = √${fmt(8*q)} = ${X.d} หน่วย เท่ากับ 2a ของไฮเพอร์โบลามุมฉาก (a = b = √(2|m|))`,'--cV'],
+    F:['โฟกัส',`ไฮเพอร์โบลามุมฉาก a = b = √(2|m|) จึงได้ c = √(a² + b²) = 2√|m| = ${rootS(4*q)} โฟกัสอยู่บนเส้นทแยงเดียวกับจุดยอด ห่างศูนย์กลาง c: F₁${X.F1}, F₂${X.F2} (ส่วนเสริม ใบงานไม่ได้ถาม)`,'--cF'],
+    area:['สี่เหลี่ยมใต้กราฟ',`ลากเส้นจาก P ไปตั้งฉากกับเส้นกำกับทั้งสอง ได้สี่เหลี่ยมมุมฉากกว้าง |x − h| = ${Math.abs(p.X).toFixed(2)} สูง |y − k| = ${Math.abs(p.Y).toFixed(2)} พื้นที่ = |m| = ${fmt(q)} เสมอ ไม่ว่า P อยู่ตรงไหน (ลากจุด P ดู)`,'--cL'],
+    G:['รูปทั่วไป',`กระจาย (x − h)(y − k) = m ได้ ${this.gen()}<br>ย้อนกลับ: xy + Dx + Ey + F = 0 จัดเป็น (x + E)(y + D) = DE − F`,'--cE'],
+    diff:['ผลต่างระยะทางถึงโฟกัส',`เหมือนไฮเพอร์โบลาทั่วไป |PF₁ − PF₂| = 2a = ${X.d} เสมอ ลองลากจุด P ดู`,'--cP'],
+    cut:['การตัดกรวย',`เป็นรอยตัดแบบเดียวกับไฮเพอร์โบลาที่มี a = b (e = √2) ระนาบทำมุมกับแกนกรวย ${g.betaDeg.toFixed(0)}° น้อยกว่าครึ่งมุมยอดกรวย ${(g.alpha*180/Math.PI).toFixed(0)}° จึงตัดกรวยทั้งสองข้าง บนระนาบพิกัดเพียงหมุนแกนตามขวางไป 45° ให้เส้นกำกับขนานแกน X และแกน Y`,'--cE']};
+    return T[k]},
+  readout(p){const d1=dist(p.P,p.F1),d2=dist(p.P,p.F2);
+    return`P${P2(p.P)} · (x − h)(y − k) = ${p.X<0?`(${fmt(p.X)})`:fmt(p.X)} × ${p.Y<0?`(${fmt(p.Y)})`:fmt(p.Y)} = ${fmt(p.X*p.Y)}<br>|PF₁ − PF₂| = ${Math.abs(d1-d2).toFixed(2)} = 2a`+
+      (G0.proof&&G0.dan?`<small>PF₁ = PG₁ และ PF₂ = PG₂ (เส้นสัมผัสทรงกลมจากจุดเดียวกันยาวเท่ากัน) จึงได้ |PF₁ − PF₂| = G₁G₂ = 2a</small>`:'')},
+  cv(p){const X=this.X();return{C:X.C,asy:'',V:'',trans:X.d,F:'c = '+rootS(4*p.q),area:fmt(p.q),G:'',diff:X.d,cut:'e = √2'}},
+  draw2(p,D){const X=this.X(),far=D.W*4,{C}=p;
+    let g=D.ln([C[0]-far,C[1]],[C[0]+far,C[1]],'--cG',2.5,'asy',true)+D.ln([C[0],C[1]-far],[C[0],C[1]+far],'--cG',2.5,'asy',true);
+    g+=`<polygon points="${[C,p.Kx,p.P,p.Ky].map(q=>D.toS(q).join(',')).join(' ')}" data-k="area" fill="color-mix(in srgb,var(--cL) ${S.sel==='area'?26:12}%,transparent)" stroke="var(--cL)" stroke-width="${S.sel==='area'?3:1.5}"/>`;
+    g+=D.ln(p.at(-far,0),p.at(far,0),'--cB',1.2,'trans',true)+D.ln(p.V1,p.V2,'--cV',2.5,'trans');
+    const span=Math.max(D.W,D.H)*1.5+dist(C,[D.cx,D.cy]),Tm=Math.log(span/p.r)+.5;
+    for(const s of[1,-1])g+=D.path(t=>{const x=s*p.r*Math.exp(t);return[S.h+x,S.k+S.m/x]},-Tm,Tm,300,'cut','--cE',false);
+    g+=D.ln(p.P,p.F1,'--cP',2,'diff',true)+D.ln(p.P,p.F2,'--cP',2,'diff',true);
+    const near=D.near([C[0],C[1]-far],[C[0],C[1]+far]);g+=D.text(near,'--cG',`x = ${fmt(S.h)}`,[1,0]);
+    const nh=D.near([C[0]-far,C[1]],[C[0]+far,C[1]]);g+=D.text(nh,'--cG',`y = ${fmt(S.k)}`,[0,-1]);
+    const o=S.m>0?1:-1;
+    g+=D.dot(C,'--cC','C','C',X.C,[-.7,-o*.7]);
+    g+=D.dot(p.V1,'--cV','V','V₁',X.V1,[-1,-o*.6])+D.dot(p.V2,'--cV','V','V₂',X.V2,[1,o*.6]);
+    g+=D.dot(p.F1,'--cF','F','F₁',X.F1,[.8,-o*.8])+D.dot(p.F2,'--cF','F','F₂',X.F2,[-.8,o*.8]);
+    return g+D.P(p.P)},
+  fit:p=>[p.V1,p.V2,p.F1,p.F2,p.at(0,p.a*1.5),p.at(0,-p.a*1.5)],
+  focus(k,p){return{C:[p.C,p.V1,p.V2],asy:[p.C,p.V1,p.V2],V:[p.V1,p.V2],trans:[p.V1,p.V2],F:[p.F1,p.F2],area:[p.C,p.P],diff:[p.P,p.F1,p.F2]}[k]},
+  dragTo(k,x,y){const dx=x-S.h;if(Math.abs(dx)<1e-6)return;const r=Math.sqrt(Math.abs(S.m));
+    S.br=dx<0?-1:1;S.t=Math.max(-1.5,Math.min(1.5,Math.round(Math.log(Math.abs(dx)/r)*20)/20));update(false)},
+  geo(){const a=Math.sqrt(2*Math.abs(S.m));return geoH(a,a)},
+  build3(g,H){const {a,c,at}=g;hyp3(g,H,'cut',1.6);
+    const Wd=a*Math.sinh(1.6)*1.1;
+    H.pick('asy',H.seg(at(-Wd,-Wd),at(Wd,Wd),'--cG',.8),H.seg(at(-Wd,Wd),at(Wd,-Wd),'--cG',.8));
+    H.pick('trans',H.seg(at(-a,0),at(a,0),'--cV'));
+    H.pick('C',H.dot(g.O,'--cC'));H.label('C',g.O,'--cC','C');
+    H.pick('V',H.dot(at(-a,0),'--cV'),H.dot(at(a,0),'--cV'));H.label('V₁',at(-a,0),'--cV','V');H.label('V₂',at(a,0),'--cV','V');
+    H.pick('F',H.dot(at(-c,0),'--cF',1.1),H.dot(at(c,0),'--cF',1.1));H.label('F₁',at(-c,0),'--cF','F');H.label('F₂',at(c,0),'--cF','F');
+    H.dandelin(g,2)},
+  moveP3(g,H){const p=this.parts(),pr=q=>{const d=[q[0]-S.h,q[1]-S.k];return g.at(d[0]*p.M[0]+d[1]*p.M[1],d[0]*p.m[0]+d[1]*p.m[1])};
+    hypP3(g,H,p.U,p.W,'diff');const Q=pr(p.P),w=S.sel==='area'?1.3:.7;
+    H.pick('area',H.seg(Q,pr(p.Kx),'--cL',w),H.seg(Q,pr(p.Ky),'--cL',w),H.seg(g.O,pr(p.Kx),'--cL',w),H.seg(g.O,pr(p.Ky),'--cL',w))},
+  pts3(g){return hypPts(g,1.6)},
+  focus3(k,g){const {a,c,at}=g,p=this.parts();
+    return{C:[g.O,at(-a,0),at(a,0)],asy:[at(-a,-a),at(a,a)],V:[at(-a,0),at(a,0)],trans:[at(-a,0),at(a,0)],F:[at(-c,0),at(c,0)],area:[g.O,at(p.U,p.W)],diff:[at(p.U,p.W),at(-c,0),at(c,0)]}[k]}
+},
+
+general:(()=>{
+  const cf=a=>a===1?'':a===-1?'−':fmt(a);
+  const fr=x=>{for(let d=1;d<=12;d++)if(isInt(x*d))return d===1?fmt(x):`${fmt(x*d)}/${d}`;return fmt(x)},frD=x=>{const t=fr(x);return t.includes('/')?`(${t})`:t};
+  const pm=v=>Math.abs(v)<1e-9?'':v<0?` − ${fmt(-v)}`:` + ${fmt(v)}`;
+  const sqT=(v,c)=>Math.abs(c)<1e-9?`${v}²`:`(${v} ${c>0?'−':'+'} ${fmt(Math.abs(c))})²`;
+  const grp=(A,v,b)=>Math.abs(b)<1e-9?`${cf(A)}${v}²`:`${cf(A)}(${v}²${pm(b)}${v})`;
+  const NAME={circle:'วงกลม',ellipse:'วงรี',parabola:'พาราโบลา',hyperbola:'ไฮเพอร์โบลา',point:'จุดเดียว',none:'ไม่มีกราฟ',cross:'เส้นตรงสองเส้นตัดกัน',
+    par2:'เส้นตรงสองเส้นขนานกัน',line1:'เส้นตรงเส้นเดียว',line:'เส้นตรง',all:'ทุกจุดบนระนาบ'};
+  const L=(Q,d)=>{const l=Math.hypot(d[0],d[1]);return[Q,[d[0]/l,d[1]/l]]};
+  /* classify Ax²+By²+Cx+Dy+E=0 and complete the square; every case returns what the 2D and 3D views draw */
+  function an(){const {A,B,C,D,E}=S,q={steps:[],F:[],V:[],lines:[],aux:[]};
+    q.base=!A&&!B?'line':!A||!B?'parabola':A===B?'circle':A*B>0?'ellipse':'hyperbola';
+    if(!A&&!B){
+      if(!C&&!D){q.t=E?'none':'all';q.steps.push(E?`เหลือ ${fmt(E)} = 0 ซึ่งเป็นเท็จเสมอ`:'เหลือ 0 = 0 จริงทุกจุด');q.C=null;return fin(q)}
+      q.t='line';q.C=D?[0,-E/D]:[-E/C,0];q.lines.push(L(q.C,[D||0,-C]));
+      q.steps.push(`ไม่มีพจน์กำลังสอง เหลือ ${poly([[C,'x'],[D,'y'],[E,'']])}`,D?`y = ${fmt(-C/D)}x${pm(-E/D)}`:`x = ${fmt(-E/C)}`);return fin(q)}
+    if(A&&B){const h=-C/(2*A),k=-D/(2*B),R=-E+A*h*h+B*k*k;q.h=h;q.k=k;q.C=[h,k];
+      q.steps.push(`จัดกลุ่ม x กับ y: ${grp(A,'x',C/A)}${B<0?' − ':' + '}${grp(Math.abs(B),'y',D/B)} = ${fmt(-E)}`);
+      if(C||D)q.steps.push(`เติมกำลังสองสมบูรณ์: ${cf(A)}${sqT('x',h)}${B<0?' − ':' + '}${cf(Math.abs(B))}${sqT('y',k)} = ${fmt(-E)}${pm(A*h*h)}${pm(B*k*k)} = ${fmt(R)}`);
+      if(Math.abs(R)<1e-9){
+        if(A*B>0){q.t='point';q.steps.push(`ขวามือเป็น 0 ผลบวกกำลังสองที่มีเครื่องหมายเดียวกันเป็น 0 ได้เมื่อ x = ${fmt(h)}, y = ${fmt(k)} เท่านั้น ได้จุดเดียว ${P2(q.C)}`);return fin(q)}
+        q.t='cross';const s=Math.sqrt(-A/B);q.lines.push(L(q.C,[1,s]),L(q.C,[1,-s]));
+        q.steps.push(`ขวามือเป็น 0 แยกตัวประกอบได้ ${linT('y',k)} = ±${fmt(s)}${linT('x',h)} เป็นเส้นตรงสองเส้นตัดกันที่ ${P2(q.C)}`);return fin(q)}
+      const dx=R/A,dy=R/B;
+      if(A*B>0){if(dx<0){q.t='none';q.steps.push(`ซ้ายมือ${A>0?'ไม่เป็นลบ':'ไม่เป็นบวก'}เสมอ แต่ขวามือเป็น ${fmt(R)} จึงไม่มีจุดใดทำให้สมการเป็นจริง`);return fin(q)}
+        if(A===B){q.t='circle';q.r2=dx;q.ax=q.ay=Math.sqrt(dx);q.std=`${sqT('x',h)} + ${sqT('y',k)} = ${fr(dx)}`;q.steps.push(`${A===1?'ได้':`หารด้วย ${fmt(A)}:`} ${q.std} วงกลมรัศมี ${rootS(dx)}`);return fin(q)}
+        q.t='ellipse';q.ax=Math.sqrt(dx);q.ay=Math.sqrt(dy);q.std=`${sqT('x',h)}/${frD(dx)} + ${sqT('y',k)}/${frD(dy)} = 1`;
+        q.steps.push(`หารด้วย ${fmt(R)}: ${q.std}`);
+        const a=Math.max(q.ax,q.ay),b=Math.min(q.ax,q.ay),c=Math.sqrt(a*a-b*b),M=q.ax>=q.ay?[1,0]:[0,1];q.a=a;q.b=b;q.c=c;q.M=M;q.m=[M[1],M[0]];
+        q.V=[[h-a*M[0],k-a*M[1]],[h+a*M[0],k+a*M[1]]];q.F=[[h-c*M[0],k-c*M[1]],[h+c*M[0],k+c*M[1]]];
+        q.steps.push(`แกนเอกแนว${M[0]?'นอน':'ตั้ง'} a² = ${fr(a*a)}, b² = ${fr(b*b)}, c² = a² − b² = ${fr(c*c)}`);return fin(q)}
+      q.t='hyperbola';const hz=dx>0,a2=hz?dx:dy,b2=hz?-dy:-dx,a=Math.sqrt(a2),b=Math.sqrt(b2),c=Math.sqrt(a2+b2),M=hz?[1,0]:[0,1],m=hz?[0,1]:[1,0];
+      Object.assign(q,{a,b,c,M,m,at:(u,v)=>[h+u*M[0]+v*m[0],k+u*M[1]+v*m[1]]});
+      q.std=hz?`${sqT('x',h)}/${frD(a2)} − ${sqT('y',k)}/${frD(b2)} = 1`:`${sqT('y',k)}/${frD(a2)} − ${sqT('x',h)}/${frD(b2)} = 1`;
+      q.steps.push(`หารด้วย ${fmt(R)}: ${q.std}`,`แกนตามขวางแนว${hz?'นอน':'ตั้ง'} a² = ${fr(a2)}, b² = ${fr(b2)}, c² = a² + b² = ${fr(a2+b2)}`);
+      q.V=[q.at(-a,0),q.at(a,0)];q.F=[q.at(-c,0),q.at(c,0)];
+      const sl=hz?ratio(b2,a2):ratio(a2,b2);q.asy=`${linT('y',k)} = ±${sl.includes('/')?`(${sl})`:sl}${linT('x',h)}`;
+      q.aux.push(L(q.C,[a*M[0]+b*m[0],a*M[1]+b*m[1]]),L(q.C,[a*M[0]-b*m[0],a*M[1]-b*m[1]]));return fin(q)}
+    /* exactly one squared term */
+    const X=!!A,Q=X?A:B,u=X?'x':'y',w=X?'y':'x',Lc=X?C:D,Wc=X?D:C,hh=-Lc/(2*Q),R=Q*hh*hh-E;
+    q.steps.push(`มีแต่ ${u}² จัดกลุ่ม ${u}: ${grp(Q,u,Lc/Q)} = ${poly([[-Wc,w],[-E,'']]).replace(' = 0','')}`);
+    if(Wc){const kk=R/Wc,fc=-Wc/Q,c=Math.abs(fc)/4;
+      const dir=X?(fc>0?[0,1]:[0,-1]):(fc>0?[1,0]:[-1,0]),Vx=X?[hh,kk]:[kk,hh],mm=[dir[1],-dir[0]];
+      q.t='parabola';q.C=Vx;q.h=Vx[0];q.k=Vx[1];q.c=c;q.M=dir;q.m=mm;q.at=(s,v)=>[Vx[0]+s*dir[0]+v*mm[0],Vx[1]+s*dir[1]+v*mm[1]];
+      q.F=[q.at(c,0)];q.aux.push(L(q.at(-c,0),mm));
+      q.std=`${sqT(u,hh)} = ${cf(fc)}${linT(w,kk,1)}`;
+      q.steps.push(`เติมกำลังสองสมบูรณ์: ${cf(Q)}${sqT(u,hh)} = ${cf(-Wc)}${w}${pm(R)}`,`จัดรูป: ${q.std}`,
+        `4c = ${fr(fc)} ได้ c = ${fr(c)} ${X?(fc>0?'หงาย':'คว่ำ'):(fc>0?'ตะแคงขวา':'ตะแคงซ้าย')}`);
+      q.dirx=`${w} = ${fmt(X?Vx[1]-c*dir[1]:Vx[0]-c*dir[0])}`;return fin(q)}
+    const r2=R/Q;q.steps.push(`ไม่มีพจน์ ${w} เหลือ ${sqT(u,hh)} = ${fmt(r2)}`);
+    if(r2<-1e-9){q.t='none';q.C=null;q.steps.push('กำลังสองเป็นลบไม่ได้ จึงไม่มีกราฟ');return fin(q)}
+    if(Math.abs(r2)<1e-9){q.t='line1';q.C=X?[hh,0]:[0,hh];q.lines.push(L(q.C,X?[0,1]:[1,0]));q.steps.push(`ได้ ${u} = ${fmt(hh)} เส้นตรงเส้นเดียว`);return fin(q)}
+    const s=Math.sqrt(r2);q.t='par2';q.C=X?[hh,0]:[0,hh];q.lines.push(L(X?[hh-s,0]:[0,hh-s],X?[0,1]:[1,0]),L(X?[hh+s,0]:[0,hh+s],X?[0,1]:[1,0]));
+    q.steps.push(`ได้ ${u} = ${fmt(hh-s)} หรือ ${u} = ${fmt(hh+s)} เส้นตรงสองเส้นขนานกัน`);return fin(q)}
+  function fin(q){q.name=NAME[q.t];const C=q.C||[0,0],a=q.a||q.ax||q.c*3||Math.max(2,Math.hypot(C[0],C[1])*.3);
+    q.sc=Math.max(1.5,(q.t==='circle'?q.ax:a)||2);
+    q.fit=q.t==='circle'?[[C[0]-q.ax,C[1]-q.ax],[C[0]+q.ax,C[1]+q.ax]]:q.t==='ellipse'?[[C[0]-q.ax,C[1]-q.ay],[C[0]+q.ax,C[1]+q.ay]]:
+      q.t==='hyperbola'?[...q.V,...q.F,q.at(q.a*1.9,q.b*1.6),q.at(-q.a*1.9,-q.b*1.6)]:
+      q.t==='parabola'?[q.C,q.at(-q.c*1.2,0),q.at(q.c*3.2,-3.6*q.c),q.at(q.c*3.2,3.6*q.c)]:
+      q.t==='point'?[[C[0]-3,C[1]-3],[C[0]+3,C[1]+3]]:q.lines.length?[[C[0]-5,C[1]-5],[C[0]+5,C[1]+5],[0,0]]:[[-6,-6],[6,6]];
+    return q}
+  const RULE={line:'A = 0 และ B = 0 → เส้นตรง',parabola:'A = 0 หรือ B = 0 อย่างใดอย่างหนึ่ง → พาราโบลา',circle:'A = B → วงกลม',ellipse:'A ≠ B แต่เครื่องหมายเหมือนกัน → วงรี',hyperbola:'A, B เครื่องหมายต่างกัน → ไฮเพอร์โบลา'};
+  const CUT={circle:'ระนาบตั้งฉากกับแกนกรวย ได้วงกลม',ellipse:'ระนาบเอียงแต่ยังไม่ชันเท่าเส้นข้างกรวย ตัดกรวยข้างเดียวเป็นวงปิด ได้วงรี',
+    parabola:'ระนาบขนานกับเส้นข้างกรวยเส้นหนึ่ง รอยตัดไม่ปิด ได้พาราโบลา',hyperbola:'ระนาบชันกว่าเส้นข้างกรวย ตัดทั้งกรวยบนและกรวยล่าง ได้ไฮเพอร์โบลาสองกิ่ง',
+    point:'ระนาบตั้งฉากกับแกนและผ่านจุดยอดกรวยพอดี รอยตัดเหลือจุดเดียว (วงกลมรัศมีศูนย์) เรียกว่าภาคตัดกรวยลดรูป',
+    cross:'ระนาบชันและผ่านจุดยอดกรวย รอยตัดเป็นเส้นข้างกรวยสองเส้นตัดกันที่จุดยอด (ไฮเพอร์โบลาลดรูป)',
+    line1:'ระนาบสัมผัสกรวยตามเส้นข้างกรวยเส้นเดียว (พาราโบลาลดรูป)',
+    par2:'เส้นตรงสองเส้นขนานกันไม่ได้เกิดจากการตัดกรวยคู่ (เกิดจากตัดทรงกระบอก ซึ่งเหมือนกรวยที่จุดยอดอยู่ไกลมาก)',
+    none:'ไม่มีจุดใดบนระนาบพิกัดทำให้สมการเป็นจริง จึงไม่มีรอยตัดให้ดู',all:'สมการเป็นจริงทุกจุด ไม่ใช่ภาคตัดกรวย',line:'สมการกำลังหนึ่งเป็นเส้นตรง ระนาบที่สัมผัสกรวยตามเส้นข้างกรวยให้เส้นตรงได้'};
+  return{
+  name:'รูปทั่วไปของภาคตัดกรวย',h1:'รูปทั่วไป: Ax² + By² + Cx + Dy + E = 0',
+  lede:'ปรับสัมประสิทธิ์ A, B, C, D, E แล้วดูว่ากราฟเป็นภาคตัดกรวยชนิดใด เริ่มจากดูเครื่องหมายของ A กับ B แล้วจัดกำลังสองสมบูรณ์เพื่อยืนยัน บางครั้งได้จุดเดียว เส้นตรง หรือไม่มีกราฟเลย ภาพสามมิติแสดงตำแหน่งระนาบที่ตัดกรวยให้ได้ชนิดนั้น',
+  eqT:'สมการรูปทั่วไป',noDan:false,proof:null,orient:null,drags:[],refit:true,
+  sliders:()=>[['A','A (สัมประสิทธิ์ x²)',-25,25],['B','B (สัมประสิทธิ์ y²)',-25,25],['C','C (สัมประสิทธิ์ x)',-20,20],['D','D (สัมประสิทธิ์ y)',-20,20],['E','E (ค่าคงตัว)',-60,60]]
+    .map(([id,lab,lo,hi])=>sl(id,lab,lo,hi,1,()=>S[id],v=>S[id]=v,()=>fmt(S[id]),1)),
+  ex:{1:['ตย.1 ใบงาน',{A:2,B:-3,C:8,D:6,E:-1,sel:'std'}],2:['ตย.2 ใบงาน',{A:1,B:0,C:0,D:-4,E:0,sel:'std'}],
+    3:['จุดเดียว',{A:1,B:1,C:-6,D:8,E:25,sel:'std'}],4:['ไม่มีกราฟ',{A:1,B:1,C:0,D:0,E:4,sel:'std'}],5:['เส้นตัดกัน',{A:1,B:-1,C:0,D:0,E:0,sel:'cut'}],
+    t3:{A:1,B:-1,C:0,D:0,E:-4,sel:'type'},t4:{A:1,B:0,C:-2,D:-1,E:3,sel:'std'},t5:{A:1,B:1,C:4,D:-6,E:-3,sel:'std'},t7:{A:0,B:1,C:-4,D:2,E:9,sel:'std'},
+    t9:{A:-1,B:-1,C:2,D:0,E:0,sel:'std'},t10:{A:1,B:-3,C:-2,D:0,E:-3,sel:'std'},t11:{A:4,B:1,C:-8,D:6,E:9,sel:'C'},t12:{A:1,B:-4,C:-2,D:-16,E:-19,sel:'aux'},
+    t13:{A:0,B:1,C:-8,D:-6,E:1,sel:'F'},t14:{A:1,B:1,C:-6,D:8,E:25,sel:'std'},t15:{A:2,B:2,C:-4,D:8,E:10,sel:'std'},
+    t16:{A:1,B:1,C:-8,D:0,E:12,sel:'std'},t17:{A:1,B:0,C:0,D:-8,E:0,sel:'F'},t18:{A:16,B:25,C:0,D:0,E:-400,sel:'F'},t19:{A:16,B:-9,C:0,D:0,E:-144,sel:'F'},t20:{A:1,B:2,C:0,D:0,E:-4,sel:'std'}},
+  comps:[['type','ชนิดของกราฟ','--cE','ln'],['std','จัดกำลังสองสมบูรณ์','--cV','ln'],['C','ศูนย์กลาง / จุดยอด','--cC','pt'],
+    ['F','โฟกัส','--cF','pt'],['aux','เส้นกำกับ / ไดเรกตริกซ์','--cG','ln'],['cut','การตัดกรวย','--cE','ln']],
+  parts(){const q=an();return{q,sc:q.sc,M:q.M,m:q.m}},
+  eq(){return poly([[S.A,'x^2'],[S.B,'y^2'],[S.C,'x'],[S.D,'y'],[S.E,'']],true)},
+  info(k,p){const q=p.q,warn=q.base!==q.t;
+    return{
+    type:['ชนิดของกราฟ',`A = ${fmt(S.A)}, B = ${fmt(S.B)}: ${RULE[q.base]}<br>`+(warn?`<b>แต่</b>จัดกำลังสองสมบูรณ์แล้วได้ <b>${q.name}</b> เงื่อนไข A, B เป็นเพียงการดูเบื้องต้น ต้องจัดรูปเพื่อยืนยันเสมอ`:`จัดกำลังสองสมบูรณ์แล้วยืนยันได้ว่าเป็น<b>${q.name}</b>`),'--cE'],
+    std:['จัดกำลังสองสมบูรณ์',q.steps.join('<br>'),'--cV'],
+    C:q.t==='parabola'?['จุดยอด',`V${P2(q.C)} ได้จากรูปมาตรฐาน ${q.std}`,'--cC']:
+      ['circle','ellipse','hyperbola','point','cross'].includes(q.t)?['ศูนย์กลาง',`${q.t==='point'?'กราฟคือจุด':'ศูนย์กลาง'} ${P2(q.C)}`+(q.V.length?` · จุดยอด ${q.V.map(P2).join(', ')}`:'')+(q.t==='circle'?` · รัศมี ${root(q.r2)}`:''),'--cC']:
+      ['ศูนย์กลาง / จุดยอด',`${q.name}ไม่มีศูนย์กลางหรือจุดยอดให้หา`,'--cC'],
+    F:['โฟกัส',q.F.length?`${q.F.map(P2).join(' และ ')}`+(q.t==='parabola'?` ห่างจุดยอด c = ${fmt(q.c)}`:q.t==='ellipse'?` ห่างศูนย์กลาง c = √(a² − b²) = ${q.c.toFixed(2)}`:` ห่างศูนย์กลาง c = √(a² + b²) = ${q.c.toFixed(2)}`):
+      q.t==='circle'?'วงกลมมีโฟกัสทั้งสองรวมกันที่ศูนย์กลาง':`${q.name}ไม่มีโฟกัส`,'--cF'],
+    aux:['เส้นกำกับ / ไดเรกตริกซ์',q.t==='hyperbola'?`เส้นกำกับ ${q.asy}`:q.t==='parabola'?`ไดเรกตริกซ์ ${q.dirx}`:'มีเฉพาะไฮเพอร์โบลา (เส้นกำกับ) และพาราโบลา (ไดเรกตริกซ์)','--cG'],
+    cut:['การตัดกรวย',CUT[q.t],'--cE']}[k]},
+  readout(p){const q=p.q;return`ชนิด: ${q.name}`+(q.std?`<br>${q.std}`:'')+(q.base!==q.t?`<small>เงื่อนไข A, B บอกว่าเป็น${NAME[q.base]} แต่จัดรูปแล้วได้${q.name}</small>`:'')},
+  cv(p){const q=p.q;return{type:q.name,std:'',C:q.C&&q.t!=='line'&&q.t!=='par2'&&q.t!=='line1'?P2(q.C):'',F:q.F.length?String(q.F.length)+' จุด':'',aux:'',cut:''}},
+  draw2(p,D){const q=p.q,span=Math.max(D.W,D.H)*1.5+Math.hypot(D.cx,D.cy)+5,far=span;let g='';
+    for(const [Q,d] of q.lines)g+=D.ln([Q[0]-far*d[0],Q[1]-far*d[1]],[Q[0]+far*d[0],Q[1]+far*d[1]],'--cE',3.5,'cut');
+    for(const [Q,d] of q.aux)g+=D.ln([Q[0]-far*d[0],Q[1]-far*d[1]],[Q[0]+far*d[0],Q[1]+far*d[1]],'--cG',2,'aux',true);
+    if(q.t==='circle'||q.t==='ellipse')g+=D.path(t=>[q.h+q.ax*Math.cos(t),q.k+q.ay*Math.sin(t)],0,2*Math.PI,180,'cut','--cE',true);
+    if(q.t==='hyperbola'){const Tm=Math.acosh(Math.max(2,(span+dist(q.C,[D.cx,D.cy]))/Math.min(q.a,q.b)));
+      for(const s of[1,-1])g+=D.path(t=>q.at(s*q.a*Math.cosh(t),q.b*Math.sinh(t)),-Tm,Tm,320,'cut','--cE',false)}
+    if(q.t==='parabola'){const sm=Math.sqrt((span+dist(q.C,[D.cx,D.cy]))/q.c)+.5;g+=D.path(s=>q.at(q.c*s*s,2*q.c*s),-sm,sm,260,'cut','--cE',false);
+      const near=D.near(q.at(-q.c,-far),q.at(-q.c,far)),sd=(D.cx-near[0])*q.M[0]+(D.cy-near[1])*q.M[1]>0?1:-1;g+=D.text(near,'--cG',`ไดเรกตริกซ์ ${q.dirx}`,[sd*q.M[0],sd*q.M[1]])}
+    q.V.forEach((v,i)=>g+=D.dot(v,'--cV','C',`V${'₁₂'[i]}`,P2(v),D.dir(0,-1),5));
+    q.F.forEach((f,i)=>g+=D.dot(f,'--cF','F',q.F.length>1?`F${'₁₂'[i]}`:'F',P2(f),D.dir(0,1)));
+    if(q.C&&!['line','line1','par2'].includes(q.t))g+=D.dot(q.C,q.t==='point'?'--cE':'--cC','C',q.t==='parabola'?'V':q.t==='point'?'จุด':'C',P2(q.C),[.7,.9],q.t==='point'?8:6);
+    if(q.t==='none'||q.t==='all'){const [X,Y]=D.toS([D.cx,D.cy]);g+=`<text x="${X}" y="${Y}" text-anchor="middle" font-size="22" font-family="Mitr" fill="var(--cF)" paint-order="stroke" stroke="var(--pane)" stroke-width="5">${q.t==='none'?'ไม่มีกราฟ':'ทุกจุดบนระนาบ'}</text>`}
+    return g},
+  fit:p=>p.q.fit,
+  focus(k,p){const q=p.q;return{C:q.C?[q.C,...q.V]:null,F:q.F.length?[...q.F,q.C]:null,aux:q.aux.length?q.fit:null,cut:q.fit}[k]},
+  geo(){const q=an(),V3=(x,y,z)=>new THREE.Vector3(x,y,z),flat=(u,w,nn,o)=>({q,kind:'flat',u,w,n:nn,O:o,P0:o,size:3,sph:[],at:(U,W)=>o.clone().addScaledVector(u,U).addScaledVector(w,W)});
+    if(q.t==='circle')return{...geoE(q.ax,q.ax),q,kind:'E'};
+    if(q.t==='ellipse')return{...geoE(q.a,q.b),q,kind:'E'};
+    if(q.t==='parabola')return{...geoP(q.c),q,kind:'P'};
+    if(q.t==='hyperbola')return{...geoH(q.a,q.b),q,kind:'H'};
+    if(q.t==='point')return flat(V3(1,0,0),V3(0,0,1),V3(0,-1,0),V3());
+    if(q.t==='cross')return flat(V3(0,1,0),V3(1,0,0),V3(0,0,-1),V3());
+    if(q.t==='line1'||q.t==='line'){const ca=Math.cos(ALPHA),sa=Math.sin(ALPHA);return flat(V3(sa,ca,0),V3(0,0,1),V3(ca,-sa,0),V3())}
+    return{...flat(V3(1,0,0),V3(0,0,1),V3(0,-1,0),V3()),kind:'none'}},
+  build3(g,H){const q=g.q;
+    if(g.kind==='E'){const {a,b,c,at}=g;H.cone(Math.max(g.O.y+a*g.u.y,g.sph[1].y*Math.cos(ALPHA)**2)*1.15);H.plane(g,0,0,2*a*1.45,2*Math.max(b,a*.45)*1.6);
+      H.pick('cut',H.curve(t=>at(a*Math.cos(t),b*Math.sin(t)),0,2*Math.PI,true,'--cE',1.6));H.pick('C',H.dot(g.O,'--cC'));H.label('C',g.O,'--cC','C');
+      if(c>1e-9){H.pick('F',H.dot(at(-c,0),'--cF',1.1),H.dot(at(c,0),'--cF',1.1));H.label('F₁',at(-c,0),'--cF','F');H.label('F₂',at(c,0),'--cF','F')}
+      H.dandelin(g,2);return}
+    if(g.kind==='P'){const {c,at,SM}=g;H.cone(at(c*SM*SM,0).y*1.08,.32);const U0=-c*1.7,U1=c*SM*SM*1.02,Wd=2*c*SM*1.15;H.plane(g,(U0+U1)/2,0,U1-U0,2*Wd);
+      H.pick('cut',H.curve(s=>at(c*s*s,2*c*s),-SM,SM,false,'--cE',1.6));H.pick('aux',H.seg(at(-c,-Wd),at(-c,Wd),'--cG',1.2));
+      H.pick('C',H.dot(at(0,0),'--cC'));H.label('V',at(0,0),'--cC','C');H.pick('F',H.dot(at(c,0),'--cF',1.1));H.label('F',at(c,0),'--cF','F');H.dandelin(g,1);return}
+    if(g.kind==='H'){const {a,b,c,at}=g;hyp3(g,H,'cut',1.6);const T=1.6,Uw=a*Math.cosh(T),Ww=Math.min(b*Math.sinh(T),Uw*b/a);
+      H.pick('aux',H.seg(at(-Ww*a/b,-Ww),at(Ww*a/b,Ww),'--cG',.8),H.seg(at(-Ww*a/b,Ww),at(Ww*a/b,-Ww),'--cG',.8));
+      H.pick('C',H.dot(g.O,'--cC'));H.label('C',g.O,'--cC','C');
+      H.pick('F',H.dot(at(-c,0),'--cF',1.1),H.dot(at(c,0),'--cF',1.1));H.label('F₁',at(-c,0),'--cF','F');H.label('F₂',at(c,0),'--cF','F');H.dandelin(g,2);return}
+    H.cone(3,1);const ta=Math.tan(ALPHA);
+    if(g.kind==='none'){H.label(q.t==='par2'?'เส้นขนานสองเส้น: ไม่ได้มาจากกรวยคู่':q.t==='all'?'ทุกจุดบนระนาบ: ไม่ใช่ภาคตัดกรวย':'ไม่มีกราฟ: ไม่มีรอยตัดให้ดู',new THREE.Vector3(0,3.2,0),'--cF','cut');return}
+    H.plane(g,0,0,6,6);
+    if(q.t==='point'){H.pick('C',H.dot(new THREE.Vector3(),'--cE',1.4));H.label('จุด '+P2(q.C),new THREE.Vector3(),'--cE','C');return}
+    if(q.t==='cross'){H.pick('cut',H.seg(new THREE.Vector3(-3*ta,-3,0),new THREE.Vector3(3*ta,3,0),'--cE',1.6),H.seg(new THREE.Vector3(3*ta,-3,0),new THREE.Vector3(-3*ta,3,0),'--cE',1.6));
+      H.pick('C',H.dot(new THREE.Vector3(),'--cC'));return}
+    H.pick('cut',H.seg(g.at(-3/Math.cos(ALPHA),0),g.at(3/Math.cos(ALPHA),0),'--cE',1.6))},
+  moveP3(){},
+  pts3(g){if(g.kind==='E')return[new THREE.Vector3(),g.at(-g.a,0),g.at(g.a,0),g.at(0,-g.b),g.at(0,g.b),new THREE.Vector3(0,g.sph[0].y-g.sph[0].r,0)];
+    if(g.kind==='P'){const {c,at,SM}=g;return[new THREE.Vector3(),at(-c,0),at(c*SM*SM,-2*c*SM),at(c*SM*SM,2*c*SM)]}
+    if(g.kind==='H')return hypPts(g,1.6);
+    return[new THREE.Vector3(-3,-3,-3),new THREE.Vector3(3,3,3)]},
+  focus3(k,g){if(g.kind==='E')return{C:[g.O],F:[g.at(-g.c,0),g.at(g.c,0)]}[k];
+    if(g.kind==='P')return{C:[g.at(0,0),g.at(g.c,0)],F:[g.at(0,0),g.at(g.c,0)],aux:[g.at(-g.c,-2*g.c),g.at(-g.c,2*g.c)]}[k];
+    if(g.kind==='H')return{C:[g.O,g.at(-g.a,0),g.at(g.a,0)],F:[g.at(-g.c,0),g.at(g.c,0)],aux:[g.at(g.a,g.b),g.at(-g.a,-g.b)]}[k];
+    return null}
+}})()
+};
 const TP=()=>TOPIC[tp];
 
 /* ============================== panel ============================== */
@@ -581,24 +1005,24 @@ function buildPanel(){
   $('#orient').innerHTML=(T.orient||[]).map(([v,l])=>`<button class="chip" data-o="${v}">${l}</button>`).join('');
   $('#orient').hidden=!T.orient;
   $('#ctl').innerHTML=T.sliders().map(s=>`<label><span>${s.lab}</span><input type="range" id="s-${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"><output id="o-${s.id}"></output></label>`).join('');
-  T.sliders().forEach(s=>{$('#s-'+s.id).oninput=e=>{s.set(+e.target.value);update(!!s.shape);if(s.id==='h'||s.id==='k')fit2()}});
+  T.sliders().forEach(s=>{$('#s-'+s.id).oninput=e=>{s.set(+e.target.value);update(!!s.shape);if(s.id==='h'||s.id==='k'||T.refit)fit2()}});
   $('#exs').innerHTML=Object.entries(T.ex).filter(([k,v])=>Array.isArray(v)).map(([k,[l]])=>`<button class="chip" data-ex="${k}">${l}</button>`).join('');
   $('#comps').innerHTML=T.comps.map(([k,nm,c,t])=>`<li><button data-k="${k}" style="--c:var(${c})"><i class="${t==='ln'?'ln':''}"></i><span>${nm}</span><span id="cv-${k}"></span></button></li>`).join('');
-  $('#tProof').hidden=!T.proof;$('#tDan').hidden=!!T.noDan;$('#eqT').textContent=T.eqT||'สมการรูปแบบมาตรฐาน';$('#v2 .hint').textContent=T.drags?'ลากจุด A, B และ P · ลากพื้นหลังเพื่อเลื่อน · จีบนิ้วเพื่อซูม':'ลากจุด P ไปตามเส้นโค้ง · ลากพื้นหลังเพื่อเลื่อน · จีบนิ้วเพื่อซูม';if(T.proof)$('#tProof').textContent=T.proof;
+  $('#tProof').hidden=!T.proof;$('#tDan').hidden=!!T.noDan;$('#eqT').textContent=T.eqT||'สมการรูปแบบมาตรฐาน';$('#v2 .hint').textContent=T.drags&&!T.drags.length?'ลากพื้นหลังเพื่อเลื่อน · จีบนิ้วหรือล้อเมาส์เพื่อซูม':T.drags?'ลากจุด A, B และ P · ลากพื้นหลังเพื่อเลื่อน · จีบนิ้วเพื่อซูม':'ลากจุด P ไปตามเส้นโค้ง · ลากพื้นหลังเพื่อเลื่อน · จีบนิ้วเพื่อซูม';if(T.proof)$('#tProof').textContent=T.proof;
   $('#notesIn').innerHTML=$('#n-'+tp).innerHTML;
   if(window.renderMathInElement)renderMathInElement($('#notesIn'),{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
   $('#h1').textContent=T.h1;$('#lede').textContent=T.lede;document.title=`ภาคตัดกรวย 3 มิติ · ${T.name} ม.4`;
   document.querySelectorAll('.steps a').forEach(a=>a.dataset.t===tp?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 $('#orient').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;
-  if(tp==='ellipse')S.vert=b.dataset.o==='v';else S.o=b.dataset.o;update();fit2();home3()});
+  if('vert' in S)S.vert=b.dataset.o==='v';else S.o=b.dataset.o;update();fit2();home3()});
 $('#comps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.k,true)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const v=TP().ex[b.dataset.ex];
   Object.assign(S,structuredClone(Array.isArray(v)?v[1]:v));update();fit2();home3();
   if(b.closest('#notes'))$('#lab').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 function syncCtl(){
   TP().sliders().forEach(s=>{$('#s-'+s.id).value=s.get();$('#o-'+s.id).textContent=s.show()});
-  document.querySelectorAll('#orient [data-o]').forEach(b=>b.setAttribute('aria-pressed',tp==='ellipse'?(b.dataset.o==='v')===S.vert:b.dataset.o===S.o));
+  document.querySelectorAll('#orient [data-o]').forEach(b=>b.setAttribute('aria-pressed','vert' in S?(b.dataset.o==='v')===S.vert:b.dataset.o===S.o));
 }
 function info(){
   const T=TP(),p=T.parts(),[t,d,c]=T.info(S.sel,p)||T.info(T.comps[0][0],p);
@@ -675,7 +1099,7 @@ function frame2(pts,pad,instant){
   const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
   anim2(cx,cy,Math.max(Math.max(...xs)-Math.min(...xs)+2*pad,(Math.max(...ys)-Math.min(...ys)+2*pad)*W/H,3),instant);
 }
-const scale2=p=>p.sc||p.a||p.r||p.c*3;
+const scale2=p=>p.sc||p.a||p.r||p.c*3||3;
 function fit2(instant){const T=TP(),p=T.parts();frame2(T.fit(p),Math.max(1.8,scale2(p)*.35),instant===true)}
 function focus2(k){const T=TP(),p=T.parts(),P=T.focus(k,p);
   if(!P)return fit2();if(P.length===1)return anim2(P[0][0],P[0][1],Math.max(4,scale2(p)*.9));frame2(P,Math.max(.9,scale2(p)*.15))}
@@ -747,14 +1171,14 @@ function makeH(grp){
     dot(p,v,k=1){const c=C3(v),m=new THREE.Mesh(new THREE.SphereGeometry(RAD*3.2*k,24,16),mat(c,{emissive:c,emissiveIntensity:.25}));m.position.copy(p);grp.add(m);return m},
     curve(f,t0,t1,closed,v,k){const pts=[];const N=180;for(let i=0;i<(closed?N:N+1);i++)pts.push(f(t0+(t1-t0)*i/N));
       const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,closed),N+20,RAD*k,10,closed),mat(C3(v)));grp.add(m);return m},
-    ring(y,v){const R0=y*TA,pts=[];for(let i=0;i<96;i++){const t=i/96*2*Math.PI;pts.push(new THREE.Vector3(R0*Math.cos(t),y,R0*Math.sin(t)))}
+    ring(y,v){const R0=y*KT,pts=[];for(let i=0;i<96;i++){const t=i/96*2*Math.PI;pts.push(new THREE.Vector3(R0*Math.cos(t),y,R0*Math.sin(t)))}
       grp.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),96,RAD*.7,8,true),mat(C3(v))))},
     label(text,pos,v,k){const el=document.createElement('div');el.className='lbl';el.textContent=text;el.style.color=`var(${v})`;lb.appendChild(el);labels.push({el,pos,k,grp})},
     pick(k,...ms){(picks[k]=picks[k]||[]).push(...ms.filter(Boolean));return ms[0]},
     cone(top,low=.42){const H2=top*low,cm=glass('--cE',.13);
-      const upG=new THREE.CylinderGeometry(top*TA,0,top,96,1,true);upG.translate(0,top/2,0);grp.add(new THREE.Mesh(upG,cm));
-      const loG=new THREE.CylinderGeometry(0,H2*TA,H2,96,1,true);loG.translate(0,-H2/2,0);grp.add(new THREE.Mesh(loG,cm.clone()));
-      const gp=[];for(let i=0;i<24;i++){const t=i/24*2*Math.PI,dx=Math.cos(t)*TA,dz=Math.sin(t)*TA;gp.push(new THREE.Vector3(-dx*H2,-H2,-dz*H2),new THREE.Vector3(dx*top,top,dz*top))}
+      const upG=new THREE.CylinderGeometry(top*KT,0,top,96,1,true);upG.translate(0,top/2,0);grp.add(new THREE.Mesh(upG,cm));
+      const loG=new THREE.CylinderGeometry(0,H2*KT,H2,96,1,true);loG.translate(0,-H2/2,0);grp.add(new THREE.Mesh(loG,cm.clone()));
+      const gp=[];for(let i=0;i<24;i++){const t=i/24*2*Math.PI,dx=Math.cos(t)*KT,dz=Math.sin(t)*KT;gp.push(new THREE.Vector3(-dx*H2,-H2,-dz*H2),new THREE.Vector3(dx*top,top,dz*top))}
       grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gp),new THREE.LineBasicMaterial({color:C3('--cE'),transparent:true,opacity:.35})));
       grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-H2,0),new THREE.Vector3(0,top,0)]),new THREE.LineDashedMaterial({color:C3('--soft'),dashSize:top*.02,gapSize:top*.015})).computeLineDistances());
       H.label('จุดยอดกรวย',new THREE.Vector3(),'--soft','')},
@@ -763,13 +1187,13 @@ function makeH(grp){
     /* Dandelin spheres: inscribed in the cone, tangent to the plane; the tangency point is a focus */
     dandelin(g,nS){if(!G0.dan)return;g.sph.slice(0,nS).forEach(s=>{
       const sp=new THREE.Mesh(new THREE.SphereGeometry(s.r,48,32),glass('--cV',.2));sp.position.set(0,s.y,0);grp.add(sp);
-      H.ring(s.y*Math.cos(ALPHA)**2,'--cB');
+      H.ring(s.y*Math.cos(KA)**2,'--cB');
       const foot=sp.position.clone().addScaledVector(g.n,-sp.position.clone().sub(g.P0).dot(g.n));H.seg(sp.position,foot,'--cF',.5)})}};
   return H;
 }
 function build3(){
   if(!R)return;clear(G);labels.forEach(l=>l.el.remove());labels=[];picks={};
-  const g=GEO=TP().geo();RAD=g.size*.0075;
+  const g=GEO=TP().geo();RAD=g.size*.0075;KA=g.alpha||ALPHA;KT=Math.tan(KA);
   TP().build3(g,makeH(G));moveP3();
 }
 function moveP3(){
