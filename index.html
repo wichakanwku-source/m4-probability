@@ -8,13 +8,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px;margin-top:16px}
+.pcard{display:flex;flex-direction:column;gap:4px;border:2px solid var(--ink);border-top:10px solid var(--pc);border-radius:18px;padding:14px 18px;background:var(--pane);color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--ink)}
+.pcard:hover{transform:translateY(-2px)}
+.pcard b{font:500 21px Mitr,sans-serif}
+.pcard .pt{font:500 14px Mitr,sans-serif;color:var(--soft)}
+.pcard .pd{font-size:15px;color:var(--soft);line-height:1.5}
+.pcard .pn{font:500 15px Mitr,sans-serif;margin-top:auto;padding-top:6px}
+.pcard .go{font:500 15px Mitr,sans-serif;color:var(--hk)}
+</style>
 </head>
 <body data-u="0">
 <nav class="nav" aria-label="เมนูหลัก">
   <a class="brand" href="index.html" aria-current="page">ห้องเรียนคณิตศาสตร์ ม.4</a>
   <span class="t">ภาคเรียนที่ 1</span><a href="unit1.html">เซต</a><a href="unit2.html">ตรรกศาสตร์</a>
   <span class="t">ภาคเรียนที่ 2</span><a href="unit3.html">การนับและความน่าจะเป็น</a><a href="game/">เกมเกาะแห่งโอกาส</a>
-  <span class="t">เพิ่มเติม</span><a href="conic3d.html">ภาคตัดกรวย 3 มิติ</a>
+  <span class="t">เพิ่มเติม</span><a href="guide/">แบบฝึกออนไลน์</a><a href="conic3d.html">ภาคตัดกรวย 3 มิติ</a>
 </nav>
 
 <header class="band hero">
@@ -86,11 +96,20 @@
   </div>
 </section>
 
+<section class="band" id="practice" style="background:var(--card);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>แบบฝึกออนไลน์ ตรวจคำตอบทันที</h2>
+    <p style="margin-top:10px">แบบฝึกชุดเดียวกับเอกสาร PDF ทำบนมือถือหรือคอมพิวเตอร์ได้เลย พิมพ์คำตอบแล้วกด “ตรวจ” ระบบบอกทันทีว่าถูกหรือไม่ ถ้ายังไม่ถูกจะมีคำใบ้ และกดดูเฉลยพร้อมวิธีคิดได้ทุกข้อ ลงชื่อเข้าใช้เพื่อบันทึกความก้าวหน้า</p>
+    <div class="pcards"><a class="pcard" href="guide/#logic" style="--pc:#0b6e78"><span class="pt">ภาคเรียนที่ 1 · หน่วยที่ 2</span><b>ตรรกศาสตร์เบื้องต้น</b><span class="pd">ประพจน์ ตัวเชื่อม ค่าความจริง สืบย้อนหาค่า p q r</span><span class="pn">5 หัวข้อ · 49 ข้อ</span><span class="go">เริ่มทำ →</span></a><a class="pcard" href="guide/#count" style="--pc:#d7263d"><span class="pt">ภาคเรียนที่ 2 · หน่วยที่ 3</span><b>หลักการนับเบื้องต้น</b><span class="pd">กฎการคูณ กฎการบวก แฟกทอเรียล การเรียงสับเปลี่ยน การจัดหมู่</span><span class="pn">14 หัวข้อ · 191 ข้อ</span><span class="go">เริ่มทำ →</span></a><a class="pcard" href="guide/#prob" style="--pc:#2b59c3"><span class="pt">ภาคเรียนที่ 2 · หน่วยที่ 3</span><b>ความน่าจะเป็น</b><span class="pd">การทดลองสุ่ม เหตุการณ์ ความน่าจะเป็น ตารางและแผนภาพต้นไม้</span><span class="pn">7 หัวข้อ · 169 ข้อ</span><span class="go">เริ่มทำ →</span></a><a class="pcard" href="guide/#expo" style="--pc:#0b6e78"><span class="pt">แบบฝึกทักษะ</span><b>เลขยกกำลัง</b><span class="pd">รากที่ n กรณฑ์ เลขยกกำลังที่เป็นเศษส่วน สมการเลขชี้กำลัง ดอกเบี้ยทบต้น</span><span class="pn">7 หัวข้อ · 224 ข้อ</span><span class="go">เริ่มทำ →</span></a><a class="pcard" href="guide/#func" style="--pc:#1e1a26"><span class="pt">แบบฝึกทักษะ</span><b>ความสัมพันธ์และฟังก์ชัน</b><span class="pd">โดเมนและเรนจ์ อินเวอร์ส ฟังก์ชันประกอบ การบวก ลบ คูณ หารฟังก์ชัน</span><span class="pn">12 หัวข้อ · 310 ข้อ</span><span class="go">เริ่มทำ →</span></a></div>
+    <p class="work" style="margin-top:14px">วิธีพิมพ์คำตอบ: เศษส่วนใช้ / เช่น 3/8 · รากที่สองพิมพ์ √ หรือ sqrt เช่น 6sqrt5 · ยกกำลังใช้ ^ เช่น x^2 · เซตพิมพ์ {1, 3, 5} เรียงลำดับใดก็ได้ · ช่วงพิมพ์ [2, inf) · การนับใช้ P(n,r), C(n,r) และ n! ได้ · ข้อที่ต้องใช้สัญลักษณ์มีปุ่มให้กด</p>
+  </div>
+</section>
+
 <section class="band" id="docs">
   <div class="wrap">
     <h2>เอกสารประกอบการเรียน (PDF)</h2>
     <p style="margin-top:10px">ดาวน์โหลดไปพิมพ์แจกนักเรียน แต่ละหัวข้อขึ้นหน้าใหม่ มีสรุปสาระ ตัวอย่าง แบบฝึก 3 ระดับ และควิซ</p>
-    <ul id="docs-list" style="list-style:none;padding:0;margin:14px 0 0;max-width:760px"><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">เซต <span style="font-weight:400;opacity:.7">(35 หน้า)</span></b><a href="downloads/set-workbook-student.pdf" download="แบบฝึกเซต_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/set-workbook-key.pdf" download="แบบฝึกเซต_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a></li><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">หลักการนับเบื้องต้น <span style="font-weight:400;opacity:.7">(20 หน้า)</span></b><a href="downloads/counting-workbook-student.pdf" download="แบบฝึกหลักการนับเบื้องต้น_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/counting-workbook-key.pdf" download="แบบฝึกหลักการนับเบื้องต้น_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a></li><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">ความน่าจะเป็น <span style="font-weight:400;opacity:.7">(16 หน้า)</span></b><a href="downloads/probability-workbook-student.pdf" download="แบบฝึกความน่าจะเป็น_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/probability-workbook-key.pdf" download="แบบฝึกความน่าจะเป็น_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a></li><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">เลขยกกำลัง <span style="font-weight:400;opacity:.7">(22 หน้า)</span></b><a href="downloads/exponents-workbook-student.pdf" download="แบบฝึกเลขยกกำลัง_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/exponents-workbook-key.pdf" download="แบบฝึกเลขยกกำลัง_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a></li><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">ความสัมพันธ์และฟังก์ชัน <span style="font-weight:400;opacity:.7">(37 หน้า)</span></b><a href="downloads/functions-workbook-student.pdf" download="แบบฝึกความสัมพันธ์และฟังก์ชัน_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/functions-workbook-key.pdf" download="แบบฝึกความสัมพันธ์และฟังก์ชัน_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a></li></ul>
+    <ul id="docs-list" style="list-style:none;padding:0;margin:14px 0 0;max-width:760px"><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">เซต <span style="font-weight:400;opacity:.7">(35 หน้า)</span></b><a href="downloads/set-workbook-student.pdf" download="แบบฝึกเซต_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/set-workbook-key.pdf" download="แบบฝึกเซต_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a></li><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">หลักการนับเบื้องต้น <span style="font-weight:400;opacity:.7">(20 หน้า)</span></b><a href="downloads/counting-workbook-student.pdf" download="แบบฝึกหลักการนับเบื้องต้น_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/counting-workbook-key.pdf" download="แบบฝึกหลักการนับเบื้องต้น_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a><a href="guide/#count">ทำออนไลน์</a></li><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">ความน่าจะเป็น <span style="font-weight:400;opacity:.7">(16 หน้า)</span></b><a href="downloads/probability-workbook-student.pdf" download="แบบฝึกความน่าจะเป็น_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/probability-workbook-key.pdf" download="แบบฝึกความน่าจะเป็น_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a><a href="guide/#prob">ทำออนไลน์</a></li><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">เลขยกกำลัง <span style="font-weight:400;opacity:.7">(22 หน้า)</span></b><a href="downloads/exponents-workbook-student.pdf" download="แบบฝึกเลขยกกำลัง_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/exponents-workbook-key.pdf" download="แบบฝึกเลขยกกำลัง_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a><a href="guide/#expo">ทำออนไลน์</a></li><li style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)"><b style="min-width:230px">ความสัมพันธ์และฟังก์ชัน <span style="font-weight:400;opacity:.7">(37 หน้า)</span></b><a href="downloads/functions-workbook-student.pdf" download="แบบฝึกความสัมพันธ์และฟังก์ชัน_ม4_นักเรียน.pdf">ฉบับนักเรียน</a><a href="downloads/functions-workbook-key.pdf" download="แบบฝึกความสัมพันธ์และฟังก์ชัน_ม4_เฉลย.pdf">ฉบับเฉลยสำหรับครู</a><a href="guide/#func">ทำออนไลน์</a></li></ul>
   </div>
 </section>
 
@@ -98,7 +117,7 @@
   <div class="wrap">
     <div><b class="brand" style="font-size:18px">ห้องเรียนคณิตศาสตร์ ม.4</b><br>กลุ่มสาระการเรียนรู้คณิตศาสตร์ · รายวิชาคณิตศาสตร์พื้นฐาน</div>
     <div>ภาคเรียนที่ 1 · <a href="unit1.html">เซต</a> · <a href="unit2.html">ตรรกศาสตร์เบื้องต้น</a><br>ภาคเรียนที่ 2 · <a href="unit3.html">หลักการนับเบื้องต้นและความน่าจะเป็น</a></div>
-    <div><a href="teacher.html">สำหรับครู: ตั้งค่าระบบบันทึกความก้าวหน้า</a></div>
+    <div><a href="guide/">แบบฝึกออนไลน์ ตรวจคำตอบทันที</a><br><a href="teacher.html">สำหรับครู: ตั้งค่าระบบบันทึกความก้าวหน้า</a></div>
     <div><small>ชื่อโรงเรียนและช่องทางติดต่อครูใส่เพิ่มได้ตรงนี้</small></div>
   </div>
 </footer>
