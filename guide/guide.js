@@ -130,6 +130,12 @@ const listEq = (x, y, ord) => {
   if (ord) return b.every((p, k) => el(a[k], p));
   const used = []; return b.every(p => { const k = a.findIndex((q, j) => !used[j] && el(q, p)); if (k < 0) return false; used[k] = 1; return true; });
 };
+/* simplest form (exponent unit): no radical/power left when the answer has none, and no radicand the answer does not use */
+const rads = s => [...nrm(s).matchAll(/√\(?(\d+)|∛\(?(\d+)|root\(\d+,(\d+)/g)].map(m => m[1] || m[2] || m[3]);
+const formOK = (inp, exp) => {
+  const hard = s => /[√∛^!]|root/.test(nrm(s)); if (!hard(exp) && hard(inp)) return false;
+  const e = new Set(rads(exp)); return rads(inp).every(r => e.has(r));
+};
 const cmpAns = (inp, exp, ord) => {
   let a = nrm(inp), b = nrm(exp); if (!a) return false;
   if (a === b) return true;
@@ -145,7 +151,7 @@ const build = it => {
 };
 const build0 = it => {
   const q = {lv: it.lv || 1, hint: it.h || '', sol: (it.s || []).map(L)};
-  if (it.k) { q.html = L(it.q); q.kind = 'in'; q.parts = it.k; q.ord = it.ord; q.kp = it.kp; q.answerHtml = L(it.d); return q; }
+  if (it.k) { q.html = L(it.q); q.kind = 'in'; q.parts = it.k; q.ord = it.ord; q.kp = it.kp; q.sf = it.sf; q.answerHtml = L(it.d); return q; }
   if (it.e !== undefined && it.v) { // logic value with given values
     const tree = parse(it.e), vs = vars(it.e), given = it.v, known = Object.keys(given);
     const res = allAssign(vs.filter(x => !known.includes(x))).map(a => ev(tree, Object.assign({}, a, given)));
@@ -225,7 +231,7 @@ function topic(k, i) {
     const good = () => { box.classList.add('ok'); fb.className = 'fb good'; fb.textContent = 'ถูกต้อง!'; box.querySelector('.sol').classList.add('on'); mark(t.id, n); score(); };
     const bad = () => { tries++; fb.className = 'fb bad'; fb.innerHTML = tries === 1 && q.hint ? 'ยังไม่ถูก คำใบ้: ' + L(q.hint) : tries === 1 ? 'ยังไม่ถูก ลองอีกครั้ง' : 'ยังไม่ถูก กด “ดูเฉลย” ได้'; };
     if (q.kind === 'in') {
-      const ins = [...box.querySelectorAll('input')], chk = () => { if (ins.some(x => !x.value.trim())) { fb.className = 'fb bad'; fb.textContent = 'กรอกคำตอบให้ครบทุกช่อง'; return; } ins.every((x, k) => cmpAns(x.value, q.parts[k][1], q.ord)) ? good() : bad(); };
+      const ins = [...box.querySelectorAll('input')], chk = () => { if (ins.some(x => !x.value.trim())) { fb.className = 'fb bad'; fb.textContent = 'กรอกคำตอบให้ครบทุกช่อง'; return; } if (!ins.every((x, k) => cmpAns(x.value, q.parts[k][1], q.ord))) return bad(); if (q.sf && !ins.every((x, k) => formOK(x.value, q.parts[k][1]))) { fb.className = 'fb bad'; fb.textContent = 'ค่าถูกแล้ว แต่ยังไม่อยู่ในรูปอย่างง่าย ลองจัดรูปต่ออีกนิด'; return; } good(); };
       box.querySelector('.go').onclick = chk; ins.forEach(x => x.onkeydown = e => { if (e.key === 'Enter') chk(); });
       let last = ins[0]; ins.forEach(x => x.onfocus = () => last = x);
       box.querySelectorAll('.kp button').forEach(b => b.onclick = () => { const s = last.selectionStart ?? last.value.length, k = b.dataset.k; last.value = last.value.slice(0, s) + k + last.value.slice(last.selectionEnd ?? s); last.focus(); last.selectionStart = last.selectionEnd = s + k.length - (k.length === 2 ? 1 : 0); });

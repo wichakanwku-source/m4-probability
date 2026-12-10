@@ -3593,5 +3593,3109 @@ window.GD.topics.push(...[
 }
 ],
 "rv": []
+},
+{
+"id": "we1",
+"u": "expo",
+"wb": 1,
+"t": "รากที่ n ของจำนวนจริง",
+"tag": "ความหมายของรากที่ n · จำนวนรากของจำนวนบวกและจำนวนลบ",
+"goal": "หารากที่ n ของจำนวนจริงได้ และบอกได้ว่ารากนั้นมีกี่ค่าหรือไม่มีในระบบจำนวนจริง",
+"idea": [
+"<b>รากที่ n ของ a</b> คือจำนวนจริง x ที่ทำให้ x<sup>n</sup> = a (n เป็นจำนวนเต็มที่มากกว่า 1) เช่น 3 และ −3 เป็นรากที่ 2 ของ 9 เพราะ 3<sup>2</sup> = (−3)<sup>2</sup> = 9",
+"<b>n เป็นจำนวนคู่</b>: ถ้า a &gt; 0 มีรากสองค่าคือค่าบวกและค่าลบที่มีขนาดเท่ากัน ถ้า a &lt; 0 ไม่มีรากที่ n ในระบบจำนวนจริง",
+"<b>n เป็นจำนวนคี่</b>: มีรากเพียงค่าเดียวเสมอ และมีเครื่องหมายเดียวกับ a เช่น รากที่ 3 ของ −27 คือ −3",
+"รากที่ n ของ 0 คือ 0 เพียงค่าเดียว"
+],
+"ex": [
+{
+"q": "จงหารากที่ 4 ของ 81 และรากที่ 3 ของ −125",
+"s": [
+"รากที่ 4 (คู่) ของจำนวนบวก มีสองค่า: 3<sup>4</sup> = 81 และ (−3)<sup>4</sup> = 81 จึงได้ 3 และ −3",
+"รากที่ 3 (คี่) มีค่าเดียวและเป็นลบตาม −125: (−5)<sup>3</sup> = −125",
+"ดังนั้น รากที่ 4 ของ 81 คือ ±3 และรากที่ 3 ของ −125 คือ −5"
+]
+}
+],
+"qs": [
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 2 ของ 49 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"7, −7"
+]
+],
+"d": "7, −7",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 3 ของ 27 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"3"
+]
+],
+"d": "3",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 3 ของ −64 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"−4"
+]
+],
+"d": "−4",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 4 ของ 16 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"2, −2"
+]
+],
+"d": "2, −2",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 2 ของ −9 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"ไม่มี"
+]
+],
+"d": "ไม่มี",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 5 ของ 32 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"2"
+]
+],
+"d": "2",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 6 ของ 1 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"1, −1"
+]
+],
+"d": "1, −1",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 4 ของ −81 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"ไม่มี"
+]
+],
+"d": "ไม่มี",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 7 ของ −1 คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"−1"
+]
+],
+"d": "−1",
+"sf": 1
+},
+{
+"g": "จงเติมรากที่กำหนดลงในช่องว่าง (ถ้าไม่มีในระบบจำนวนจริง ให้ตอบ “ไม่มี”)",
+"q": "รากที่ 2 ของ <span class=\"fr\"><span>4</span><span>25</span></span> คือ <span class=\"blank\"></span>",
+"lv": 1,
+"k": [
+[
+"",
+"2/5, −2/5"
+]
+],
+"d": "<span class=\"fr\"><span>2</span><span>5</span></span>, −<span class=\"fr\"><span>2</span><span>5</span></span>",
+"sf": 1
+},
+{
+"g": "จงหาจำนวนจริง x ทั้งหมดที่ทำให้ประโยคเป็นจริง (ถ้าไม่มี ให้ตอบ “ไม่มี”)",
+"q": "x<sup>3</sup> = −<span class=\"fr\"><span>1</span><span>8</span></span>  ได้ x = <span class=\"blank\"></span>",
+"lv": 2,
+"k": [
+[
+"",
+"−1/2"
+]
+],
+"d": "−<span class=\"fr\"><span>1</span><span>2</span></span>",
+"sf": 1
+},
+{
+"g": "จงหาจำนวนจริง x ทั้งหมดที่ทำให้ประโยคเป็นจริง (ถ้าไม่มี ให้ตอบ “ไม่มี”)",
+"q": "x<sup>2</sup> = 0.36  ได้ x = <span class=\"blank\"></span>",
+"lv": 2,
+"k": [
+[
+"",
+"0.6, −0.6"
+]
+],
+"d": "0.6, −0.6",
+"sf": 1
+},
+{
+"g": "จงหาจำนวนจริง x ทั้งหมดที่ทำให้ประโยคเป็นจริง (ถ้าไม่มี ให้ตอบ “ไม่มี”)",
+"q": "x<sup>4</sup> = −16  ได้ x = <span class=\"blank\"></span>",
+"lv": 2,
+"k": [
+[
+"",
+"ไม่มี"
+]
+],
+"d": "ไม่มี",
+"sf": 1
+},
+{
+"g": "จงหาจำนวนจริง x ทั้งหมดที่ทำให้ประโยคเป็นจริง (ถ้าไม่มี ให้ตอบ “ไม่มี”)",
+"q": "x<sup>5</sup> = −243  ได้ x = <span class=\"blank\"></span>",
+"lv": 2,
+"k": [
+[
+"",
+"−3"
+]
+],
+"d": "−3",
+"sf": 1
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "รากที่ 2 ของ 100 มีเพียงค่าเดียวคือ 10",
+"lv": 2,
+"o": [
+"✓",
+"✗"
+],
+"c": 1
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "รากที่ 3 ของจำนวนลบเป็นจำนวนลบเสมอ",
+"lv": 2,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "รากที่ 2 ของ 0 คือ 0",
+"lv": 2,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "−2 เป็นรากที่ 4 ของ 16",
+"lv": 2,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "ถ้า (a + 1)<sup>2</sup> = 36 และ (b − 3)<sup>2</sup> = 16 จงหาค่ามากที่สุดที่เป็นไปได้ของ a − b",
+"lv": 3,
+"k": [
+[
+"",
+"6"
+]
+],
+"d": "6",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "ถ้า (2m − 1)<sup>3</sup> = −27 และ k<sup>2</sup> = 9 จงหาค่าน้อยที่สุดที่เป็นไปได้ของ mk",
+"lv": 3,
+"k": [
+[
+"",
+"−3"
+]
+],
+"d": "−3",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "รากที่ 4 ของ 625 คือจำนวนใด",
+"lv": 2,
+"k": [
+[
+"",
+"5, −5"
+]
+],
+"d": "5, −5",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "รากที่ 3 ของ −<span class=\"fr\"><span>8</span><span>27</span></span> คือจำนวนใด",
+"lv": 2,
+"k": [
+[
+"",
+"−2/3"
+]
+],
+"d": "−<span class=\"fr\"><span>2</span><span>3</span></span>",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "ถ้า (x − 2)<sup>2</sup> = 49 จงหาค่า x ทั้งหมด",
+"lv": 2,
+"k": [
+[
+"x =",
+"9, −5"
+]
+],
+"d": "x = 9, −5",
+"sf": 1
+}
+],
+"rv": []
+},
+{
+"id": "we2",
+"u": "expo",
+"wb": 1,
+"t": "ค่าหลักของรากที่ n",
+"tag": "สัญลักษณ์ <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span> · การดึงตัวประกอบออกนอกราก · √<span class=\"rc\">x<sup>2</sup></span> = |x|",
+"goal": "หาค่า <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span> ทำให้อยู่ในรูปอย่างง่าย และเปรียบเทียบจำนวนในรูปกรณฑ์ได้",
+"idea": [
+"<b>ค่าหลักของรากที่ n</b> ของ a เขียนแทนด้วย <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span> อ่านว่า กรณฑ์ที่ n ของ a (ถ้า n = 2 นิยมเขียน √<span class=\"rc\">a</span>) — n คู่ ใช้รากที่ไม่เป็นลบ, n คี่ ใช้รากค่าเดียวที่มีอยู่",
+"เช่น √<span class=\"rc\">36</span> = 6 (ไม่ใช่ ±6), <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−8</span></span> = −2 และ √<span class=\"rc\">−4</span> หาค่าไม่ได้ในระบบจำนวนจริง",
+"<span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a<sup>n</sup></span></span> = |a| เมื่อ n เป็นจำนวนคู่ และ <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a<sup>n</sup></span></span> = a เมื่อ n เป็นจำนวนคี่ ดังนั้น √<span class=\"rc\">x<sup>2</sup></span> = |x|",
+"<b>แยกตัวประกอบ</b>: ตัวประกอบที่ซ้ำกันครบ n ตัว ดึงออกนอกรากได้ 1 ตัว เช่น √<span class=\"rc\">72</span> = √<span class=\"rc\">2<sup>2</sup>·3<sup>2</sup>·2</span> = 6√<span class=\"rc\">2</span>",
+"<b>นำตัวนอกรากเข้าใน</b>: k<span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span> = <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">k<sup>n</sup>a</span></span> (k &gt; 0) ใช้เปรียบเทียบขนาดจำนวน เช่น 3√<span class=\"rc\">2</span> = √<span class=\"rc\">18</span>"
+],
+"ex": [
+{
+"q": "จงทำ <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−250</span></span> ให้อยู่ในรูปอย่างง่าย",
+"s": [
+"แยกตัวประกอบ 250 = 2 × 5 × 5 × 5 = 2 × 5<sup>3</sup>",
+"5 ซ้ำครบ 3 ตัว ดึงออกมาได้ 5 หนึ่งตัว ส่วน 2 ยังอยู่ในราก: <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">250</span></span> = 5<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2</span></span>",
+"รากที่สามของจำนวนลบเป็นลบ ดังนั้น <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−250</span></span> = −5<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2</span></span>"
+]
+}
+],
+"qs": [
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">(−5)<sup>3</sup></span></span> = −5",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "√<span class=\"rc\">(−6)<sup>2</sup></span> = −6",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 1
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">−16</span></span> หาค่าไม่ได้ในระบบจำนวนจริง",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "<span class=\"rt\"><sup>5</sup>√<span class=\"rc\">−32</span></span> หาค่าไม่ได้ในระบบจำนวนจริง",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 1
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "√<span class=\"rc\">x<sup>2</sup></span> = x สำหรับทุกจำนวนจริง x",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 1
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "√<span class=\"rc\">x<sup>6</sup></span> = |x<sup>3</sup>| สำหรับทุกจำนวนจริง x",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "จงหาค่าต่อไปนี้",
+"q": "<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">625</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"5"
+]
+],
+"d": "5",
+"sf": 1
+},
+{
+"g": "จงหาค่าต่อไปนี้",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">343</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"7"
+]
+],
+"d": "7",
+"sf": 1
+},
+{
+"g": "จงหาค่าต่อไปนี้",
+"q": "<span class=\"rt\"><sup>5</sup>√<span class=\"rc\">−32</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"−2"
+]
+],
+"d": "−2",
+"sf": 1
+},
+{
+"g": "จงหาค่าต่อไปนี้",
+"q": "√<span class=\"rc\">2025</span>",
+"lv": 1,
+"k": [
+[
+"",
+"45"
+]
+],
+"d": "45",
+"sf": 1
+},
+{
+"g": "จงหาค่าต่อไปนี้",
+"q": "√<span class=\"rc\">(−13)<sup>2</sup></span>",
+"lv": 1,
+"k": [
+[
+"",
+"13"
+]
+],
+"d": "13",
+"sf": 1
+},
+{
+"g": "จงหาค่าต่อไปนี้",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−<span class=\"fr\"><span>27</span><span>64</span></span></span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"−3/4"
+]
+],
+"d": "−<span class=\"fr\"><span>3</span><span>4</span></span>",
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย",
+"q": "√<span class=\"rc\">180</span>",
+"lv": 2,
+"k": [
+[
+"",
+"6√5"
+]
+],
+"d": "6√<span class=\"rc\">5</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−375</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"−5root(3,3)"
+]
+],
+"d": "−5<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">3</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">648</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"6root(3,3)"
+]
+],
+"d": "6<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">3</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย",
+"q": "<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">162</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"3root(4,2)"
+]
+],
+"d": "3<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย",
+"q": "√<span class=\"rc\">1176</span>",
+"lv": 2,
+"k": [
+[
+"",
+"14√6"
+]
+],
+"d": "14√<span class=\"rc\">6</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย",
+"q": "<span class=\"rt\"><sup>5</sup>√<span class=\"rc\">−486</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"−3root(5,2)"
+]
+],
+"d": "−3<span class=\"rt\"><sup>5</sup>√<span class=\"rc\">2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงนำจำนวนหน้ารากเข้าไปไว้ในราก ให้อยู่ในรูป <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span>",
+"q": "3√<span class=\"rc\">7</span> = <span class=\"blank\"></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√63"
+]
+],
+"d": "√<span class=\"rc\">63</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงนำจำนวนหน้ารากเข้าไปไว้ในราก ให้อยู่ในรูป <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span>",
+"q": "2<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">5</span></span> = <span class=\"blank\"></span>",
+"lv": 2,
+"k": [
+[
+"",
+"root(3,40)"
+]
+],
+"d": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">40</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงนำจำนวนหน้ารากเข้าไปไว้ในราก ให้อยู่ในรูป <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span>",
+"q": "2<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">3</span></span> = <span class=\"blank\"></span>",
+"lv": 2,
+"k": [
+[
+"",
+"root(4,48)"
+]
+],
+"d": "<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">48</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย (a, b, x, y เป็นจำนวนจริงใดๆ)",
+"q": "√<span class=\"rc\">x<sup>8</sup>y<sup>6</sup></span>",
+"lv": 3,
+"k": [
+[
+"",
+"x^4|y^3|"
+]
+],
+"d": "x<sup>4</sup>|y<sup>3</sup>|",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย (a, b, x, y เป็นจำนวนจริงใดๆ)",
+"q": "√<span class=\"rc\">12a<sup>2</sup>b<sup>4</sup></span>",
+"lv": 3,
+"k": [
+[
+"",
+"2|a|b^2√3"
+]
+],
+"d": "2|a|b<sup>2</sup>√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย (a, b, x, y เป็นจำนวนจริงใดๆ)",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−54x<sup>7</sup>y<sup>3</sup></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"−3x^2yroot(3,2x)"
+]
+],
+"d": "−3x<sup>2</sup>y<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2x</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย (a, b, x, y เป็นจำนวนจริงใดๆ)",
+"q": "<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">16x<sup>8</sup>y<sup>12</sup></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"2x^2|y^3|"
+]
+],
+"d": "2x<sup>2</sup>|y<sup>3</sup>|",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย (a, b, x, y เป็นจำนวนจริงใดๆ)",
+"q": "<span class=\"rt\"><sup>2n+1</sup>√<span class=\"rc\">−x<sup>2n+1</sup></span></span> เมื่อ n เป็นจำนวนนับ",
+"lv": 3,
+"k": [
+[
+"",
+"−x"
+]
+],
+"d": "−x",
+"sf": 1
+},
+{
+"g": "จงเรียงลำดับจำนวนต่อไปนี้จากน้อยไปมาก",
+"q": "2√<span class=\"rc\">6</span>,  3√<span class=\"rc\">3</span>,  4√<span class=\"rc\">2</span>",
+"lv": 3,
+"k": [
+[
+"",
+"2√6 < 3√3 < 4√2"
+]
+],
+"d": "2√<span class=\"rc\">6</span> &lt; 3√<span class=\"rc\">3</span> &lt; 4√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงเรียงลำดับจำนวนต่อไปนี้จากน้อยไปมาก",
+"q": "√<span class=\"rc\">5</span>,  <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">11</span></span>,  <span class=\"rt\"><sup>6</sup>√<span class=\"rc\">120</span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"root(6,120) < root(3,11) < √5"
+]
+],
+"d": "<span class=\"rt\"><sup>6</sup>√<span class=\"rc\">120</span></span> &lt; <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">11</span></span> &lt; √<span class=\"rc\">5</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงเรียงลำดับจำนวนต่อไปนี้จากน้อยไปมาก",
+"q": "3<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2</span></span>,  2<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">3</span></span>,  <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">50</span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"2root(3,3) < root(3,50) < 3root(3,2)"
+]
+],
+"d": "2<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">3</span></span> &lt; <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">50</span></span> &lt; 3<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "กำหนดให้ a เป็นจำนวนจริงลบ และ n เป็นจำนวนคู่บวก ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "<span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a<sup>n</sup></span></span> = −a",
+"lv": 3,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "กำหนดให้ a เป็นจำนวนจริงลบ และ n เป็นจำนวนคู่บวก ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "<span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a<sup>n</sup></span></span> = a",
+"lv": 3,
+"o": [
+"✓",
+"✗"
+],
+"c": 1
+},
+{
+"g": "กำหนดให้ a เป็นจำนวนจริงลบ และ n เป็นจำนวนคู่บวก ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "(<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">a</span></span>)<sup>3</sup> = a",
+"lv": 3,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "กำหนดให้ a เป็นจำนวนจริงลบ และ n เป็นจำนวนคู่บวก ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "√<span class=\"rc\">a<sup>2</sup></span> = |a|",
+"lv": 3,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "จงหาค่า <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−1000</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"−10"
+]
+],
+"d": "−10",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "จงทำ √<span class=\"rc\">252</span> ให้อยู่ในรูปอย่างง่าย",
+"lv": 2,
+"k": [
+[
+"",
+"6√7"
+]
+],
+"d": "6√<span class=\"rc\">7</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "จงเรียง 5√<span class=\"rc\">2</span>,  4√<span class=\"rc\">3</span>,  2√<span class=\"rc\">11</span> จากมากไปน้อย",
+"lv": 2,
+"k": [
+[
+"",
+"5√2 > 4√3 > 2√11"
+]
+],
+"d": "5√<span class=\"rc\">2</span> &gt; 4√<span class=\"rc\">3</span> &gt; 2√<span class=\"rc\">11</span>",
+"kp": 1,
+"sf": 1
+}
+],
+"rv": []
+},
+{
+"id": "we3",
+"u": "expo",
+"wb": 1,
+"t": "การบวก ลบ คูณ หาร จำนวนในรูปกรณฑ์",
+"tag": "พจน์ที่คล้ายกัน · การคูณหารเมื่ออันดับรากเท่ากัน · การทำส่วนไม่ติดราก",
+"goal": "บวก ลบ คูณ หาร จำนวนในรูปกรณฑ์ และทำตัวส่วนให้ไม่ติดรากได้",
+"idea": [
+"<b>บวก/ลบ</b> ได้เมื่ออันดับรากและจำนวนในรากเหมือนกัน: a√<span class=\"rc\">k</span> ± b√<span class=\"rc\">k</span> = (a ± b)√<span class=\"rc\">k</span> ถ้าไม่เหมือน ให้ลองจัดรูปก่อน เช่น √<span class=\"rc\">12</span> = 2√<span class=\"rc\">3</span>",
+"<b>คูณ/หาร</b> ได้เมื่ออันดับรากเท่ากัน: <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span>·<span class=\"rt\"><sup>n</sup>√<span class=\"rc\">b</span></span> = <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">ab</span></span> และ <span class=\"fr\"><span><span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span></span><span><span class=\"rt\"><sup>n</sup>√<span class=\"rc\">b</span></span></span></span> = <span class=\"rt\"><sup>n</sup>√<span class=\"rc\"><span class=\"fr\"><span>a</span><span>b</span></span></span></span> ถ้าอันดับรากไม่เท่ากัน ใช้ <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a<sup>m</sup></span></span> = <span class=\"rt\"><sup>nk</sup>√<span class=\"rc\">a<sup>mk</sup></span></span> ปรับให้เท่ากันก่อน",
+"วงเล็บที่มีการบวกลบ ให้กระจายเหมือนพหุนาม เช่น (√<span class=\"rc\">a</span> + √<span class=\"rc\">b</span>)(√<span class=\"rc\">a</span> − √<span class=\"rc\">b</span>) = a − b",
+"<b>ทำส่วนไม่ติดราก</b>: คูณทั้งเศษและส่วนด้วย “ตัวที่ขาด” เช่น <span class=\"fr\"><span>1</span><span>√<span class=\"rc\">3</span></span></span> = <span class=\"fr\"><span>√<span class=\"rc\">3</span></span><span>3</span></span> หรือด้วย <b>คอนจูเกต</b> เช่น คอนจูเกตของ √<span class=\"rc\">5</span> − √<span class=\"rc\">2</span> คือ √<span class=\"rc\">5</span> + √<span class=\"rc\">2</span>"
+],
+"ex": [
+{
+"q": "จงทำ <span class=\"fr\"><span>6</span><span>√<span class=\"rc\">5</span> − √<span class=\"rc\">2</span></span></span> ให้ตัวส่วนไม่ติดราก",
+"s": [
+"คูณทั้งเศษและส่วนด้วยคอนจูเกต √<span class=\"rc\">5</span> + √<span class=\"rc\">2</span>",
+"ตัวส่วน: (√<span class=\"rc\">5</span> − √<span class=\"rc\">2</span>)(√<span class=\"rc\">5</span> + √<span class=\"rc\">2</span>) = 5 − 2 = 3",
+"จะได้ <span class=\"fr\"><span>6(√<span class=\"rc\">5</span> + √<span class=\"rc\">2</span>)</span><span>3</span></span> = 2√<span class=\"rc\">5</span> + 2√<span class=\"rc\">2</span>"
+]
+}
+],
+"qs": [
+{
+"g": "จงหาผลบวกหรือผลต่าง",
+"q": "4√<span class=\"rc\">7</span> + 6√<span class=\"rc\">7</span>",
+"lv": 1,
+"k": [
+[
+"",
+"10√7"
+]
+],
+"d": "10√<span class=\"rc\">7</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลบวกหรือผลต่าง",
+"q": "5√<span class=\"rc\">2</span> − 8√<span class=\"rc\">2</span>",
+"lv": 1,
+"k": [
+[
+"",
+"−3√2"
+]
+],
+"d": "−3√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลบวกหรือผลต่าง",
+"q": "√<span class=\"rc\">27</span> + √<span class=\"rc\">12</span>",
+"lv": 1,
+"k": [
+[
+"",
+"5√3"
+]
+],
+"d": "5√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลบวกหรือผลต่าง",
+"q": "√<span class=\"rc\">45</span> − √<span class=\"rc\">20</span>",
+"lv": 1,
+"k": [
+[
+"",
+"√5"
+]
+],
+"d": "√<span class=\"rc\">5</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลบวกหรือผลต่าง",
+"q": "√<span class=\"rc\">50</span> + √<span class=\"rc\">8</span> − √<span class=\"rc\">18</span>",
+"lv": 1,
+"k": [
+[
+"",
+"4√2"
+]
+],
+"d": "4√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลบวกหรือผลต่าง",
+"q": "2<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">16</span></span> − <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">54</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"root(3,2)"
+]
+],
+"d": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลบวกหรือผลต่าง",
+"q": "√<span class=\"rc\"><span class=\"fr\"><span>1</span><span>2</span></span></span> + √<span class=\"rc\">2</span>",
+"lv": 1,
+"k": [
+[
+"",
+"(3√2)/2"
+]
+],
+"d": "<span class=\"fr\"><span>3√<span class=\"rc\">2</span></span><span>2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลบวกหรือผลต่าง",
+"q": "√<span class=\"rc\">48</span> − <span class=\"rt\"><sup>4</sup>√<span class=\"rc\">9</span></span> + √<span class=\"rc\">75</span>",
+"lv": 1,
+"k": [
+[
+"",
+"8√3"
+]
+],
+"d": "8√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลคูณ",
+"q": "√<span class=\"rc\">3</span> × √<span class=\"rc\">12</span>",
+"lv": 1,
+"k": [
+[
+"",
+"6"
+]
+],
+"d": "6",
+"sf": 1
+},
+{
+"g": "จงหาผลคูณ",
+"q": "2√<span class=\"rc\">5</span> × 3√<span class=\"rc\">10</span>",
+"lv": 1,
+"k": [
+[
+"",
+"30√2"
+]
+],
+"d": "30√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลคูณ",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">4</span></span> × <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">16</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"4"
+]
+],
+"d": "4",
+"sf": 1
+},
+{
+"g": "จงหาผลคูณ",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−3</span></span> × 2<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">9</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"−6"
+]
+],
+"d": "−6",
+"sf": 1
+},
+{
+"g": "จงหาผลคูณ",
+"q": "√<span class=\"rc\">2</span> × <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"root(6,32)"
+]
+],
+"d": "<span class=\"rt\"><sup>6</sup>√<span class=\"rc\">32</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลคูณ",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">3</span></span> × √<span class=\"rc\">3</span>",
+"lv": 1,
+"k": [
+[
+"",
+"root(6,243)"
+]
+],
+"d": "<span class=\"rt\"><sup>6</sup>√<span class=\"rc\">243</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาผลคูณ",
+"q": "(<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">5</span></span>)<sup>6</sup>",
+"lv": 1,
+"k": [
+[
+"",
+"25"
+]
+],
+"d": "25",
+"sf": 1
+},
+{
+"g": "จงหาผลคูณ",
+"q": "<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">8</span></span> × √<span class=\"rc\">2</span>",
+"lv": 1,
+"k": [
+[
+"",
+"2root(4,2)"
+]
+],
+"d": "2<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงกระจายและทำให้อยู่ในรูปอย่างง่าย",
+"q": "√<span class=\"rc\">3</span>(√<span class=\"rc\">6</span> + √<span class=\"rc\">3</span>)",
+"lv": 2,
+"k": [
+[
+"",
+"3 + 3√2"
+]
+],
+"d": "3 + 3√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงกระจายและทำให้อยู่ในรูปอย่างง่าย",
+"q": "(2 + √<span class=\"rc\">5</span>)(2 − √<span class=\"rc\">5</span>)",
+"lv": 2,
+"k": [
+[
+"",
+"−1"
+]
+],
+"d": "−1",
+"sf": 1
+},
+{
+"g": "จงกระจายและทำให้อยู่ในรูปอย่างง่าย",
+"q": "(√<span class=\"rc\">7</span> − √<span class=\"rc\">2</span>)(√<span class=\"rc\">7</span> + √<span class=\"rc\">2</span>)",
+"lv": 2,
+"k": [
+[
+"",
+"5"
+]
+],
+"d": "5",
+"sf": 1
+},
+{
+"g": "จงกระจายและทำให้อยู่ในรูปอย่างง่าย",
+"q": "(√<span class=\"rc\">3</span> + 1)<sup>2</sup>",
+"lv": 2,
+"k": [
+[
+"",
+"4 + 2√3"
+]
+],
+"d": "4 + 2√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงกระจายและทำให้อยู่ในรูปอย่างง่าย",
+"q": "(√<span class=\"rc\">5</span> − √<span class=\"rc\">2</span>)<sup>2</sup>",
+"lv": 2,
+"k": [
+[
+"",
+"7 − 2√10"
+]
+],
+"d": "7 − 2√<span class=\"rc\">10</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงกระจายและทำให้อยู่ในรูปอย่างง่าย",
+"q": "(2√<span class=\"rc\">3</span> − √<span class=\"rc\">2</span>)<sup>2</sup>",
+"lv": 2,
+"k": [
+[
+"",
+"14 − 4√6"
+]
+],
+"d": "14 − 4√<span class=\"rc\">6</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงกระจายและทำให้อยู่ในรูปอย่างง่าย",
+"q": "(√<span class=\"rc\">2</span> + 3)(√<span class=\"rc\">2</span> − 5)",
+"lv": 2,
+"k": [
+[
+"",
+"−13 − 2√2"
+]
+],
+"d": "−13 − 2√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงกระจายและทำให้อยู่ในรูปอย่างง่าย",
+"q": "(1 + √<span class=\"rc\">3</span>)(√<span class=\"rc\">2</span> − √<span class=\"rc\">6</span>)",
+"lv": 2,
+"k": [
+[
+"",
+"−2√2"
+]
+],
+"d": "−2√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>3</span><span>√<span class=\"rc\">3</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√3"
+]
+],
+"d": "√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>5</span><span>2√<span class=\"rc\">10</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"(√10)/4"
+]
+],
+"d": "<span class=\"fr\"><span>√<span class=\"rc\">10</span></span><span>4</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>√<span class=\"rc\">6</span></span><span>√<span class=\"rc\">8</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"(√3)/2"
+]
+],
+"d": "<span class=\"fr\"><span>√<span class=\"rc\">3</span></span><span>2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>1</span><span><span class=\"rt\"><sup>3</sup>√<span class=\"rc\">3</span></span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"(root(3,9))/3"
+]
+],
+"d": "<span class=\"fr\"><span><span class=\"rt\"><sup>3</sup>√<span class=\"rc\">9</span></span></span><span>3</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>4</span><span>√<span class=\"rc\">5</span> + 1</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√5 − 1"
+]
+],
+"d": "√<span class=\"rc\">5</span> − 1",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>1</span><span>√<span class=\"rc\">7</span> − √<span class=\"rc\">6</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√7 + √6"
+]
+],
+"d": "√<span class=\"rc\">7</span> + √<span class=\"rc\">6</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>√<span class=\"rc\">3</span> − 1</span><span>√<span class=\"rc\">3</span> + 1</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"2 − √3"
+]
+],
+"d": "2 − √<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>6</span><span>2√<span class=\"rc\">3</span> − √<span class=\"rc\">6</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"2√3 + √6"
+]
+],
+"d": "2√<span class=\"rc\">3</span> + √<span class=\"rc\">6</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>√<span class=\"rc\">5</span> + √<span class=\"rc\">3</span></span><span>√<span class=\"rc\">5</span> − √<span class=\"rc\">3</span></span></span> + <span class=\"fr\"><span>√<span class=\"rc\">5</span> − √<span class=\"rc\">3</span></span><span>√<span class=\"rc\">5</span> + √<span class=\"rc\">3</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"8"
+]
+],
+"d": "8",
+"sf": 1
+},
+{
+"g": "จงทำให้ตัวส่วนไม่ติดราก",
+"q": "<span class=\"fr\"><span>2</span><span>1 + √<span class=\"rc\">2</span> + √<span class=\"rc\">3</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"(2 + √2 − √6)/2"
+]
+],
+"d": "<span class=\"fr\"><span>2 + √<span class=\"rc\">2</span> − √<span class=\"rc\">6</span></span><span>2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "กำหนดให้ √<span class=\"rc\">2</span> ≈ 1.414, √<span class=\"rc\">3</span> ≈ 1.732 และ √<span class=\"rc\">5</span> ≈ 2.236 จงหาค่าประมาณ (ทศนิยม 2 ตำแหน่ง)",
+"q": "√<span class=\"rc\">18</span> + √<span class=\"rc\"><span class=\"fr\"><span>1</span><span>2</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"4.95"
+]
+],
+"d": "4.95",
+"sf": 1
+},
+{
+"g": "กำหนดให้ √<span class=\"rc\">2</span> ≈ 1.414, √<span class=\"rc\">3</span> ≈ 1.732 และ √<span class=\"rc\">5</span> ≈ 2.236 จงหาค่าประมาณ (ทศนิยม 2 ตำแหน่ง)",
+"q": "√<span class=\"rc\">15</span> × √<span class=\"rc\">5</span>",
+"lv": 2,
+"k": [
+[
+"",
+"8.66"
+]
+],
+"d": "8.66",
+"sf": 1
+},
+{
+"g": "กำหนดให้ √<span class=\"rc\">2</span> ≈ 1.414, √<span class=\"rc\">3</span> ≈ 1.732 และ √<span class=\"rc\">5</span> ≈ 2.236 จงหาค่าประมาณ (ทศนิยม 2 ตำแหน่ง)",
+"q": "<span class=\"fr\"><span>6</span><span>√<span class=\"rc\">3</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"3.46"
+]
+],
+"d": "3.46",
+"sf": 1
+},
+{
+"g": "กำหนดให้ √<span class=\"rc\">2</span> ≈ 1.414, √<span class=\"rc\">3</span> ≈ 1.732 และ √<span class=\"rc\">5</span> ≈ 2.236 จงหาค่าประมาณ (ทศนิยม 2 ตำแหน่ง)",
+"q": "(√<span class=\"rc\">5</span> + 2)<sup>−1</sup>",
+"lv": 2,
+"k": [
+[
+"",
+"0.24"
+]
+],
+"d": "0.24",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "ถ้า a = −3 และ b = 4 จงหาค่า √<span class=\"rc\">a<sup>2</sup>b</span> · √<span class=\"rc\">b<sup>3</sup></span>",
+"lv": 3,
+"k": [
+[
+"",
+"48"
+]
+],
+"d": "48",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "(√<span class=\"rc\">3</span> + √<span class=\"rc\">12</span> + √<span class=\"rc\">27</span>)<sup>2</sup>",
+"lv": 3,
+"k": [
+[
+"",
+"108"
+]
+],
+"d": "108",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "√<span class=\"rc\">50</span> − 3<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">−8</span></span> + 2<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">4</span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"6 + 7√2"
+]
+],
+"d": "6 + 7√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "<span class=\"fr\"><span>1</span><span>(2 − √<span class=\"rc\">3</span>)<sup>2</sup></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"7 + 4√3"
+]
+],
+"d": "7 + 4√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "ถ้า x = <span class=\"fr\"><span>√<span class=\"rc\">5</span> + 1</span><span>√<span class=\"rc\">5</span> − 1</span></span> และ y = <span class=\"fr\"><span>√<span class=\"rc\">5</span> − 1</span><span>√<span class=\"rc\">5</span> + 1</span></span> จงหาค่า x<sup>2</sup> + y<sup>2</sup> − 3xy",
+"lv": 3,
+"k": [
+[
+"",
+"4"
+]
+],
+"d": "4",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "ถ้า a = <span class=\"fr\"><span>√<span class=\"rc\">3</span> + √<span class=\"rc\">2</span></span><span>√<span class=\"rc\">3</span> − √<span class=\"rc\">2</span></span></span> จงหาค่า a + <span class=\"fr\"><span>1</span><span>a</span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"10"
+]
+],
+"d": "10",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "|√<span class=\"rc\">2</span> − <span class=\"fr\"><span>3</span><span>2</span></span>| + |1 − √<span class=\"rc\">2</span>|",
+"lv": 3,
+"k": [
+[
+"",
+"1/2"
+]
+],
+"d": "<span class=\"fr\"><span>1</span><span>2</span></span>",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "<span class=\"fr\"><span>(√<span class=\"rc\">3</span> − 1)<sup>2</sup>(√<span class=\"rc\">3</span> + 1)<sup>3</sup></span><span>2 + √<span class=\"rc\">3</span></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"4√3 − 4"
+]
+],
+"d": "4√<span class=\"rc\">3</span> − 4",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "√<span class=\"rc\">75</span> − √<span class=\"rc\">27</span> + √<span class=\"rc\">3</span>",
+"lv": 2,
+"k": [
+[
+"",
+"3√3"
+]
+],
+"d": "3√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "(√<span class=\"rc\">6</span> + √<span class=\"rc\">2</span>)<sup>2</sup>",
+"lv": 2,
+"k": [
+[
+"",
+"8 + 4√3"
+]
+],
+"d": "8 + 4√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "<span class=\"fr\"><span>10</span><span>√<span class=\"rc\">7</span> + √<span class=\"rc\">2</span></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"2√7 − 2√2"
+]
+],
+"d": "2√<span class=\"rc\">7</span> − 2√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+}
+],
+"rv": []
+},
+{
+"id": "we4",
+"u": "expo",
+"wb": 1,
+"t": "รากที่สองของจำนวนในรูป x ± 2√{y}",
+"tag": "(√<span class=\"rc\">a</span> ± √<span class=\"rc\">b</span>)<sup>2</sup> = (a + b) ± 2√<span class=\"rc\">ab</span> · หาสองจำนวน “บวกได้ x คูณได้ y”",
+"goal": "หาค่า √<span class=\"rc\">x ± 2√<span class=\"rc\">y</span></span> และรากที่สองของจำนวนในรูปนี้ได้",
+"idea": [
+"เพราะ (√<span class=\"rc\">a</span> + √<span class=\"rc\">b</span>)<sup>2</sup> = (a + b) + 2√<span class=\"rc\">ab</span> จึงได้ √<span class=\"rc\">(a + b) + 2√<span class=\"rc\">ab</span></span> = √<span class=\"rc\">a</span> + √<span class=\"rc\">b</span> และ √<span class=\"rc\">(a + b) − 2√<span class=\"rc\">ab</span></span> = √<span class=\"rc\">a</span> − √<span class=\"rc\">b</span> เมื่อ a &gt; b &gt; 0",
+"<b>วิธีลัด</b>: หา √<span class=\"rc\">x ± 2√<span class=\"rc\">y</span></span> ให้หาสองจำนวนที่ “บวกกันได้ x และคูณกันได้ y” แล้วตอบ √<span class=\"rc\">ตัวมาก</span> ± √<span class=\"rc\">ตัวน้อย</span>",
+"ถ้าหน้ารากไม่ใช่ 2 ต้องจัดรูปก่อน เช่น 6√<span class=\"rc\">2</span> = 2√<span class=\"rc\">18</span> และ √<span class=\"rc\">15</span> = 2√<span class=\"rc\"><span class=\"fr\"><span>15</span><span>4</span></span></span>",
+"ถ้าถาม “รากที่สองของ…” ต้องตอบทั้งค่าบวกและค่าลบ (±) แต่ถ้าถามค่าของ √<span class=\"rc\">…</span> ตอบค่าบวกค่าเดียว"
+],
+"ex": [
+{
+"q": "จงหาค่าของ √<span class=\"rc\">14 − 6√<span class=\"rc\">5</span></span>",
+"s": [
+"จัดรูปให้หน้ารากเป็น 2: 6√<span class=\"rc\">5</span> = 2 · 3√<span class=\"rc\">5</span> = 2√<span class=\"rc\">45</span>",
+"หาสองจำนวนที่บวกกันได้ 14 คูณกันได้ 45 คือ 9 กับ 5",
+"ดังนั้น √<span class=\"rc\">14 − 2√<span class=\"rc\">45</span></span> = √<span class=\"rc\">9</span> − √<span class=\"rc\">5</span> = 3 − √<span class=\"rc\">5</span> (เอาตัวมากขึ้นก่อน เพราะผลต้องเป็นบวก)"
+]
+}
+],
+"qs": [
+{
+"g": "จงหาค่าของจำนวนต่อไปนี้",
+"q": "√<span class=\"rc\">8 + 2√<span class=\"rc\">15</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"√5 + √3"
+]
+],
+"d": "√<span class=\"rc\">5</span> + √<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่าของจำนวนต่อไปนี้",
+"q": "√<span class=\"rc\">7 − 2√<span class=\"rc\">10</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"√5 − √2"
+]
+],
+"d": "√<span class=\"rc\">5</span> − √<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่าของจำนวนต่อไปนี้",
+"q": "√<span class=\"rc\">6 + 2√<span class=\"rc\">5</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"√5 + 1"
+]
+],
+"d": "√<span class=\"rc\">5</span> + 1",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่าของจำนวนต่อไปนี้",
+"q": "√<span class=\"rc\">12 − 2√<span class=\"rc\">35</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"√7 − √5"
+]
+],
+"d": "√<span class=\"rc\">7</span> − √<span class=\"rc\">5</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่าของจำนวนต่อไปนี้",
+"q": "√<span class=\"rc\">10 + 2√<span class=\"rc\">21</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"√7 + √3"
+]
+],
+"d": "√<span class=\"rc\">7</span> + √<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่าของจำนวนต่อไปนี้",
+"q": "√<span class=\"rc\">9 − 2√<span class=\"rc\">8</span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"2√2 − 1"
+]
+],
+"d": "2√<span class=\"rc\">2</span> − 1",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงจัดรูปให้หน้ารากเป็น 2 ก่อน แล้วหาค่า",
+"q": "√<span class=\"rc\">7 + 4√<span class=\"rc\">3</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"2 + √3"
+]
+],
+"d": "2 + √<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงจัดรูปให้หน้ารากเป็น 2 ก่อน แล้วหาค่า",
+"q": "√<span class=\"rc\">11 + 6√<span class=\"rc\">2</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"3 + √2"
+]
+],
+"d": "3 + √<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงจัดรูปให้หน้ารากเป็น 2 ก่อน แล้วหาค่า",
+"q": "√<span class=\"rc\">9 − 4√<span class=\"rc\">5</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√5 − 2"
+]
+],
+"d": "√<span class=\"rc\">5</span> − 2",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงจัดรูปให้หน้ารากเป็น 2 ก่อน แล้วหาค่า",
+"q": "√<span class=\"rc\">5 + √<span class=\"rc\">24</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√3 + √2"
+]
+],
+"d": "√<span class=\"rc\">3</span> + √<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงจัดรูปให้หน้ารากเป็น 2 ก่อน แล้วหาค่า",
+"q": "√<span class=\"rc\">3 − √<span class=\"rc\">8</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√2 − 1"
+]
+],
+"d": "√<span class=\"rc\">2</span> − 1",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงจัดรูปให้หน้ารากเป็น 2 ก่อน แล้วหาค่า",
+"q": "√<span class=\"rc\">4 + √<span class=\"rc\">7</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"(√14 + √2)/2"
+]
+],
+"d": "<span class=\"fr\"><span>√<span class=\"rc\">14</span> + √<span class=\"rc\">2</span></span><span>2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "รากที่สองของ 10 − 4√<span class=\"rc\">6</span>",
+"lv": 3,
+"k": [
+[
+"",
+"(√6 − 2), -(√6 − 2)"
+]
+],
+"d": "±(√<span class=\"rc\">6</span> − 2)",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "รากที่สองของ 5 + √<span class=\"rc\">21</span>",
+"lv": 3,
+"k": [
+[
+"",
+"(√14 + √6)/2, -(√14 + √6)/2"
+]
+],
+"d": "±<span class=\"fr\"><span>√<span class=\"rc\">14</span> + √<span class=\"rc\">6</span></span><span>2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">49 − 20√<span class=\"rc\">6</span></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"√3 − √2"
+]
+],
+"d": "√<span class=\"rc\">3</span> − √<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "รากที่ 4 ของ 17 + 12√<span class=\"rc\">2</span>",
+"lv": 3,
+"k": [
+[
+"",
+"(√2 + 1), -(√2 + 1)"
+]
+],
+"d": "±(√<span class=\"rc\">2</span> + 1)",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "√<span class=\"rc\"><span class=\"fr\"><span>3</span><span>2</span></span> + √<span class=\"rc\">2</span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"1 + (√2)/2"
+]
+],
+"d": "1 + <span class=\"fr\"><span>√<span class=\"rc\">2</span></span><span>2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "√<span class=\"rc\">11 + √<span class=\"rc\">72</span></span> − √<span class=\"rc\">6 − √<span class=\"rc\">32</span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"1 + 2√2"
+]
+],
+"d": "1 + 2√<span class=\"rc\">2</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "√<span class=\"rc\">13 + 2√<span class=\"rc\">42</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√7 + √6"
+]
+],
+"d": "√<span class=\"rc\">7</span> + √<span class=\"rc\">6</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "√<span class=\"rc\">8 − √<span class=\"rc\">60</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"√5 − √3"
+]
+],
+"d": "√<span class=\"rc\">5</span> − √<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "รากที่สองของ 6 − 4√<span class=\"rc\">2</span>",
+"lv": 2,
+"k": [
+[
+"",
+"(2 − √2), -(2 − √2)"
+]
+],
+"d": "±(2 − √<span class=\"rc\">2</span>)",
+"kp": 1,
+"sf": 1
+}
+],
+"rv": []
+},
+{
+"id": "we5",
+"u": "expo",
+"wb": 1,
+"t": "เลขยกกำลังและสมบัติ",
+"tag": "เลขชี้กำลังเป็นจำนวนเต็มและตรรกยะ · การเปรียบเทียบเลขยกกำลัง",
+"goal": "ใช้สมบัติของเลขยกกำลังทำให้อยู่ในรูปอย่างง่าย หาค่า และเปรียบเทียบเลขยกกำลังได้",
+"idea": [
+"ฐานเท่ากันคูณกัน เลขชี้กำลังบวกกัน, หารกัน เลขชี้กำลังลบกัน, ยกกำลังซ้อน เลขชี้กำลังคูณกัน และ (ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup> แต่ (a + b)<sup>n</sup> ≠ a<sup>n</sup> + b<sup>n</sup>",
+"a<sup>0</sup> = 1 เมื่อ a ≠ 0 (0<sup>0</sup> หาค่าไม่ได้) และ a<sup>−n</sup> = <span class=\"fr\"><span>1</span><span>a<sup>n</sup></span></span> — ย้ายขึ้นลงระหว่างเศษกับส่วน เครื่องหมายเลขชี้กำลังเปลี่ยน",
+"เลขชี้กำลังเป็นเศษส่วน: a<sup><span class=\"fr\"><span>m</span><span>n</span></span></sup> = <span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a<sup>m</sup></span></span> = (<span class=\"rt\"><sup>n</sup>√<span class=\"rc\">a</span></span>)<sup>m</sup> เช่น 8<sup><span class=\"fr\"><span>2</span><span>3</span></span></sup> = (<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">8</span></span>)<sup>2</sup> = 4 ทศนิยมให้เปลี่ยนเป็นเศษส่วนก่อน",
+"<b>เปรียบเทียบ</b>: ทำฐานให้เท่ากัน (ฐาน &gt; 1 เลขชี้มากกว่า ค่ามากกว่า; ฐานอยู่ระหว่าง 0 กับ 1 กลับกัน) หรือทำเลขชี้กำลังให้เท่ากันโดยยกกำลังด้วย ค.ร.น. ของตัวส่วน",
+"ควรจำ: a<sup>m</sup>a<sup>n</sup> = a<sup>m+n</sup> &nbsp;·&nbsp; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> &nbsp;·&nbsp; a<sup>0</sup> = 1 &nbsp;·&nbsp; a<sup>−n</sup> = <span class=\"fr\"><span>1</span><span>a<sup>n</sup></span></span>"
+],
+"ex": [
+{
+"q": "จงเปรียบเทียบ √<span class=\"rc\">3</span> กับ <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">5</span></span>",
+"s": [
+"เขียนเป็นเลขยกกำลัง: √<span class=\"rc\">3</span> = 3<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup> และ <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">5</span></span> = 5<sup><span class=\"fr\"><span>1</span><span>3</span></span></sup>",
+"ยกกำลัง 6 (ค.ร.น. ของ 2 กับ 3) ทั้งสองจำนวน: (3<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup>)<sup>6</sup> = 3<sup>3</sup> = 27 และ (5<sup><span class=\"fr\"><span>1</span><span>3</span></span></sup>)<sup>6</sup> = 5<sup>2</sup> = 25",
+"เพราะ 27 &gt; 25 จึงได้ √<span class=\"rc\">3</span> &gt; <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">5</span></span>"
+]
+}
+],
+"qs": [
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "(−2)<sup>4</sup> &gt; 0",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "0<sup>0</sup> = 1",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 1
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "(−3)<sup>0</sup> = 1",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 0
+},
+{
+"g": "ข้อความใดถูก ให้เขียน ✓ ข้อความใดผิด ให้เขียน ✗",
+"q": "2<sup>−3</sup> = −8",
+"lv": 1,
+"o": [
+"✓",
+"✗"
+],
+"c": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย โดยเลขชี้กำลังเป็นจำนวนบวก",
+"q": "3<sup>4</sup>·3<sup>−6</sup>",
+"lv": 1,
+"k": [
+[
+"",
+"1/9"
+]
+],
+"d": "<span class=\"fr\"><span>1</span><span>9</span></span>",
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย โดยเลขชี้กำลังเป็นจำนวนบวก",
+"q": "<span class=\"fr\"><span>x<sup>7</sup>y<sup>2</sup></span><span>x<sup>3</sup>y<sup>5</sup></span></span>",
+"lv": 1,
+"k": [
+[
+"",
+"(x^4)/(y^3)"
+]
+],
+"d": "<span class=\"fr\"><span>x<sup>4</sup></span><span>y<sup>3</sup></span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย โดยเลขชี้กำลังเป็นจำนวนบวก",
+"q": "(a<sup>3</sup>b<sup>−2</sup>)<sup>2</sup>",
+"lv": 1,
+"k": [
+[
+"",
+"(a^6)/(b^4)"
+]
+],
+"d": "<span class=\"fr\"><span>a<sup>6</sup></span><span>b<sup>4</sup></span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย โดยเลขชี้กำลังเป็นจำนวนบวก",
+"q": "(2x<sup>−1</sup>)<sup>−3</sup>",
+"lv": 1,
+"k": [
+[
+"",
+"(x^3)/8"
+]
+],
+"d": "<span class=\"fr\"><span>x<sup>3</sup></span><span>8</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย โดยเลขชี้กำลังเป็นจำนวนบวก",
+"q": "16<sup><span class=\"fr\"><span>3</span><span>4</span></span></sup>",
+"lv": 1,
+"k": [
+[
+"",
+"8"
+]
+],
+"d": "8",
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย โดยเลขชี้กำลังเป็นจำนวนบวก",
+"q": "27<sup>−<span class=\"fr\"><span>2</span><span>3</span></span></sup>",
+"lv": 1,
+"k": [
+[
+"",
+"1/9"
+]
+],
+"d": "<span class=\"fr\"><span>1</span><span>9</span></span>",
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย โดยเลขชี้กำลังเป็นจำนวนบวก",
+"q": "(−32)<sup><span class=\"fr\"><span>1</span><span>5</span></span></sup>",
+"lv": 1,
+"k": [
+[
+"",
+"−2"
+]
+],
+"d": "−2",
+"sf": 1
+},
+{
+"g": "จงทำให้อยู่ในรูปอย่างง่าย โดยเลขชี้กำลังเป็นจำนวนบวก",
+"q": "(0.25)<sup>0.5</sup>",
+"lv": 1,
+"k": [
+[
+"",
+"1/2"
+]
+],
+"d": "<span class=\"fr\"><span>1</span><span>2</span></span>",
+"sf": 1
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "3<sup>4</sup>  <span class=\"blank\"></span>  3<sup>6</sup>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 0
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "(<span class=\"fr\"><span>1</span><span>3</span></span>)<sup>4</sup>  <span class=\"blank\"></span>  (<span class=\"fr\"><span>1</span><span>3</span></span>)<sup>6</sup>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 2
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "5<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup>  <span class=\"blank\"></span>  5<sup><span class=\"fr\"><span>1</span><span>3</span></span></sup>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 2
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "(0.7)<sup>−2</sup>  <span class=\"blank\"></span>  (0.7)<sup>−3</sup>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 0
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "(√<span class=\"rc\">3</span>)<sup>4</sup>  <span class=\"blank\"></span>  (√<span class=\"rc\">3</span>)<sup>2</sup>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 2
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "(√<span class=\"rc\">3</span> − 1)<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup>  <span class=\"blank\"></span>  (√<span class=\"rc\">3</span> − 1)<sup><span class=\"fr\"><span>1</span><span>4</span></span></sup>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 0
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "√<span class=\"rc\">0.8</span>  <span class=\"blank\"></span>  (0.8)<sup>3</sup>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 2
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2.5</span></span>  <span class=\"blank\"></span>  <span class=\"rt\"><sup>4</sup>√<span class=\"rc\">2.5</span></span>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 2
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "2<sup>10</sup>·2<sup>−3</sup>  <span class=\"blank\"></span>  2<sup>2</sup>·2<sup>4</sup>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 2
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "√<span class=\"rc\">3√<span class=\"rc\">3</span></span>  <span class=\"blank\"></span>  3",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 0
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "<span class=\"rt\"><sup>4</sup>√<span class=\"rc\">8</span></span>  <span class=\"blank\"></span>  <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">5</span></span>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 0
+},
+{
+"g": "จงเติมเครื่องหมาย &gt; หรือ &lt; ให้ถูกต้อง",
+"q": "<span class=\"rt\"><sup>5</sup>√<span class=\"rc\">9</span></span>  <span class=\"blank\"></span>  <span class=\"rt\"><sup>10</sup>√<span class=\"rc\">80</span></span>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 2
+},
+{
+"g": "จงหาค่า",
+"q": "8<sup><span class=\"fr\"><span>2</span><span>3</span></span></sup> + 81<sup><span class=\"fr\"><span>1</span><span>4</span></span></sup>",
+"lv": 2,
+"k": [
+[
+"",
+"7"
+]
+],
+"d": "7",
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "(5<sup><span class=\"fr\"><span>1</span><span>3</span></span></sup>·2<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup>)<sup>6</sup>",
+"lv": 2,
+"k": [
+[
+"",
+"200"
+]
+],
+"d": "200",
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "4<sup><span class=\"fr\"><span>3</span><span>2</span></span></sup> × √<span class=\"rc\">16<sup>−1</sup></span>",
+"lv": 2,
+"k": [
+[
+"",
+"2"
+]
+],
+"d": "2",
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "7<sup><span class=\"fr\"><span>1</span><span>3</span></span></sup> × 7<sup><span class=\"fr\"><span>1</span><span>6</span></span></sup>",
+"lv": 2,
+"k": [
+[
+"",
+"√7"
+]
+],
+"d": "√<span class=\"rc\">7</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "9 · 3<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup>",
+"lv": 2,
+"k": [
+[
+"",
+"9√3"
+]
+],
+"d": "9√<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "√<span class=\"rc\">12</span> + √<span class=\"rc\">27</span> − 16<sup><span class=\"fr\"><span>1</span><span>4</span></span></sup>",
+"lv": 2,
+"k": [
+[
+"",
+"5√3 − 2"
+]
+],
+"d": "5√<span class=\"rc\">3</span> − 2",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "<span class=\"fr\"><span>2<sup>n+3</sup> − 2<sup>n+1</sup></span><span>2<sup>n</sup></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"6"
+]
+],
+"d": "6",
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "<span class=\"fr\"><span>3<sup>n+2</sup> + 3<sup>n</sup></span><span>3<sup>n+1</sup> − 3<sup>n</sup></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"5"
+]
+],
+"d": "5",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "<span class=\"fr\"><span>4·3<sup>n+1</sup> − 3<sup>n</sup></span><span>3<sup>n−1</sup></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"33"
+]
+],
+"d": "33",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "(<span class=\"fr\"><span>a<sup><span class=\"fr\"><span>1</span><span>3</span></span></sup>b<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup></span><span>ab</span></span>)<sup>−6</sup>",
+"lv": 3,
+"k": [
+[
+"",
+"a^4b^3"
+]
+],
+"d": "a<sup>4</sup>b<sup>3</sup>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "<span class=\"fr\"><span><span class=\"rt\"><sup>3</sup>√<span class=\"rc\">16</span></span>·√<span class=\"rc\">18</span></span><span><span class=\"rt\"><sup>4</sup>√<span class=\"rc\">81</span></span>·√<span class=\"rc\">2</span></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"2root(3,2)"
+]
+],
+"d": "2<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">2</span></span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "<span class=\"fr\"><span><span class=\"rt\"><sup>5</sup>√<span class=\"rc\">−243</span></span></span><span><span class=\"rt\"><sup>3</sup>√<span class=\"rc\">8</span></span></span></span> + <span class=\"fr\"><span>2<sup>4</sup></span><span>16<sup><span class=\"fr\"><span>3</span><span>2</span></span></sup></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"−5/4"
+]
+],
+"d": "−<span class=\"fr\"><span>5</span><span>4</span></span>",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "เขียน √<span class=\"rc\">a<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">a</span></span></span> ในรูป a<sup>r</sup>",
+"lv": 3,
+"k": [
+[
+"",
+"a^(2/3)"
+]
+],
+"d": "a<sup><span class=\"fr\"><span>2</span><span>3</span></span></sup>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "เขียน <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">a<sup>2</sup>√<span class=\"rc\">a</span></span></span> ในรูป a<sup>r</sup>",
+"lv": 3,
+"k": [
+[
+"",
+"a^(5/6)"
+]
+],
+"d": "a<sup><span class=\"fr\"><span>5</span><span>6</span></span></sup>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "ให้ A = 2<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup>, B = 3<sup><span class=\"fr\"><span>1</span><span>3</span></span></sup> และ C = 6<sup><span class=\"fr\"><span>1</span><span>6</span></span></sup> จงเรียงจากน้อยไปมาก",
+"lv": 3,
+"k": [
+[
+"",
+"C < A < B"
+]
+],
+"d": "C &lt; A &lt; B",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "ให้ A = 3<sup>40</sup>, B = 4<sup>30</sup> และ C = 5<sup>20</sup> จงเรียงจากน้อยไปมาก",
+"lv": 3,
+"k": [
+[
+"",
+"C < B < A"
+]
+],
+"d": "C &lt; B &lt; A",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (a, b เป็นจำนวนจริงบวก)",
+"q": "ถ้า x = 2 + √<span class=\"rc\">3</span> จงหาค่า x<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup> · x<sup>−<span class=\"fr\"><span>3</span><span>2</span></span></sup>",
+"lv": 3,
+"k": [
+[
+"",
+"2 − √3"
+]
+],
+"d": "2 − √<span class=\"rc\">3</span>",
+"kp": 1,
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "<span class=\"fr\"><span>2<sup>n+2</sup>·4<sup>n</sup></span><span>8<sup>n</sup></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"4"
+]
+],
+"d": "4",
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "(<span class=\"fr\"><span>8</span><span>27</span></span>)<sup>−<span class=\"fr\"><span>2</span><span>3</span></span></sup>",
+"lv": 3,
+"k": [
+[
+"",
+"9/4"
+]
+],
+"d": "<span class=\"fr\"><span>9</span><span>4</span></span>",
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "<span class=\"fr\"><span>6<sup>n</sup>·9</span><span>2<sup>n</sup>·3<sup>n+2</sup></span></span>",
+"lv": 3,
+"k": [
+[
+"",
+"1"
+]
+],
+"d": "1",
+"sf": 1
+},
+{
+"g": "จงหาค่า",
+"q": "(0.04)<sup>−<span class=\"fr\"><span>1</span><span>2</span></span></sup>",
+"lv": 3,
+"k": [
+[
+"",
+"5"
+]
+],
+"d": "5",
+"sf": 1
+},
+{
+"g": "จงเลือกคำตอบที่ถูกต้อง",
+"q": "ข้อใดมีค่าต่างจากข้ออื่น",
+"lv": 3,
+"o": [
+"(−1)<sup>0</sup>",
+"(−1)<sup><span class=\"fr\"><span>2</span><span>3</span></span></sup>",
+"(−1)<sup><span class=\"fr\"><span>4</span><span>5</span></span></sup>",
+"(−1)<sup><span class=\"fr\"><span>3</span><span>5</span></span></sup>"
+],
+"c": 3
+},
+{
+"g": "จงเลือกคำตอบที่ถูกต้อง",
+"q": "ถ้า 0 &lt; a &lt; 1 และ x &gt; 0 ข้อใดถูก",
+"lv": 3,
+"o": [
+"a<sup>x</sup> &gt; 1",
+"a<sup>−x</sup> &gt; 1",
+"a<sup>x</sup> &lt; 0",
+"a<sup>x</sup> &gt; a<sup>0</sup>"
+],
+"c": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "32<sup><span class=\"fr\"><span>3</span><span>5</span></span></sup> − 9<sup><span class=\"fr\"><span>1</span><span>2</span></span></sup>",
+"lv": 2,
+"k": [
+[
+"",
+"5"
+]
+],
+"d": "5",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "<span class=\"fr\"><span>5<sup>n+1</sup> − 5<sup>n−1</sup></span><span>5<sup>n</sup></span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"24/5"
+]
+],
+"d": "<span class=\"fr\"><span>24</span><span>5</span></span>",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "เติม &gt; หรือ &lt; :  <span class=\"rt\"><sup>3</sup>√<span class=\"rc\">3</span></span> … <span class=\"rt\"><sup>4</sup>√<span class=\"rc\">4</span></span>",
+"lv": 2,
+"o": [
+"&lt;",
+"=",
+"&gt;"
+],
+"c": 2
+}
+],
+"rv": []
+},
+{
+"id": "we6",
+"u": "expo",
+"wb": 1,
+"t": "สมการเลขชี้กำลัง",
+"tag": "ทำฐานให้เท่ากัน · ฐานที่เป็นส่วนกลับ · สมการรูปกำลังสอง",
+"goal": "แก้สมการที่มีตัวแปรอยู่ในเลขชี้กำลังได้",
+"idea": [
+"ถ้า a &gt; 0 และ a ≠ 1 แล้ว a<sup>m</sup> = a<sup>n</sup> ก็ต่อเมื่อ m = n — จึงต้องจัดทั้งสองข้างให้ <b>ฐานเท่ากัน</b> ก่อน แล้วเทียบเลขชี้กำลัง",
+"ฐานที่เป็นส่วนกลับกันเปลี่ยนหากันได้: (<span class=\"fr\"><span>a</span><span>b</span></span>)<sup>−k</sup> = (<span class=\"fr\"><span>b</span><span>a</span></span>)<sup>k</sup> เช่น <span class=\"fr\"><span>9</span><span>4</span></span> = (<span class=\"fr\"><span>2</span><span>3</span></span>)<sup>−2</sup> และ <span class=\"nw\">√<span class=\"rc\">5</span> − 2 = (√<span class=\"rc\">5</span> + 2)<sup>−1</sup></span>",
+"ถ้า a<sup>x</sup> = b<sup>x</sup> โดย a ≠ b (a, b &gt; 0) จะได้ x = 0 และถ้า a<sup>k</sup> = 1 จะได้ k = 0",
+"สมการหลายพจน์ เช่น 4<sup>x</sup> − 6·2<sup>x</sup> + 8 = 0 ให้ A = 2<sup>x</sup> แล้วแก้สมการกำลังสอง — ค่า A ที่ได้ต้องเป็นบวก เพราะ a<sup>x</sup> &gt; 0 เสมอ"
+],
+"ex": [
+{
+"q": "จงแก้สมการ 4<sup>x</sup> − 6·2<sup>x</sup> + 8 = 0",
+"s": [
+"4<sup>x</sup> = (2<sup>x</sup>)<sup>2</sup> ให้ A = 2<sup>x</sup> จะได้ A<sup>2</sup> − 6A + 8 = 0",
+"แยกตัวประกอบ (A − 2)(A − 4) = 0 ได้ A = 2 หรือ A = 4",
+"2<sup>x</sup> = 2 ได้ x = 1 และ 2<sup>x</sup> = 4 ได้ x = 2 คำตอบคือ 1 และ 2"
+]
+}
+],
+"qs": [
+{
+"g": "จงแก้สมการ",
+"q": "3<sup>x−1</sup> = 27<sup>x+1</sup>",
+"lv": 1,
+"k": [
+[
+"x =",
+"−2"
+]
+],
+"d": "x = −2",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "2<sup>3x</sup> = <span class=\"fr\"><span>1</span><span>16</span></span>",
+"lv": 1,
+"k": [
+[
+"x =",
+"−4/3"
+]
+],
+"d": "x = −<span class=\"fr\"><span>4</span><span>3</span></span>",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "8<sup>x</sup> = √<span class=\"rc\">2</span>",
+"lv": 1,
+"k": [
+[
+"x =",
+"1/6"
+]
+],
+"d": "x = <span class=\"fr\"><span>1</span><span>6</span></span>",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "5<sup>x<sup>2</sup>−x</sup> = 25",
+"lv": 1,
+"k": [
+[
+"x =",
+"2, −1"
+]
+],
+"d": "x = 2, −1",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "(<span class=\"fr\"><span>1</span><span>3</span></span>)<sup>x</sup> = 81",
+"lv": 1,
+"k": [
+[
+"x =",
+"−4"
+]
+],
+"d": "x = −4",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "4<sup>x+1</sup> = 8<sup>x−1</sup>",
+"lv": 1,
+"k": [
+[
+"x =",
+"5"
+]
+],
+"d": "x = 5",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "10<sup>2x−3</sup> = 0.001",
+"lv": 1,
+"k": [
+[
+"x =",
+"0"
+]
+],
+"d": "x = 0",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "7<sup>x</sup> = 5<sup>x</sup>",
+"lv": 1,
+"k": [
+[
+"x =",
+"0"
+]
+],
+"d": "x = 0",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "(<span class=\"fr\"><span>3</span><span>5</span></span>)<sup>x+2</sup> = 1",
+"lv": 1,
+"k": [
+[
+"x =",
+"−2"
+]
+],
+"d": "x = −2",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "(<span class=\"fr\"><span>4</span><span>9</span></span>)<sup>x</sup> = (<span class=\"fr\"><span>27</span><span>8</span></span>)<sup>x−1</sup>",
+"lv": 2,
+"k": [
+[
+"x =",
+"3/5"
+]
+],
+"d": "x = <span class=\"fr\"><span>3</span><span>5</span></span>",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "(√<span class=\"rc\">2</span>)<sup>x+3</sup> = 4<sup>x</sup>",
+"lv": 2,
+"k": [
+[
+"x =",
+"1"
+]
+],
+"d": "x = 1",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "2<sup>x<sup>2</sup></sup> = 4<sup>x+4</sup>",
+"lv": 2,
+"k": [
+[
+"x =",
+"4, −2"
+]
+],
+"d": "x = 4, −2",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "<span class=\"fr\"><span>9<sup>x</sup></span><span>4<sup>x</sup></span></span> = <span class=\"fr\"><span>8</span><span>27</span></span>",
+"lv": 2,
+"k": [
+[
+"x =",
+"−3/2"
+]
+],
+"d": "x = −<span class=\"fr\"><span>3</span><span>2</span></span>",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "<span class=\"fr\"><span>3<sup>x+1</sup></span><span>2<sup>x+1</sup></span></span> = <span class=\"fr\"><span>16</span><span>81</span></span>",
+"lv": 2,
+"k": [
+[
+"x =",
+"−5"
+]
+],
+"d": "x = −5",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "(√<span class=\"rc\">3</span> + √<span class=\"rc\">2</span>)<sup>x</sup> = (√<span class=\"rc\">3</span> − √<span class=\"rc\">2</span>)<sup>2x−3</sup>",
+"lv": 2,
+"k": [
+[
+"x =",
+"1"
+]
+],
+"d": "x = 1",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "(2 + √<span class=\"rc\">3</span>)<sup>x+1</sup> = (2 − √<span class=\"rc\">3</span>)<sup>x−5</sup>",
+"lv": 2,
+"k": [
+[
+"x =",
+"2"
+]
+],
+"d": "x = 2",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "<span class=\"rt\"><sup>3</sup>√<span class=\"rc\">8<sup>x<sup>2</sup></sup></span></span> = 2<sup>x+6</sup>",
+"lv": 2,
+"k": [
+[
+"x =",
+"3, −2"
+]
+],
+"d": "x = 3, −2",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "25<sup><span class=\"fr\"><span>1</span><span>x</span></span></sup> = √<span class=\"rc\">5</span>",
+"lv": 2,
+"k": [
+[
+"x =",
+"4"
+]
+],
+"d": "x = 4",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "4<sup>x</sup> − 5·2<sup>x</sup> + 4 = 0",
+"lv": 3,
+"k": [
+[
+"x =",
+"0, 2"
+]
+],
+"d": "x = 0, 2",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "3<sup>2x+1</sup> − 10·3<sup>x</sup> + 3 = 0",
+"lv": 3,
+"k": [
+[
+"x =",
+"1, −1"
+]
+],
+"d": "x = 1, −1",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "2<sup>x+2</sup> − 2<sup>x</sup> = 48",
+"lv": 3,
+"k": [
+[
+"x =",
+"4"
+]
+],
+"d": "x = 4",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "5<sup>x</sup> + 5<sup>x+1</sup> = 750",
+"lv": 3,
+"k": [
+[
+"x =",
+"3"
+]
+],
+"d": "x = 3",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "9<sup>x</sup> − 3<sup>x+1</sup> − 54 = 0",
+"lv": 3,
+"k": [
+[
+"x =",
+"2"
+]
+],
+"d": "x = 2",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "3<sup>x+2</sup> − 3<sup>x+1</sup> + 3<sup>x</sup> = 63",
+"lv": 3,
+"k": [
+[
+"x =",
+"2"
+]
+],
+"d": "x = 2",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "4<sup>x</sup> − 4<sup>x−1</sup> = 24",
+"lv": 3,
+"k": [
+[
+"x =",
+"5/2"
+]
+],
+"d": "x = <span class=\"fr\"><span>5</span><span>2</span></span>",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "3<sup>2x+1</sup> = <span class=\"fr\"><span>√<span class=\"rc\">3</span></span><span>9</span></span>",
+"lv": 3,
+"k": [
+[
+"x =",
+"−5/4"
+]
+],
+"d": "x = −<span class=\"fr\"><span>5</span><span>4</span></span>",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "ถ้า 9<sup>a</sup> = √<span class=\"rc\">3</span> และ 8<sup>−b</sup> = <span class=\"fr\"><span>1</span><span>4</span></span> จงหาค่า a + b",
+"lv": 3,
+"k": [
+[
+"",
+"11/12"
+]
+],
+"d": "<span class=\"fr\"><span>11</span><span>12</span></span>",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "ถ้า 25<sup>k</sup> = 125 จงหาค่า 4<sup>k</sup> + 4<sup>−k</sup>",
+"lv": 3,
+"k": [
+[
+"",
+"65/8"
+]
+],
+"d": "<span class=\"fr\"><span>65</span><span>8</span></span>",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "จงหาผลบวกของคำตอบทั้งหมดของสมการ 4<sup>x<sup>2</sup></sup> = 8<sup>x+1</sup>",
+"lv": 3,
+"k": [
+[
+"",
+"3/2"
+]
+],
+"d": "<span class=\"fr\"><span>3</span><span>2</span></span>",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ",
+"q": "ถ้า x &gt; 0 และ (9<sup>x</sup>)<sup>x−1</sup> = <span class=\"fr\"><span>3<sup>8</sup></span><span>9<sup>x</sup></span></span> จงหาค่า x",
+"lv": 3,
+"k": [
+[
+"x =",
+"2"
+]
+],
+"d": "x = 2",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "27<sup>x−1</sup> = 9<sup>x+1</sup>",
+"lv": 2,
+"k": [
+[
+"x =",
+"5"
+]
+],
+"d": "x = 5",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "(<span class=\"fr\"><span>2</span><span>3</span></span>)<sup>x</sup> = <span class=\"fr\"><span>9</span><span>4</span></span>",
+"lv": 2,
+"k": [
+[
+"x =",
+"−2"
+]
+],
+"d": "x = −2",
+"sf": 1
+},
+{
+"g": "จงแก้สมการ",
+"q": "9<sup>x</sup> − 4·3<sup>x</sup> + 3 = 0",
+"lv": 2,
+"k": [
+[
+"x =",
+"0, 1"
+]
+],
+"d": "x = 0, 1",
+"sf": 1
+}
+],
+"rv": []
+},
+{
+"id": "we7",
+"u": "expo",
+"wb": 1,
+"t": "ดอกเบี้ยทบต้น",
+"tag": "เงินรวม = P(1 + r)<sup>n</sup> · การหาเงินต้นและระยะเวลา",
+"goal": "ใช้เลขยกกำลังคำนวณเงินรวม ดอกเบี้ย เงินต้น และระยะเวลาการฝากแบบทบต้นได้",
+"idea": [
+"<b>ดอกเบี้ยทบต้น</b> คือการนำดอกเบี้ยที่ได้รวมเข้ากับเงินต้น แล้วคิดดอกเบี้ยงวดต่อไปจากยอดใหม่ เงินจึงเพิ่มเร็วกว่าดอกเบี้ยแบบคงที่",
+"ฝากเงินต้น P บาท ดอกเบี้ย i% ต่อปี ทบต้นปีละครั้ง เมื่อครบ n ปี มีเงินรวม = P(1 + r)<sup>n</sup> <span class=\"nw\">เมื่อ r = <span class=\"fr\"><span>i</span><span>100</span></span></span>",
+"ถ้าทบต้นปีละ k ครั้ง เงินรวม = P(1 + <span class=\"fr\"><span>r</span><span>k</span></span>)<sup>kn</sup> และ ดอกเบี้ย = เงินรวม − เงินต้น",
+"หาเงินต้นที่ต้องฝาก: P = <span class=\"fr\"><span>เงินรวม</span><span>(1 + r)<sup>n</sup></span></span> ส่วนการหาระยะเวลา ให้เทียบกับตารางค่า (1 + r)<sup>n</sup> ที่กำหนด"
+],
+"ex": [
+{
+"q": "ฝากเงิน 5,000 บาท ดอกเบี้ย 3% ต่อปี ทบต้นทุกปี เมื่อครบ 2 ปี จะมีเงินรวมและได้ดอกเบี้ยเท่าใด",
+"s": [
+"P = 5,000 และ r = <span class=\"fr\"><span>3</span><span>100</span></span> = 0.03 จึงได้ 1 + r = 1.03",
+"เงินรวม = 5,000(1.03)<sup>2</sup> = 5,000 × 1.0609 = 5,304.50 บาท",
+"ดอกเบี้ย = 5,304.50 − 5,000 = 304.50 บาท"
+]
+}
+],
+"qs": [
+{
+"g": "จงแสดงวิธีทำ (คำนวณได้โดยไม่ใช้เครื่องคิดเลข)",
+"q": "ฝากเงิน 10,000 บาท ดอกเบี้ย 5% ต่อปี ทบต้นทุกปี เมื่อครบ 2 ปีจะมีเงินรวมเท่าใด",
+"lv": 1,
+"k": [
+[
+"",
+"11025"
+]
+],
+"d": "10,000(1.05)<sup>2</sup> = 11,025 บาท",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (คำนวณได้โดยไม่ใช้เครื่องคิดเลข)",
+"q": "ฝากเงิน 4,000 บาท ดอกเบี้ย 2% ต่อปี ทบต้นทุกปี เมื่อครบ 3 ปีจะมีเงินรวมเท่าใด",
+"lv": 1,
+"k": [
+[
+"",
+"4244.83"
+]
+],
+"d": "4,000(1.02)<sup>3</sup> ≈ 4,244.83 บาท",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (คำนวณได้โดยไม่ใช้เครื่องคิดเลข)",
+"q": "ฝากเงิน 20,000 บาท ดอกเบี้ย 10% ต่อปี ทบต้นทุกปี 2 ปี จะได้ดอกเบี้ยทั้งหมดเท่าใด",
+"lv": 1,
+"k": [
+[
+"",
+"4200"
+]
+],
+"d": "24,200 − 20,000 = 4,200 บาท",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (ใช้เครื่องคิดเลขได้ ตอบทศนิยม 2 ตำแหน่ง)",
+"q": "ฝากเงิน 15,000 บาท ดอกเบี้ย 3.5% ต่อปี ทบต้นทุกปี เมื่อครบ 6 ปีจะมีเงินรวมเท่าใด",
+"lv": 2,
+"k": [
+[
+"",
+"18438.83"
+]
+],
+"d": "15,000(1.035)<sup>6</sup> ≈ 18,438.83 บาท",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (ใช้เครื่องคิดเลขได้ ตอบทศนิยม 2 ตำแหน่ง)",
+"q": "ต้องฝากเงินวันนี้เท่าใด กับธนาคารที่ให้ดอกเบี้ย 4% ต่อปี ทบต้นทุกปี จึงจะมีเงิน 50,000 บาท เมื่อครบ 5 ปี",
+"lv": 2,
+"k": [
+[
+"",
+"41096.36"
+]
+],
+"d": "<span class=\"fr\"><span>50,000</span><span>(1.04)<sup>5</sup></span></span> ≈ 41,096.36 บาท",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (ใช้เครื่องคิดเลขได้ ตอบทศนิยม 2 ตำแหน่ง)",
+"q": "ฝากเงิน 1,000 บาท ดอกเบี้ย 6% ต่อปี ทบต้นทุกปี ต้องฝากอย่างน้อยกี่ปีจึงมีเงินถึง 1,500 บาท <span class=\"tbl\"><span>1.06<sup>5</sup> ≈ 1.338</span><span>1.06<sup>6</sup> ≈ 1.419</span><span>1.06<sup>7</sup> ≈ 1.504</span><span>1.06<sup>8</sup> ≈ 1.594</span></span>",
+"lv": 2,
+"k": [
+[
+"",
+"7"
+]
+],
+"d": "(1.06)<sup>n</sup> ≥ 1.5 จึงได้ n = 7 ปี",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (ใช้เครื่องคิดเลขได้)",
+"q": "ฝากเงิน 30,000 บาท 3 ปีแรกได้ดอกเบี้ย 2% ต่อปี จากนั้นธนาคารปรับเป็น 3% ต่อปีอีก 2 ปี (ทบต้นทุกปี) เมื่อครบ 5 ปีมีเงินรวมเท่าใด",
+"lv": 3,
+"k": [
+[
+"",
+"33775.07"
+]
+],
+"d": "30,000(1.02)<sup>3</sup>(1.03)<sup>2</sup> ≈ 33,775.07 บาท",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (ใช้เครื่องคิดเลขได้)",
+"q": "ฝากเงิน 10,000 บาท ดอกเบี้ย 4% ต่อปี ทบต้นทุก 3 เดือน (ปีละ 4 ครั้ง) เมื่อครบ 2 ปีมีเงินรวมเท่าใด",
+"lv": 3,
+"k": [
+[
+"",
+"10828.57"
+]
+],
+"d": "10,000(1.01)<sup>8</sup> ≈ 10,828.57 บาท",
+"sf": 1
+},
+{
+"g": "จงแสดงวิธีทำ (ใช้เครื่องคิดเลขได้)",
+"q": "ฝากเงิน 10,000 บาท 10 ปี ธนาคาร ก ให้ 5% ต่อปีแบบทบต้นทุกปี ธนาคาร ข ให้ 5.1% ต่อปีแบบไม่ทบต้น (ดอกเบี้ยปีละ 510 บาทเท่ากันทุกปี) ฝากที่ใดได้เงินมากกว่า และมากกว่ากี่บาท",
+"lv": 3,
+"k": [
+[
+"",
+"1188.95"
+]
+],
+"d": "ก ได้ ≈ 16,288.95, ข ได้ 15,100.00 → ธนาคาร ก มากกว่า ≈ 1,188.95 บาท",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "ฝากเงิน 8,000 บาท ดอกเบี้ย 5% ต่อปี ทบต้นทุกปี ครบ 2 ปีมีเงินรวมเท่าใด",
+"lv": 2,
+"k": [
+[
+"",
+"8820"
+]
+],
+"d": "8,820 บาท",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "ฝากเงิน 12,000 บาท ดอกเบี้ย 2.5% ต่อปี ทบต้นทุกปี ครบ 4 ปีมีเงินรวมเท่าใด (ใช้เครื่องคิดเลข)",
+"lv": 2,
+"k": [
+[
+"",
+"13245.75"
+]
+],
+"d": "≈ 13,245.75 บาท",
+"sf": 1
+},
+{
+"g": "ตอบคำถามต่อไปนี้",
+"q": "ต้องฝากเงินเท่าใด ที่ดอกเบี้ย 5% ต่อปี ทบต้นทุกปี จึงจะมีเงิน 11,025 บาท เมื่อครบ 2 ปี",
+"lv": 2,
+"k": [
+[
+"",
+"10000"
+]
+],
+"d": "10,000 บาท",
+"sf": 1
+}
+],
+"rv": []
 }
 ]);
