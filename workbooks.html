@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เอกสารแบบฝึก ม.4 · อ่านออนไลน์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.wbwrap{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.shelf{display:grid;gap:12px;position:sticky;top:96px}
+.bk{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;text-align:left;width:100%;border:2px solid var(--ink);border-radius:16px;padding:10px 12px;background:var(--pane);color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 3px 0 var(--ink)}
+.bk[aria-current=true]{outline:4px solid var(--sun);outline-offset:1px}
+.bk .cv{height:68px;border-radius:8px 10px 10px 8px;background:var(--bc);border-left:8px solid rgba(0,0,0,.25);display:grid;place-items:center;color:#fff;font:600 20px Mitr,sans-serif}
+.bk b{display:block;font:500 17px/1.25 Mitr,sans-serif}
+.bk small{color:var(--soft);font-size:14px}
+.bk .new{font:500 12px Mitr,sans-serif;background:var(--sun);color:#2a1a00;border-radius:99px;padding:1px 8px;margin-left:4px}
+.viewer{border:2px solid var(--ink);border-radius:18px;background:var(--card);overflow:hidden;min-width:0}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--pane);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:2}
+.vbar h2{font:500 20px Mitr,sans-serif;margin:0 auto 0 4px;flex:1 1 200px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{font:500 15px Mitr,sans-serif;min-height:40px;padding:4px 12px;border:0;background:var(--pane);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vbtn{font:500 15px Mitr,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:4px 12px;border-radius:12px;border:2px solid var(--ink);background:var(--pane);color:var(--ink);text-decoration:none;cursor:pointer}
+.vbtn.y{background:var(--sun);color:#2a1a00}
+.vbtn[hidden],.seg[hidden]{display:none}
+select.vbtn{max-width:210px;padding-inline:10px!important}
+.pg{font:500 15px Mitr,sans-serif;min-width:70px;text-align:center}
+.pages{display:grid;gap:14px;padding:16px;justify-items:center;max-height:calc(100vh - 170px);overflow:auto}
+.pages canvas{width:100%;max-width:var(--pw,820px);height:auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:4px}
+.ph{width:100%;max-width:var(--pw,820px);aspect-ratio:210/297;background:#fff;opacity:.35;border-radius:4px}
+.msg{padding:40px 20px;text-align:center;color:var(--soft)}
+.proto{background:var(--sun);color:#2a1a00;font:500 14px Mitr,sans-serif;padding:6px 14px;text-align:center}
+@media (max-width:860px){.wbwrap{grid-template-columns:1fr}.shelf{position:static;display:flex;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}.bk{flex:0 0 230px;scroll-snap-align:start}.pages{max-height:none;padding:10px}.vbar{position:static}}
+
+/* ---- bright theme for this page ---- */
+body.wbp{--hero:#ff6b4a;--heroDk:#e2502f;--heroTx:#fff1ea;background:light-dark(#fffaf3,#17131f)}
+.wbp .nav{box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.whero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(18px,3vw,30px);margin-bottom:22px;color:#2a1a00;
+  background:linear-gradient(120deg,#ffe36e 0%,#ffb25b 45%,#ff8a7a 100%);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.whero h1{font:600 clamp(24px,3.4vw,36px)/1.2 Mitr,sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.whero h1 .badge{display:grid;place-items:center;width:clamp(42px,5vw,56px);aspect-ratio:1;border-radius:16px;background:#fff;color:#ff6b4a;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.whero h1 .badge .ico{width:62%;height:62%}
+.whero p{margin:0;max-width:640px;font-size:clamp(15px,1.6vw,17px);color:#4a2c00}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.75);border-radius:99px;padding:4px 12px;font:500 14px Mitr,sans-serif}
+.deco{position:absolute;right:-10px;top:-14px;font:600 110px/1 Mitr,sans-serif;color:rgba(255,255,255,.35);pointer-events:none;letter-spacing:-6px}
+@media (min-width:861px){.wbwrap{grid-template-columns:270px 1fr}}
+.shelf h3{margin:0 0 2px;font:500 15px Mitr,sans-serif;color:var(--soft);display:flex;gap:6px;align-items:center}
+.bk{grid-template-columns:48px 1fr!important;border:0!important;box-shadow:0 2px 8px rgba(0,0,0,.08)!important;background:var(--pane)!important;padding:10px 12px!important;transition:transform .15s,box-shadow .15s;position:relative}
+.bk:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)!important}
+.bk[aria-current=true]{outline:0!important;background:color-mix(in srgb,var(--bc) 12%,var(--pane))!important;box-shadow:inset 0 0 0 2px var(--bc),0 4px 12px rgba(0,0,0,.1)!important}
+.bk .cv{height:56px!important;border-radius:12px!important;border-left:0!important;font-size:17px!important;background:linear-gradient(150deg,color-mix(in srgb,var(--bc) 70%,#fff),var(--bc))!important;box-shadow:0 3px 0 color-mix(in srgb,var(--bc) 70%,#000)}
+.bk b{font-size:16px!important}
+.bk small{font-size:13px!important;display:flex;align-items:center;gap:4px}
+.viewer{border:0!important;box-shadow:0 4px 18px rgba(0,0,0,.1);border-radius:22px!important}
+.vbar{background:color-mix(in srgb,var(--bc,#ff6b4a) 10%,var(--pane))!important;border-bottom:3px solid var(--bc,#ff6b4a)!important;gap:6px!important;padding:10px!important}
+.vbar h2{font-size:18px!important;display:flex;align-items:center;gap:8px;flex:1 1 120px!important;min-width:0}
+.vbar h2 #vt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar h2 .ico{color:var(--bc,#ff6b4a)}
+.seg{border:0!important;background:var(--pane);border-radius:12px;padding:3px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg button{border-radius:9px;min-height:36px!important;font-size:14px!important;display:inline-flex;align-items:center;gap:5px;background:transparent!important}
+.seg button[aria-pressed=true]{background:var(--bc,#ff6b4a)!important;color:#fff!important}
+.vbtn{border:0!important;background:var(--pane)!important;box-shadow:inset 0 0 0 1.5px var(--line);min-height:38px!important;font-size:14px!important;gap:6px}
+.vbtn:hover{box-shadow:inset 0 0 0 2px var(--bc,#ff6b4a)}
+.vbtn.y{background:linear-gradient(135deg,#ffd84d,#ffab3d)!important;color:#2a1a00!important;box-shadow:0 2px 0 #d98b00}
+.vbtn.ic{width:38px;justify-content:center;padding:0!important}
+.pg{display:inline-flex;align-items:center;gap:5px;font-size:14px!important;background:var(--pane);border-radius:10px;padding:6px 10px}
+.pages{background:light-dark(#f3eee6,#120f18)}
+.proto{background:linear-gradient(90deg,#ffe36e,#ffb25b)!important}
+@media (max-width:860px){
+  .wbp .nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:16px}
+  .wbp .nav>*{flex:none}
+  .whero{padding:16px;border-radius:18px;margin-bottom:14px}
+  .whero h1{font-size:21px;gap:10px}
+  .whero p{font-size:14px;line-height:1.55}
+  .chips{gap:6px;margin-top:10px}.chips span{font-size:12.5px;padding:3px 9px}
+  .deco{font-size:80px}
+  .bk{flex:0 0 200px!important}
+
+  .vbar h2{flex-basis:100%!important;font-size:17px!important}
+  .seg button,.vbtn,.pg{font-size:13px!important}
+  .vbtn.lbl span{display:none}
+}
+
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--pane);border-radius:14px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.terms button{font:500 15px Mitr,sans-serif;border:0;border-radius:10px;min-height:42px;background:transparent;color:var(--soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.terms button[aria-selected=true]{background:linear-gradient(135deg,#ff8a5c,#ff6b4a);color:#fff;box-shadow:0 2px 0 #d9502f}
+.grp{display:grid;gap:8px}.grp .row{display:grid;gap:10px}
+.grp h3{margin:6px 0 0;font:500 16px Mitr,sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}
+.grp .dot{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:#fff}
+.grp.g .dot{background:#22a35a}.grp.o .dot{background:#f08c00}
+.grp h3::after{content:"";flex:1;height:2px;border-radius:2px;background:currentColor;opacity:.12}
+@media (max-width:860px){.shelf{display:grid!important;overflow:visible!important;padding:0!important}.grp .row{display:flex;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}}
+
+.term{display:grid;gap:8px;background:var(--pane);border-radius:18px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.shelf .termh{margin:0;font:600 17px/1.3 Mitr,sans-serif!important;display:flex;align-items:center;gap:8px;color:#fff;border-radius:12px;padding:6px 12px}
+.t1 .termh{background:linear-gradient(135deg,#4f8cff,#2b59c3)}.t2 .termh{background:linear-gradient(135deg,#ff8a5c,#e0482b)}
+.term .bk{box-shadow:0 1px 5px rgba(0,0,0,.08)!important}
+@media (min-width:861px){.shelf{top:64px!important;max-height:calc(100vh - 80px);overflow:auto;padding:2px 6px 8px 2px;scrollbar-width:thin}}
+@media (max-width:860px){.term{padding:10px}}
+</style>
+</head>
+<body data-u="0" class="wbp">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M15 5l4 4L8 20H4v-4z"/><path d="M13 7l4 4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M16.5 16.5L21 21"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M16.5 16.5L21 21"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol>
+<symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-shelf" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 6l4 14M3 20h18"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="เมนูหลัก">
+  <a class="brand" href="index.html">ห้องเรียนคณิตศาสตร์ ม.4</a>
+  <span class="t">ภาคเรียนที่ 1</span><a href="unit1.html">เซต</a><a href="unit2.html">ตรรกศาสตร์</a>
+  <span class="t">ภาคเรียนที่ 2</span><a href="unit3.html">การนับและความน่าจะเป็น</a><a href="game/">เกมเกาะแห่งโอกาส</a>
+  <span class="t">เพิ่มเติม</span><a href="guide/">แบบฝึกออนไลน์</a><a href="conic3d.html">ภาคตัดกรวย 3 มิติ</a><a href="workbooks.html" aria-current="page">เอกสารแบบฝึก</a>
+</nav>
+<main class="band"><div class="wrap">
+  <header class="whero">
+    <span class="deco" aria-hidden="true">∑π</span>
+    <h1><span class="badge"><svg class="ico"><use href="#i-book"/></svg></span>เอกสารแบบฝึก ม.4 อ่านออนไลน์</h1>
+    <p>เลือกเล่มแล้วอ่านได้ทันที ไม่ต้องดาวน์โหลด สลับดูฉบับนักเรียนหรือฉบับเฉลย และกด “ทำออนไลน์” เพื่อทำแบบฝึกชุดเดียวกันพร้อมตรวจคำตอบ</p>
+    <div class="chips"><span><svg class="ico"><use href="#i-cal"/></svg>ภาคเรียนที่ 1 และ 2</span><span><svg class="ico"><use href="#i-book"/></svg>8 เล่ม · พื้นฐาน + เพิ่มเติม</span><span><svg class="ico"><use href="#i-key"/></svg>มีฉบับเฉลย</span><span><svg class="ico"><use href="#i-pen"/></svg>ทำออนไลน์ได้</span><span><svg class="ico"><use href="#i-phone"/></svg>อ่านบนมือถือได้</span></div>
+  </header>
+  <div class="wbwrap">
+    <div class="shelf" id="shelf"></div>
+    <section class="viewer" aria-live="polite">
+      <div class="vbar">
+        <h2><svg class="ico"><use href="#i-page"/></svg><span id="vt">—</span></h2>
+        <select class="vbtn" id="part" aria-label="เลือกชุดแบบฝึก" hidden></select>
+        <div class="seg" id="seg" role="group" aria-label="ฉบับ"><button id="bS" aria-pressed="true"><svg class="ico"><use href="#i-user"/></svg>ฉบับนักเรียน</button><button id="bK" aria-pressed="false"><svg class="ico"><use href="#i-key"/></svg>ฉบับเฉลย</button></div>
+        <button class="vbtn ic" id="zo" aria-label="ย่อ" title="ย่อ"><svg class="ico"><use href="#i-minus"/></svg></button><button class="vbtn ic" id="zi" aria-label="ขยาย" title="ขยาย"><svg class="ico"><use href="#i-plus"/></svg></button>
+        <span class="pg"><svg class="ico"><use href="#i-page"/></svg><span id="pg">–</span></span>
+        <a class="vbtn lbl" id="dl" download title="ดาวน์โหลด"><svg class="ico"><use href="#i-dl"/></svg><span>ดาวน์โหลด</span></a>
+        <a class="vbtn y" id="on"><svg class="ico"><use href="#i-pen"/></svg><span id="onT">ทำออนไลน์</span></a>
+      </div>
+      <div class="pages" id="pages"><div class="msg">กำลังโหลด…</div></div>
+    </section>
+  </div>
+  <p class="credit" style="text-align:center;color:var(--soft);font-size:14px;margin-top:30px">จัดทำโดย Kru peng โรงเรียนวรคุณอุปถัมภ์ อำเภอเมืองจันทร์ จังหวัดศรีสะเกษ</p>
+</div></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(() => {
+const BOOKS = [
+  {k: 'set', tm: 1, tr: 'b', n: 'เซต', t: 'ฉบับนักเรียน + เฉลย', c: '#2b59c3', i: '{ }', on: 'unit1.html', onT: 'บทเรียน'},
+  {k: 'logic', tm: 1, tr: 'b', n: 'ตรรกศาสตร์', t: '12 ชุด แยกตามหัวข้อ', c: '#c27c0e', i: 'p→q', on: 'guide/#logic', fresh: 1,
+   parts: ['ประพจน์', 'การเชื่อมประพจน์', 'ตารางค่าความจริง', 'สมมูล', 'ทำประพจน์เป็นรูปอย่างง่าย', 'สัจนิรันดร์', 'การอ้างเหตุผล', 'ตัวบ่งปริมาณ', 'ประโยคเปิดสองตัวแปร', 'นิเสธของตัวบ่งปริมาณ', 'เพิ่มเติม: ค่าความจริงของประพจน์', 'เพิ่มเติม: กำหนดสัญลักษณ์ ข้อ 2–6']},
+  {k: 'exponents', tm: 1, tr: 'a', n: 'เลขยกกำลัง', t: 'ฉบับนักเรียน + เฉลย', c: '#0b6e78', i: 'aⁿ', on: 'guide/#expo'},
+  {k: 'conic', tm: 1, tr: 'a', n: 'ภาคตัดกรวย', t: '7 ชุด · มีภาพ 3 มิติ', c: '#d6336c', i: '◎', on: 'conic3d.html', onT: 'ดูภาพ 3 มิติ', fresh: 1, p0: 0,
+   parts: ['ทบทวนเรขาคณิตวิเคราะห์', 'วงกลม', 'พาราโบลา', 'วงรี', 'ไฮเพอร์โบลา', 'ไฮเพอร์โบลาแบบเอียง', 'รูปทั่วไปของภาคตัดกรวย']},
+  {k: 'counting', tm: 2, tr: 'b', n: 'หลักการนับเบื้องต้น', t: 'ฉบับนักเรียน + เฉลย', c: '#d7263d', i: 'n!', on: 'guide/#count'},
+  {k: 'probability', tm: 2, tr: 'b', n: 'ความน่าจะเป็น', t: 'ฉบับนักเรียน + เฉลย', c: '#e05a2b', i: 'P', on: 'guide/#prob'},
+  {k: 'functions', tm: 2, tr: 'a', n: 'ความสัมพันธ์และฟังก์ชัน', t: 'ฉบับนักเรียน + เฉลย', c: '#6a3fb5', i: 'f(x)', on: 'guide/#func'},
+  {k: 'explog', tm: 2, tr: 'a', n: 'เอกซ์โพเนนเชียลและลอการิทึม', t: 'ฉบับนักเรียน + เฉลย', c: '#1f9d55', i: 'log', on: '', fresh: 1}
+];
+const TRACKS = {b: ['พื้นฐาน', 'g'], a: ['เพิ่มเติม', 'o']};
+const $ = s => document.querySelector(s);
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let term = 0, cur = null, ed = 'student', zoom = 1, doc = null, token = 0, io = null, cnt = null;
+
+function shelf(tm) {
+  if (term) return; term = 1;
+  const card = b => `<button class="bk" data-k="${b.k}" style="--bc:${b.c}"><span class="cv">${b.i}</span><span><b>${b.n}${b.fresh ? '<span class="new">ใหม่</span>' : ''}</b><small><svg class="ico"><use href="#i-page"/></svg>${b.t}</small></span></button>`;
+  $('#shelf').innerHTML = [1, 2].map(n => `<section class="term t${n}"><h2 class="termh"><svg class="ico"><use href="#i-cal"/></svg>ภาคเรียนที่ ${n}</h2>` + Object.entries(TRACKS).map(([tr, [name, cls]]) => `<div class="grp ${cls}"><h3><span class="dot"><svg class="ico"><use href="#i-book"/></svg></span>${name}</h3><div class="row">${BOOKS.filter(b => b.tm === n && b.tr === tr).map(card).join('')}</div></div>`).join('') + '</section>').join('');
+  $('#shelf').querySelectorAll('.bk').forEach(b => b.onclick = () => { const x = BOOKS.find(y => y.k === b.dataset.k); go(x.k, x.parts ? pad(x.p0 ?? 1) : (ed === 'key' ? 'key' : 'student')); if (matchMedia('(max-width:860px)').matches) document.querySelector('.viewer').scrollIntoView({behavior: 'smooth'}); });
+}
+const pad = n => String(n).padStart(2, '0');
+const mark = () => document.querySelectorAll('.bk').forEach(b => b.setAttribute('aria-current', !!cur && b.dataset.k === cur.k));
+$('#part').onchange = e => go(cur.k, e.target.value);
+$('#bS').onclick = () => go(cur.k, 'student'); $('#bK').onclick = () => go(cur.k, 'key');
+$('#zi').onclick = () => { zoom = Math.min(1.6, zoom + .2); applyZoom(); };
+$('#zo').onclick = () => { zoom = Math.max(.6, zoom - .2); applyZoom(); };
+const applyZoom = () => $('#pages').style.setProperty('--pw', Math.round(820 * zoom) + 'px');
+
+function go(k, e) { location.hash = k + '/' + e; }
+async function open() {
+  const [k, e] = decodeURIComponent(location.hash.slice(1)).split('/');
+  cur = BOOKS.find(b => b.k === k) || BOOKS[0];
+  shelf(cur.tm);
+  const P = cur.parts, p0 = cur.p0 ?? 1, idx = P ? Math.max(0, Math.min(P.length - 1, (isNaN(parseInt(e, 10)) ? p0 : parseInt(e, 10)) - p0)) : 0, pi = idx + 1, pn = pad(idx + p0);
+  ed = P ? pn : (e === 'key' ? 'key' : 'student');
+  $('#seg').hidden = !!P; $('#part').hidden = !P;
+  if (P) $('#part').innerHTML = P.map((t, i) => `<option value="${pad(i + p0)}"${i === idx ? ' selected' : ''}>${i + p0}. ${t}</option>`).join('');
+  mark();
+  document.querySelector('.viewer').style.setProperty('--bc', cur.c);
+  $('#bS').setAttribute('aria-pressed', ed === 'student'); $('#bK').setAttribute('aria-pressed', ed === 'key');
+  const url = P ? `downloads/${cur.k}/${cur.k}-${pn}.pdf` : `downloads/${cur.k}-workbook-${ed}.pdf`;
+  $('#vt').textContent = P ? `${cur.n} ชุดที่ ${idx + p0}` : cur.n + (ed === 'key' ? ' (เฉลย)' : '');
+  $('#dl').href = url; $('#dl').setAttribute('download', P ? `แบบฝึกหัด${cur.n}_${pn}_${P[idx]}.pdf` : `แบบฝึก${cur.n}_ม4_${ed === 'key' ? 'เฉลย' : 'นักเรียน'}.pdf`);
+  $('#on').hidden = !cur.on; $('#on').href = cur.on; $('#onT').textContent = cur.onT || 'ทำออนไลน์';
+  const my = ++token, box = $('#pages'); box.innerHTML = '<div class="msg">กำลังโหลด…</div>'; box.scrollTop = 0;
+  if (io) io.disconnect();
+  let d; try { d = await pdfjsLib.getDocument(url).promise; }
+  catch (err) { if (my === token) box.innerHTML = `<div class="msg">เปิดไฟล์ไม่ได้ (${err.message}) <br><a href="${url}">เปิดไฟล์ PDF โดยตรง</a></div>`; return; }
+  if (my !== token) { d.destroy(); return; }
+  if (doc) doc.destroy(); doc = d;
+  box.innerHTML = Array.from({length: doc.numPages}, (_, i) => `<div class="ph" data-p="${i + 1}"></div>`).join('');
+  $('#pg').textContent = `1 / ${doc.numPages}`;
+  const scale = Math.min(2.5, (window.devicePixelRatio || 1) * 1.6);
+  io = new IntersectionObserver(ents => ents.forEach(async en => {
+    const el = en.target, p = +el.dataset.p;
+    if (!en.isIntersecting || el.tagName === 'CANVAS' || el.dataset.busy) return;
+    el.dataset.busy = 1;
+    const cv = document.createElement('canvas');
+    try {
+      const page = await d.getPage(p), vp = page.getViewport({scale});
+      cv.width = vp.width; cv.height = vp.height; cv.dataset.p = p; cv.setAttribute('aria-label', `หน้า ${p}`);
+      await page.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise;
+    } catch (err) { return; } /* book switched while rendering */
+    if (my === token && el.isConnected) { el.replaceWith(cv); cnt.unobserve(el); cnt.observe(cv); }
+  }), {root: matchMedia('(max-width:860px)').matches ? null : box, rootMargin: '600px 0px'});
+  /* page counter: the page crossing the middle of the view */
+  if (cnt) cnt.disconnect();
+  cnt = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) $('#pg').textContent = `${en.target.dataset.p} / ${doc.numPages}`; }),
+    {root: matchMedia('(max-width:860px)').matches ? null : box, rootMargin: '-50% 0px -50% 0px'});
+  box.querySelectorAll('.ph').forEach(el => { io.observe(el); cnt.observe(el); });
+}
+addEventListener('hashchange', open);
+open();
+})();
+</script>
+</body>
+</html>
