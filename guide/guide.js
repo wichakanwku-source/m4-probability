@@ -123,6 +123,8 @@ const el = (x, y) => {
     const a = splitTop(x.slice(1, -1)), b = splitTop(y.slice(1, -1)); return a.length === b.length && b.every((p, k) => el(a[k], p));
   }
   if (/^\{.*\}$/.test(y) && /^\{.*\}$/.test(x)) return listEq(x.slice(1, -1), y.slice(1, -1));
+  const sy = y.match(/^([^{}]+)\{(.*)\}$/), sx = x.match(/^([^{}]+)\{(.*)\}$/); // R-{a,b}
+  if (sy) return !!sx && sx[1].toLowerCase() === sy[1].toLowerCase() && listEq(sx[2], sy[2]);
   return sameVal(x, y);
 };
 const listEq = (x, y, ord) => {
