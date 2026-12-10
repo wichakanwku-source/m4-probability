@@ -111,7 +111,7 @@ const sameVal = (x, y) => {
   }
   return ok > 0;
 };
-const LBL = /^(?:[a-z]|n\(s\)|[dr]_[^=]{1,8}|\(?[fgh](?:[∘/\-+·][fgh])?\)?(?:\^\(?-1\)?)?\([^()]{1,4}\))=/i;
+const LBL = /^(?:[a-z]|[pn]\([a-z]′?\)|[dr]_[^=]{1,8}|\(?[fgh](?:[∘/\-+·][fgh])?\)?(?:\^\(?-1\)?)?\([^()]{1,4}\))=/i;
 const el = (x, y) => {
   x = x.replace(LBL, ''); y = y.replace(LBL, '');
   if (x === y || x.toLowerCase() === y.toLowerCase()) return true;
