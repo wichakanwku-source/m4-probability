@@ -6,7 +6,9 @@
 var SHEET = 'นักเรียน';
 var TOPICS = ['lg1', 'lg2', 'lg3', 'lg4', 'lg5', 'ct1', 'ct2', 'ct3', 'ct4', 'ct5', 'ct6', 'ct7', 'pb1', 'pb2'];
 var TOPIC_NAMES = ['ประพจน์', 'ตัวเชื่อม', 'หาค่าความจริง', 'ทางลัด', 'สืบย้อน', 'กฎการคูณ', 'กฎการบวก', 'แฟกทอเรียล', 'เรียงสับเปลี่ยน', 'ติดกัน', 'คิดแบบตรงข้าม', 'จัดหมู่', 'แซมเปิลสเปซ', 'ความน่าจะเป็น'];
-var GUIDE_TOTAL = 137, GAME_MAX = 39;
+/* หัวข้อที่เพิ่มภายหลัง เก็บไว้ต่อท้ายคอลัมน์ข้อมูลดิบ เพื่อไม่ให้คอลัมน์ PIN และข้อมูลเดิมเลื่อน */
+var EXTRA = ['lg6', 'lg7'], EXTRA_NAMES = ['ประโยคเปิด', 'ตัวบ่งปริมาณ'];
+var GUIDE_TOTAL = 205, GAME_MAX = 39;
 var HEAD = ['ห้อง', 'เลขที่', 'ชื่อเล่น', 'อัปเดตล่าสุด', 'ใบความรู้ (ข้อ)', 'ใบความรู้ (%)', 'เกม (ดาว)', 'เกม XP', 'บอส (ดาว)']
   .concat(TOPIC_NAMES).concat(['PIN (เข้ารหัส)', 'ข้อมูลดิบ']);
 var C_PIN = HEAD.length - 1, C_DATA = HEAD.length; // เลขคอลัมน์ (นับจาก 1)
@@ -34,6 +36,7 @@ function doPost(e) {
     }
     var data = merge_(old, b.data || {});
     sh.getRange(row, 1, 1, HEAD.length).setValues([summary_(room, no, name, data, h)]);
+    sh.getRange(row, HEAD.length + 1, 1, EXTRA.length).setValues([EXTRA.map(function (t) { return Object.keys((data.guide || {})[t] || {}).length; })]);
     if (isNew) sortRows_(sh);
     return out({ ok: true, isNew: isNew, data: data });
   } catch (err) {
@@ -46,6 +49,7 @@ function doPost(e) {
 function summary_(room, no, name, d, h) {
   var g = d.guide || {}, game = d.game || {}, per = [], total = 0;
   TOPICS.forEach(function (t) { var n = Object.keys(g[t] || {}).length; per.push(n); total += n; });
+  EXTRA.forEach(function (t) { total += Object.keys(g[t] || {}).length; });
   var stars = 0, done = game.done || {};
   Object.keys(done).forEach(function (k) { stars += Number(done[k]) || 0; });
   stars += Number(game.boss) || 0;
@@ -75,6 +79,8 @@ function sheet_() {
     sh.getRange('F:F').setNumberFormat('0%');
     sh.hideColumns(C_PIN, 2);
   }
+  if (sh.getRange(1, HEAD.length + 1).getValue() === '')
+    sh.getRange(1, HEAD.length + 1, 1, EXTRA.length).setValues([EXTRA_NAMES]).setFontWeight('bold').setBackground('#ffc93c');
   return sh;
 }
 
@@ -88,7 +94,7 @@ function find_(sh, room, no) {
 
 function sortRows_(sh) {
   var n = sh.getLastRow();
-  if (n > 2) sh.getRange(2, 1, n - 1, HEAD.length).sort([{ column: 1, ascending: true }, { column: 2, ascending: true }]);
+  if (n > 2) sh.getRange(2, 1, n - 1, HEAD.length + EXTRA.length).sort([{ column: 1, ascending: true }, { column: 2, ascending: true }]);
 }
 
 function hash_(s) {

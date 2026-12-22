@@ -44,6 +44,8 @@
 .ans button{font:500 16px Mitr,sans-serif;min-height:48px;padding:4px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--pane);color:var(--ink);cursor:pointer}
 .ans button.go{background:var(--sun);color:#2a1a00}
 .ans button.pick{min-width:64px}
+.ans .subl{font:500 16px Mitr,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.ans button.val[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ans button.right{background:var(--green);color:#fff}.ans button.wrong{background:#e63946;color:#fff}
 .fb{margin-top:8px;font-size:16px;min-height:1em}
 .fb.good{color:var(--green)}.fb.bad{color:#e63946}

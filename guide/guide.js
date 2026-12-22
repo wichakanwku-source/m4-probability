@@ -17,6 +17,17 @@ const evalExpr = s => {
   if (s.includes('!')) return NaN;
   try { const v = Function('F', 'P', 'C', `return (${s})`)(F, P, C); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
 };
+/* ค่าที่นักเรียนพิมพ์แทนตัวแปร: จำนวนเต็ม ทศนิยม เศษส่วน √n หรือ π */
+const subVal = raw => {
+  const s = String(raw).trim().replace(/\s+/g, '').replace(/−/g, '-');
+  const m = s.match(/^(-?)(?:(\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?|√(\d+(?:\.\d+)?)|(π))$/);
+  if (!m) return null;
+  const sg = m[1] ? -1 : 1;
+  if (m[4]) return {x: sg * Math.sqrt(+m[4]), tex: `${m[1]}\\sqrt{${m[4]}}`};
+  if (m[5]) return {x: sg * Math.PI, tex: `${m[1]}\\pi`};
+  if (m[3]) return +m[3] === 0 ? null : {x: sg * m[2] / m[3], tex: `${m[1]}\\tfrac{${m[2]}}{${m[3]}}`};
+  return {x: sg * +m[2], tex: s};
+};
 const frac = x => {
   if (Number.isInteger(x)) return String(x);
   for (let d = 2; d <= 20000; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-12) return `${n}/${d}`; }
@@ -71,6 +82,10 @@ const build = it => {
     const order = cand.map((a, k) => [a, k]).sort((x, y) => (x[1] * 7 + 3) % 5 - (y[1] * 7 + 3) % 5);
     q.html = L(`ถ้า $${stex(it.e)}$ มีค่าความจริงเป็น <b>${TF(it.t)}</b> จงหาค่าความจริงของ $${vs.join(',\\,')}$`);
     q.kind = 'pick'; q.opts = order.map(([a]) => `$${showV(a)}$`); q.right = order.findIndex(([, k]) => k === 0); q.answerHtml = L(`$${showV(good)}$`);
+  } else if (it.sub) { // แทนค่าตัวแปรเองแล้วบอกค่าความจริง
+    q.html = L(it.q); q.kind = 'sub'; q.v = it.sub; q.tpl = it.tpl; q.vals = it.vals || null;
+    q.f = it.f ? Function('x', `return (${it.f})`) : null;
+    q.answerHtml = L(it.a || '');
   } else if (it.o) { q.html = L(it.q); q.kind = 'pick'; q.opts = it.o; q.right = it.c; q.answerHtml = L(it.o[it.c]); }
   else if (it.t !== undefined) { q.html = L(it.q); q.kind = 'pick'; q.opts = ['T', 'F']; q.right = it.t ? 0 : 1; q.answerHtml = TF(it.t); }
   else {
@@ -130,13 +145,32 @@ function topic(k, i) {
     if (q.kind === 'num') {
       const inp = box.querySelector('input'), chk = () => { const x = evalExpr(inp.value); if (isNaN(x)) { fb.className = 'fb bad'; fb.textContent = 'พิมพ์เป็นตัวเลข เศษส่วน เช่น 3/8 หรือทศนิยม'; return; } Math.abs(x - q.val) < 1e-9 * Math.max(1, Math.abs(q.val)) ? good() : bad(); };
       box.querySelector('.go').onclick = chk; inp.onkeydown = e => { if (e.key === 'Enter') chk(); };
+    } else if (q.kind === 'sub') {
+      let pv = -1;
+      box.querySelectorAll('.val').forEach((b, k) => b.onclick = () => { pv = k; box.querySelectorAll('.val').forEach((x, j) => x.setAttribute('aria-pressed', j === k)); });
+      box.querySelectorAll('.tf').forEach(b => b.onclick = () => {
+        let truth, put;
+        if (q.vals) {
+          if (pv < 0) { fb.className = 'fb bad'; fb.textContent = `เลือกค่าที่จะแทน ${q.v} ก่อน`; return; }
+          [put, truth] = q.vals[pv];
+        } else {
+          const r = subVal(box.querySelector('input').value);
+          if (!r) { fb.className = 'fb bad'; fb.textContent = `พิมพ์ค่าของ ${q.v} เป็นตัวเลข เช่น 2, -3, 1/2, √2 หรือ π`; return; }
+          truth = !!q.f(r.x); put = r.tex;
+        }
+        const prop = L(q.tpl.split('#').join(put)), said = b.dataset.t === '1';
+        box.querySelectorAll('.tf').forEach(x => { x.classList.toggle('right', false); x.classList.toggle('wrong', false); });
+        if (said === truth) { b.classList.add('right'); good(); fb.innerHTML = `ถูกต้อง! แทน ${esc(q.v)} แล้วได้ประพจน์ “${prop}” ซึ่งเป็น<b>${truth ? 'จริง' : 'เท็จ'}</b> · ลองแทนค่าอื่นให้ได้ค่าความจริงตรงข้ามดูด้วย`; }
+        else { b.classList.add('wrong'); tries++; fb.className = 'fb bad'; fb.innerHTML = `ยังไม่ถูก ลองคิดใหม่: “${prop}” เป็นจริงหรือเท็จ`; }
+      });
     } else box.querySelectorAll('.pick').forEach((b, k) => b.onclick = () => { if (k === q.right) { b.classList.add('right'); good(); } else { b.classList.add('wrong'); bad(); } });
     box.querySelector('.show').onclick = () => box.querySelector('.sol').classList.toggle('on');
   });
 }
 const LV = ['', 'พื้นฐาน', 'กลาง', 'ท้าทาย'];
-const qHtml = (q, n, t) => `<div class="qi ${SV[t.id] && SV[t.id][n] ? 'ok' : ''}" data-i="${n}" data-l="${q.lv}"><div class="qt"><span class="qn">ข้อ ${n + 1}</span>${q.html}<span class="tag l${q.lv}">${LV[q.lv]}</span></div>
-  <div class="ans">${q.kind === 'num' ? `<input inputmode="decimal" autocomplete="off" aria-label="คำตอบข้อ ${n + 1}" placeholder="คำตอบ"><button class="go">ตรวจ</button>` : q.opts.map(o => `<button class="pick">${o === 'T' || o === 'F' ? `<b>${o}</b>&nbsp;${o === 'T' ? 'จริง' : 'เท็จ'}` : L(o)}</button>`).join('')}<button class="show">ดูเฉลย</button></div>
+const qHtml = (q, n, t) => `<div class="qi ${SV[t.id] && SV[t.id][n] ? 'ok' : ''}" data-i="${n}" data-l="${q.lv}"><div class="qt">${q.html.startsWith('<b>ข้อ ') ? '' : `<span class="qn">ข้อ ${n + 1}</span>`}${q.html}<span class="tag l${q.lv}">${LV[q.lv]}</span></div>
+  <div class="ans">${q.kind === 'sub' ? (q.vals ? `<span class="subl">แทน ${esc(q.v)} ด้วย</span>${q.vals.map(v => `<button class="val" aria-pressed="false">${/[ก-๙]/.test(v[0]) ? esc(v[0]) : L('$' + v[0] + '$')}</button>`).join('')}` :
+    `<label class="subl">${esc(q.v)} =<input inputmode="text" autocomplete="off" aria-label="ค่าของ ${esc(q.v)} ข้อ ${n + 1}" placeholder="ค่าที่แทน"></label>`) + '<span class="subl">ได้ประพจน์ที่เป็น</span><button class="tf" data-t="1"><b>T</b>&nbsp;จริง</button><button class="tf" data-t="0"><b>F</b>&nbsp;เท็จ</button>' : q.kind === 'num' ? `<input inputmode="decimal" autocomplete="off" aria-label="คำตอบข้อ ${n + 1}" placeholder="คำตอบ"><button class="go">ตรวจ</button>` : q.opts.map(o => `<button class="pick">${o === 'T' || o === 'F' ? `<b>${o}</b>&nbsp;${o === 'T' ? 'จริง' : 'เท็จ'}` : L(o)}</button>`).join('')}<button class="show">ดูเฉลย</button></div>
   <div class="fb" aria-live="polite"></div><div class="sol"><b>คำตอบ</b> ${q.answerHtml}${q.sol.length ? '<br>' + q.sol.join('<br>') : ''}</div></div>`;
 
 const route = () => {
