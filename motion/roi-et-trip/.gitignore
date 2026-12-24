@@ -1,3 +1,4 @@
 # ภาพจริงของนักเรียนและครู ไม่ส่งขึ้น GitHub
 photos/*
 !photos/README.md
+output/newsletter-pack.zip

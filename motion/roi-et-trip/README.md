@@ -9,5 +9,6 @@
     python build_audio.py      # numpy, soundfile, ffmpeg ที่มี rubberband
     node render.js preview
     node render.js
+    node pages.js              # วารสารภาพ 8 หน้า + PDF + ตัวละครพื้นใส
 
 เสียงพากย์จาก Meta MMS-TTS (CC BY-NC 4.0 ห้ามใช้เชิงพาณิชย์) ดนตรีสังเคราะห์ในโปรเจกต์ ฟอนต์ Kanit (SIL OFL)

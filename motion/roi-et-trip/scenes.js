@@ -154,7 +154,7 @@ function s8(t){const a=A(8),I=SCN[8],sl=L[I[3]].s-.1,z=mix(1.08,1,io(pr(t,a-.5,9
 
 const SC=[s1,s2,s3,s4,s5,s6,s7,s8].map((f,i)=>[f,i?A(i+1)-.75:0]);
 window.PV=SC.map(([f,s],i)=>Math.min((i<7?SC[i+1][1]:TL.dur)-.3,TL.dur-.5));
-function cap(t){for(let i=0;i<L.length;i++){const l=L[i],n=L[i+1];if(t>=l.s-.05&&t<Math.min(l.e+.3,n?n.s-.05:1e9)){const c=l.sp=='D'?OLV:l.sp=='H'?PUR:INK;return tag(540,1610,l.x,54,c,'#fff',{w:700,max:940,b:'#FFFBF0',k:mix(.92,1,out(pr(t,l.s-.05,.15)))})}}return ''}
+function cap(t){if(window.CAPOFF)return "";for(let i=0;i<L.length;i++){const l=L[i],n=L[i+1];if(t>=l.s-.05&&t<Math.min(l.e+.3,n?n.s-.05:1e9)){const c=l.sp=='D'?OLV:l.sp=='H'?PUR:INK;return tag(540,1610,l.x,54,c,'#fff',{w:700,max:940,b:'#FFFBF0',k:mix(.92,1,out(pr(t,l.s-.05,.15)))})}}return ''}
 window.seek=t=>{uid=0;let i=SC.length-1;while(i&&t<SC[i][1])i--;let s=SC[i][0](t);const q=i?pr(t,SC[i][1],.6):1;
  if(q<1){ // พลิกหน้ากระดาษจากขวาไปซ้าย
   const e=io(q),x=mix(1130,-260,e),w=mix(30,230,S(e*Math.PI)),sk=mix(0,60,S(e*Math.PI));s+=`<clipPath id="pg"><path d="M-50 -50H${x+sk}L${x-sk} 1970H-50Z"/></clipPath><g clip-path="url(#pg)">${SC[i-1][0](t)}</g><g transform="translate(${x} 0)">`+`<path d="M${sk} -50h${w}l${-2*sk} 2020h${-w}Z" fill="#FFF6DF"/><path d="M${sk} -50h${w}l${-2*sk} 2020h${-w}Z" fill="url(#fold)"/></g>`}
